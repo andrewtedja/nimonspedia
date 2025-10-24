@@ -71,13 +71,9 @@ enum HTTPStatusCode: int
     case NotExtended = 510;
     case NetworkAuthenticationRequired = 511;
 
-    public function getStatus(): string
+    public function getSuccess(): string
     {
-        if ($this->value < 300) {
-            return 'success';
-        } else {
-            return 'error';
-        }
+        return ($this->value < 300);
 
     }
 }
@@ -88,15 +84,16 @@ class Response
     protected const VIEW_BASE_PATH = __DIR__ . '/../Views/';
 
     // send response JSON
-    public static function json(string $message, array $data = [], HTTPStatusCode $statusCode = HTTPStatusCode::OK): void
+    public static function json(HTTPStatusCode $statusCode, string $message, mixed $data): void
     {
         http_response_code($statusCode->value);
         header('Content-Type: application/json');
         $status = array(
-            "status" => $statusCode->getStatus(),
-            "message" => $message
+            "success" => ($statusCode->value < 300),
+            "message" => $message,
+            "data" => $data
         );
-        echo json_encode($status + $data);
+        echo json_encode($status);
         exit;
     }
 

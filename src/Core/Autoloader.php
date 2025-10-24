@@ -21,7 +21,6 @@ class Autoloader
 
     protected function loadClass(string $className): void
     {
-        // periksa apakah class berada di namespace root proyek (App\)
         $prefix = 'App\\';
         $prefixLength = strlen($prefix);
 
@@ -29,7 +28,6 @@ class Autoloader
             return;
         }
 
-        // hapus prefix namespace (App\)
         $relativeClass = substr($className, $prefixLength);
 
         // \ => /, add .php suffix

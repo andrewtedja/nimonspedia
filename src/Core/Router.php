@@ -20,6 +20,7 @@ class Router
 {
     // [METHOD => [URI => ['handler' => [Controller, Method], 'middleware' => [MiddlewareClass::class, ...]]]]
     protected array $routes = [];
+    public function __construct(protected DIContainer $container) {}
 
     /**
      * Daftar rute baru
@@ -84,7 +85,8 @@ class Router
                 $this->handleError("Controller class '{$controllerClass}' not found.", 500);
                 return;
             }
-            $controller = new $controllerClass();
+
+            $controller = $this->container->get($controllerClass);
 
             if (!method_exists($controller, $methodName)) {
                 $this->handleError("Controller method '{$methodName}' not found in '{$controllerClass}'.", 500);

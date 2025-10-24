@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Handlers;
 
 use App\Core\Response;
 use App\Core\HTTPStatusCode;
 
-abstract class AbstractController
+abstract class AbstractHandler
 {
     protected Response $response;
 
@@ -19,9 +19,9 @@ abstract class AbstractController
         Response::render($viewPath, $data);
     }
 
-    protected function json(string $message, array $data = [], HTTPStatusCode $statusCode = HTTPStatusCode::OK): void
+    protected function json(HTTPStatusCode $statusCode, string $message, ?array $data = null): void
     {
-        Response::json($message, $data, $statusCode);
+        Response::json($statusCode, $message, $data);
     }
 
     protected function redirect(string $url): void
