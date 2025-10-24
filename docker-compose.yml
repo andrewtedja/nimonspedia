@@ -1,8 +1,38 @@
 services:
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: nimonspedia_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/var/www/html/public
+      - ./src:/var/www/html/src
+      - ./config:/var/www/html/config
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+    networks:
+      - nimonspedia_net
+
   php:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    # TODO
-  db:
-# TODO
+    image: php:8.2-fpm-alpine
+    container_name: nimonspedia_php
+    working_dir: /var/www/html
+    volumes:
+      - ./public:/var/www/html/public
+      - ./src:/var/www/html/src
+      - ./config:/var/www/html/config
+    command: >
+      sh -c "php-fpm"
+    networks:
+      - nimonspedia_net
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+
+networks:
+  nimonspedia_net:
+    driver: bridge
