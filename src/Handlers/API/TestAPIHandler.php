@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Handlers;
+namespace App\Handlers\API;
 
-use App\Core\HTTPStatusCode;
 use App\Core\Request;
-use App\Handlers\AbstractHandler;
+use App\Core\HTTPStatusCode;
+use App\Handlers\AbstractAPIHandler;
 use App\Services\UserService;
 
-class UserHandler extends AbstractHandler
+class TestAPIHandler extends AbstractAPIHandler
 {
 
     public function __construct(
@@ -18,7 +18,7 @@ class UserHandler extends AbstractHandler
     }
 
 
-    public function getAllUsers(Request $request): void
+    public function handleTestAPI(Request $request): void
     {
 
         try {
@@ -26,6 +26,7 @@ class UserHandler extends AbstractHandler
 
             // response pakai json: status 200 (OK), message sukses, data array users
             $this->json(HTTPStatusCode::from(200), "succesfully fetched all users", $users);
+
         } catch (\Exception $e) {
 
             // response pakai json: status 500 (internal server error), error message, tanpa data

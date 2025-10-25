@@ -31,12 +31,16 @@ $container->set(App\Repositories\UserRepository::class, fn($c) => new App\Reposi
 $container->set(App\Services\UserService::class, fn($c) => new App\Services\UserService($c->get(UserRepository::class)));
 
 // handlers
-$container->set(App\Handlers\UserHandler::class, fn($c) => new App\Handlers\UserHandler($c->get(UserService::class)));
-
+$container->set(App\Handlers\Page\TestPageHandler::class, fn($c) => new App\Handlers\Page\TestPageHandler($c->get(UserService::class)));
+$container->set(App\Handlers\API\TestAPIHandler::class, fn($c) => new App\Handlers\API\TestAPIHandler($c->get(UserService::class)));
 
 $router = new App\Core\Router($container);
 
-$router->addRoute(HTTPMethod::GET, '/api/health', [App\Handlers\HealthHandler::class, 'check']);
-$router->addRoute(HTTPMethod::GET, '/api/users', [App\Handlers\UserHandler::class, 'getAllUsers']);
+// API routes
+$router->addRoute(HTTPMethod::GET, '/api/health', [App\Handlers\API\HealthHandler::class, 'handleCheck']);
+$router->addRoute(HTTPMethod::GET, '/api/test', [App\Handlers\API\TestAPIHandler::class, 'handleTestAPI']);
+
+// non-API routes
+$router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);
 
 $router->serve();

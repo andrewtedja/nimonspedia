@@ -5,17 +5,6 @@ namespace App\Core;
 use App\Core\Middleware\MiddlewareInterface;
 use App\Core\Request;
 
-enum HTTPMethod
-{
-    case GET;
-    case POST;
-    case PUT;
-    case PATCH;
-    case DELETE;
-    case OPTIONS;
-    case HEAD;
-}
-
 class Router
 {
     // [METHOD => [URI => ['handler' => [Controller, Method], 'middleware' => [MiddlewareClass::class, ...]]]]
