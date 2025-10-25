@@ -13,7 +13,7 @@
                 <tr>
                     <th>#</th>
                     <th>Email</th>
-                    <th>Registered At</th>
+                    <th>Name</th>
                 </tr>
             </thead>
             <tbody>

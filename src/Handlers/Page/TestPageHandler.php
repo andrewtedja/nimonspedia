@@ -32,4 +32,16 @@ class TestPageHandler extends AbstractPageHandler
             echo "Error: " . $e->getMessage();
         }
     }
+
+    public function handleTestForm(Request $request): void
+    {
+
+        try {
+            $this->view('TestFormPage', [
+            ]);
+
+        } catch (\Exception $e) {
+            echo "Error: " . $e->getMessage();
+        }
+    }
 }

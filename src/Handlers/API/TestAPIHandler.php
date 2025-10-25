@@ -33,4 +33,16 @@ class TestAPIHandler extends AbstractAPIHandler
             $this->json(HTTPStatusCode::InternalServerError, "failed to fetch users: ". $e->getMessage());
         }
     }
+
+    public function handleTestFormAPI(Request $request): void
+    {
+
+        try {
+            $this->json(HTTPStatusCode::from(200), "form submitted: ". $request->form("username", 'no username') . " " . $request->form("password", 'no password'));
+
+        } catch (\Exception $e) {
+
+            $this->json(HTTPStatusCode::InternalServerError, "failed to fetch users: ". $e->getMessage());
+        }
+    }
 }

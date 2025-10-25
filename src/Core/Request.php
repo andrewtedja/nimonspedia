@@ -34,7 +34,7 @@ class Request
     }
 
     // get nilai dari data POST atau JSON body
-    public function input(string $key, $default = null)
+    public function form(string $key, $default = null)
     {
         return $this->post[$key] ?? $default;
     }

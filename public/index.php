@@ -3,8 +3,6 @@
 use App\Core\HTTPMethod;
 use App\Core\Database;
 use App\Core\DIContainer;
-use App\Repositories\UserRepository;
-use App\Services\UserService;
 
 require_once __DIR__ . '/../src/Core/Autoloader.php';
 
@@ -24,23 +22,15 @@ $container->set(Database::class, fn() => new Database(
     $config['password']
 ));
 
-// repositories
-$container->set(App\Repositories\UserRepository::class, fn($c) => new App\Repositories\UserRepository($c->get(Database::class)));
-
-// services
-$container->set(App\Services\UserService::class, fn($c) => new App\Services\UserService($c->get(UserRepository::class)));
-
-// handlers
-$container->set(App\Handlers\Page\TestPageHandler::class, fn($c) => new App\Handlers\Page\TestPageHandler($c->get(UserService::class)));
-$container->set(App\Handlers\API\TestAPIHandler::class, fn($c) => new App\Handlers\API\TestAPIHandler($c->get(UserService::class)));
-
 $router = new App\Core\Router($container);
 
 // API routes
 $router->addRoute(HTTPMethod::GET, '/api/health', [App\Handlers\API\HealthHandler::class, 'handleCheck']);
 $router->addRoute(HTTPMethod::GET, '/api/test', [App\Handlers\API\TestAPIHandler::class, 'handleTestAPI']);
+$router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIHandler::class, 'handleTestFormAPI']);
 
 // non-API routes
 $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);
+$router->addRoute(HTTPMethod::GET, '/test-form', [App\Handlers\Page\TestPageHandler::class, 'handleTestForm']);
 
 $router->serve();
