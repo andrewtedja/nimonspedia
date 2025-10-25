@@ -23,7 +23,7 @@ class TestPageHandler extends AbstractPageHandler
         try {
             $users = $this->userService->getAllUsers();
 
-            $this->view('TestPage', [
+            $this->view('test-page', [
                 'title' => 'User List',
                 'users' => $users
             ]);
@@ -37,7 +37,7 @@ class TestPageHandler extends AbstractPageHandler
     {
 
         try {
-            $this->view('TestFormPage', [
+            $this->view('test-form-page', [
             ]);
 
         } catch (\Exception $e) {
