@@ -9,7 +9,7 @@ use PDO;
 class UserRepository
 {
     private PDO $db;
-    private string $tableName = 'users';
+    private string $tableName = 'user_';
 
     public function __construct(Database $database)
     {
@@ -68,7 +68,7 @@ class UserRepository
 
     public function getAllUsers(): array
     {
-        $stmt = $this->db->query("SELECT user_id, name, email FROM users");
+        $stmt = $this->db->query("SELECT user_id, name, email FROM {$this->tableName}");
         $users = $stmt->fetchAll();
 
         return $users;
