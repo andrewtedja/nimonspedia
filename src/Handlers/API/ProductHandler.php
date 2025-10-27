@@ -18,11 +18,32 @@ class ProductHandler extends AbstractAPIHandler
     }
 
 
-    public function handleGetAllProduct(Request $request): void
+    public function handleGetAllProducts(Request $request): void
     {
 
         try {
             $products = $this->productService->getAllProducts();
+
+            // response pakai json: status 200 (OK), message sukses, data array users
+            $this->json(HTTPStatusCode::from(200), "succesfully fetched all products", $products);
+
+        } catch (\Exception $e) {
+
+            // response pakai json: status 500 (internal server error), error message, tanpa data
+            $this->json(HTTPStatusCode::InternalServerError, "failed to fetch products: ". $e->getMessage());
+        }
+    }
+
+    public function handleGetAllProductsPaginated(Request $request): void
+    {
+        try {
+            $page = $request->query("page", 1);
+            $limit = $request->query("limit", 4);
+            $search = $request->query("search", '');
+            $category = $request->query("category", '');
+            $minPrice = $request->query("min_price", null);
+            $maxPrice = $request->query("max_price", null);
+            $products = $this->productService->getAllProductsPaginated($page, $limit, $search, $category, $minPrice, $maxPrice);
 
             // response pakai json: status 200 (OK), message sukses, data array users
             $this->json(HTTPStatusCode::from(200), "succesfully fetched all products", $products);

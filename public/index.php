@@ -31,7 +31,7 @@ $router->addRoute(HTTPMethod::GET, '/api/test', [App\Handlers\API\TestAPIHandler
 $router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIHandler::class, 'handleTestFormAPI']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
-$router->addRoute(HTTPMethod::GET, '/api/product', [App\Handlers\API\ProductHandler::class, 'handleGetAllProduct']);
+$router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHandler::class, 'handleGetAllProductsPaginated']);
 
 // non-API routes
 $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);

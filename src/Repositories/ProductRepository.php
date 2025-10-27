@@ -66,6 +66,96 @@ class ProductRepository
         return $products;
     }
 
+    public function countTotalProducts(string $search = '', string $category = '', ?int $minPrice = null, ?int $maxPrice = null): int
+    {
+        $conditions = [];
+        $params = [];
+
+        // $conditions[] = "deleted_at IS NULL";
+
+        if ($search) {
+            $conditions[] = "product_name ILIKE :search";
+            $params[':search'] = '%' . $search . '%';
+        }
+
+        if ($category) {
+            $conditions[] = "category.name ILIKE :category";
+            $params[':category'] = '%' . $category . '%';
+        }
+
+        if ($minPrice) {
+            $conditions[] = "price >= :min_price";
+            $params[':min_price'] = $minPrice;
+
+        }
+        if ($maxPrice) {
+            $conditions[] = "price <= :max_price";
+            $params[':max_price'] = $maxPrice;
+        }
+
+        $whereClause = count($conditions) > 0 ? 'WHERE ' . implode(' AND ', $conditions) : '';
+
+        $sql = "SELECT COUNT(product.product_id)
+                FROM product
+                JOIN category_item ON product.product_id = category_item.product_id
+                JOIN category ON category.category_id = category_item.category_id
+                {$whereClause}";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        return (int)$stmt->fetchColumn();
+    }
+
+    public function findPaginatedProducts(int $limit, int $offset, string $search = '', ?string $category = '', ?int $minPrice = null, ?int $maxPrice = null): array
+    {
+        $conditions = [];
+        $params = [];
+
+        // $conditions[] = "deleted_at IS NULL";
+
+        if ($search) {
+            $conditions[] = "product_name ILIKE :search";
+            $params[':search'] = '%' . $search . '%';
+        }
+
+        if ($category) {
+            $conditions[] = "category.name ILIKE :category";
+            $params[':category'] = '%' . $category . '%';
+        }
+
+        if ($minPrice) {
+            $conditions[] = "price >= :min_price";
+            $params[':min_price'] = $minPrice;
+
+        }
+        if ($maxPrice) {
+            $conditions[] = "price <= :max_price";
+            $params[':max_price'] = $maxPrice;
+        }
+
+        $whereClause = count($conditions) > 0 ? 'WHERE ' . implode(' AND ', $conditions) : '';
+
+        $sql = "SELECT product.*, category.name as category FROM product
+                JOIN category_item ON product.product_id = category_item.product_id
+                JOIN category ON category.category_id = category_item.category_id
+                {$whereClause}
+                LIMIT :limit OFFSET :offset";
+
+        $params[':limit'] = $limit;
+        $params[':offset'] = $offset;
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $products = [];
+        foreach($res as $product) {
+            $products[] = new Product($product);
+        }
+        return $products;
+    }
+
     /**
      * Update user data in db
      */
