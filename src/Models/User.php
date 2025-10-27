@@ -18,11 +18,14 @@ class User
     {
         foreach ($data as $key => $value) {
             if (property_exists($this, $key)) {
-                $this->$key = $value;
+                if (in_array($key, ['created_at', 'updated_at']) && is_string($value)) {
+                    $this->$key = new \DateTime($value);
+                } else {
+                    $this->$key = $value;
+                }
             }
         }
 
-        // default date
         if (!isset($this->created_at)) {
             $this->created_at = new \DateTime();
         }
