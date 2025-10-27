@@ -5,6 +5,7 @@ use App\Core\Database;
 use App\Core\DIContainer;
 
 require_once __DIR__ . '/../src/Core/Autoloader.php';
+session_start();
 
 // autoloader register
 $autoloader = new App\Core\Autoloader(__DIR__ . '/../src/');
@@ -29,10 +30,12 @@ $router->addRoute(HTTPMethod::GET, '/api/health', [App\Handlers\API\HealthHandle
 $router->addRoute(HTTPMethod::GET, '/api/test', [App\Handlers\API\TestAPIHandler::class, 'handleTestAPI']);
 $router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIHandler::class, 'handleTestFormAPI']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHandler::class, 'handleLogin']);
+$router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
 
 // non-API routes
 $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);
 $router->addRoute(HTTPMethod::GET, '/test-form', [App\Handlers\Page\TestPageHandler::class, 'handleTestForm']);
-$router->addRoute(HTTPMethod::GET, '/login', [App\Handlers\Page\LoginPageHandler::class, 'handleLogin']);
+$router->addRoute(HTTPMethod::GET, '/login', [App\Handlers\Page\AuthPageHandler::class, 'handleLogin']);
+$router->addRoute(HTTPMethod::GET, '/register', [App\Handlers\Page\AuthPageHandler::class, 'handleRegister']);
 
 $router->serve();
