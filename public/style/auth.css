@@ -1,0 +1,184 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: #00aa5b;
+}
+
+.page-title {
+  margin-top: 0.75rem;
+  margin-bottom: 2.5rem;
+  justify-items: center;
+  font-weight: 900;
+}
+
+.page-title > h1 {
+  color: #00aa5b;
+}
+
+.main-content {
+  margin-left: 1rem;
+  margin-right: 0.75rem;
+}
+
+.form-header {
+  width: 100%;
+}
+
+.form-header > .login {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-header > .register {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
+  margin-bottom: 1rem;
+}
+
+.form-header > * > h4 {
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.form-header > * > p {
+  font-size: 0.875rem;
+}
+
+.form-header > .register > * {
+  justify-content: center;
+}
+
+.text-header {
+  justify-content: center;
+}
+
+.info-input {
+  margin-top: 2.5rem;
+}
+
+.text-input {
+  width: 100%;
+}
+
+input {
+  border: 0.1px solid #808080;
+  width: 100%;
+  height: 3rem;
+  border-radius: 10px;
+  padding-left: 0.5rem;
+}
+
+.text-input > p {
+  margin-left: 0.5rem;
+  font-size: 12px;
+}
+
+input::placeholder {
+  font-weight: 300;
+}
+
+.password {
+  margin-top: 0.75rem;
+}
+
+.help {
+  margin-top: 0.5rem;
+  width: 100%;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.btn-submit {
+  margin-top: 0.5rem;
+  color: #aab4c8;
+  background-color: #e4ebf5;
+  border: 0px;
+  font-weight: 800;
+  font-size: 14px;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #00aa5b;
+  color: white;
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.deskripsi {
+  margin-top: 0.55rem;
+  text-align: center;
+}
+
+@media (min-width: 401px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .page-title {
+    margin-top: 0.75rem;
+    margin-bottom: 2.5rem;
+    justify-items: center;
+    font-weight: 900;
+    font-size: 100px;
+  }
+
+  .form-header {
+    margin-top: 2rem;
+  }
+
+  .page-title > h1 {
+    font-size: 2rem;
+    color: #00aa5b;
+  }
+
+  .main-content {
+    background-color: #ffffff;
+    border-radius: 0.9rem;
+    box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.1);
+    width: 20rem;
+    padding: 0.75rem 1.5rem 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .form-header {
+    margin-bottom: 1rem;
+  }
+
+  .info-input {
+    margin-top: 1rem;
+  }
+
+  .text-input > p {
+    margin-left: 1rem;
+    font-size: 10px;
+  }
+
+  .deskripsi {
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: #555;
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
+}
