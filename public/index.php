@@ -7,6 +7,13 @@ use App\Core\DIContainer;
 require_once __DIR__ . '/../src/Core/Autoloader.php';
 session_start();
 
+// // debug session
+// if (isset($_SESSION) && !empty($_SESSION)) {
+//     echo '<pre>';
+//     print_r($_SESSION);
+//     echo '</pre>';
+// }
+
 // autoloader register
 $autoloader = new App\Core\Autoloader(__DIR__ . '/../src/');
 $autoloader->register();
@@ -34,12 +41,17 @@ $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\Auth
 $router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHandler::class, 'handleGetAllProductsPaginated']);
 $router->addRoute(HTTPMethod::GET, '/api/products/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductById']);
 
+$router->addRoute(HTTPMethod::GET, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleGetSellerProducts']);
+$router->addRoute(HTTPMethod::DELETE, '/api/seller/products/(id)', [App\Handlers\API\SellerProductHandler::class, 'handleDeleteProductById']);
+
 // non-API routes
 $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);
 $router->addRoute(HTTPMethod::GET, '/test-form', [App\Handlers\Page\TestPageHandler::class, 'handleTestForm']);
 $router->addRoute(HTTPMethod::GET, '/login', [App\Handlers\Page\AuthPageHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::GET, '/register', [App\Handlers\Page\AuthPageHandler::class, 'handleRegister']);
 $router->addRoute(HTTPMethod::GET, '/products', [App\Handlers\Page\ProductPageHandler::class, 'handleProductDiscovery']);
+
+$router->addRoute(HTTPMethod::GET, '/seller/products', [App\Handlers\Page\SellerProductPageHandler::class, 'handleSellerProductList']);
 
 
 $router->serve();

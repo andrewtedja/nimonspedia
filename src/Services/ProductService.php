@@ -5,11 +5,13 @@ namespace App\Services;
 use App\Models\Product;
 use App\Core\Paginator;
 use App\Repositories\ProductRepository;
+use App\Repositories\StoreRepository;
 
 class ProductService
-{
+{   
     public function __construct(
-        private ProductRepository $productRepository
+        private ProductRepository $productRepository,
+        private ?StoreRepository $storeRepository = null
     ) {}
 
     public function getAllProducts(): array
@@ -27,6 +29,43 @@ class ProductService
     public function getProductByID(int $productId): ?Product
     {
         return $this->productRepository->findById($productId);
+    }
+
+    // ======================== FOR SELLER ========================
+
+    public function getProductsBySeller(int $sellerId, ?int $categoryId = null): array
+    {
+        if (!$this->storeRepository) {
+            throw new \Exception("StoreRepository not available");
+        }
+
+        $store = $this->storeRepository->findByUserId($sellerId);
+        if (!$store) {
+            throw new \Exception("Store not found for this seller");
+        }
+
+        return $this->productRepository->findByStore($store->store_id, $categoryId);
+    }
+
+    public function deleteProduct(int $productId, int $sellerId): bool
+    {
+        if (!$this->storeRepository) {
+            throw new \Exception("StoreRepository not available");
+        }
+
+        // Ambil store milik seller
+        $store = $this->storeRepository->findByUserId($sellerId);
+        if (!$store) {
+            throw new \Exception("Store not found");
+        }
+
+        // Ambil product dan verifikasi kepemilikan
+        $product = $this->productRepository->findById($productId);
+        if (!$product || $product->store_id !== $store->store_id) {
+            return false;
+        }
+
+        return $this->productRepository->softDelete($product);
     }
 
 }

@@ -215,4 +215,74 @@ class ProductRepository
             ':main_image_path' => $product->main_image_path,
         ]);
     }
+
+    // ========================== FOR SELLER ==========================
+
+    // GET PRODUCT BY STORE (category)
+    public function findByStore(int $storeId, ?int $categoryId = null): array
+    {
+        $sql = "SELECT 
+                p.*, 
+                STRING_AGG(c.name, ', ') AS category
+            FROM product p
+            LEFT JOIN category_item ci ON p.product_id = ci.product_id
+            LEFT JOIN category c ON ci.category_id = c.category_id
+            WHERE p.store_id = :store_id
+            AND p.deleted_at IS NULL";
+
+        $params = ['store_id' => $storeId];
+
+        if ($categoryId) {
+            $sql .= " AND c.category_id = :category_id";
+            $params['category_id'] = $categoryId;
+        }
+
+        $sql .= " GROUP BY p.product_id ORDER BY p.updated_at DESC";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return array_map(fn($r) => new Product($r), $rows);
+    }
+
+    // GET UNIQUE PRODUCT COUNT BY STORE
+    public function countUniqueProductsByStore(int $storeId): int
+    {
+        $stmt = $this->db->prepare(
+            "SELECT COUNT(DISTINCT product_id) 
+             FROM product 
+             WHERE store_id = :store_id AND deleted_at IS NULL"
+        );
+        $stmt->execute(['store_id' => $storeId]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    // GET PRODUCT COUNT LOW STOCK BY STORE
+    public function countLowStock(int $storeId, int $threshold = 10): int
+    {
+        $stmt = $this->db->prepare(
+            "SELECT COUNT(*) 
+             FROM product 
+             WHERE store_id = :store_id 
+               AND stock < :threshold 
+               AND deleted_at IS NULL"
+        );
+        $stmt->execute([
+            'store_id' => $storeId,
+            'threshold' => $threshold
+        ]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    // (SOFT) DELETE PRODUCT
+    public function softDelete(Product $product): bool
+    {
+        $stmt = $this->db->prepare("
+            UPDATE product 
+            SET deleted_at = NOW() 
+            WHERE product_id = :id
+        ");
+        return $stmt->execute(['id' => $product->product_id]);
+    }
 }
