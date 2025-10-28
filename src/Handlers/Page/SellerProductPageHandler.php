@@ -29,14 +29,16 @@ class SellerProductPageHandler extends AbstractPageHandler
             $sellerId = $_SESSION['user_id'];
             $categoryId = $request->query('category_id') ?? null;
             $categoryId = is_numeric($categoryId) ? (int)$categoryId : null;
+            $search = trim($request->query('search') ?? '');
 
-            $products = $this->productService->getProductsBySeller($sellerId, $categoryId);
+            $products = $this->productService->getProductsBySeller($sellerId, $categoryId, $search);
             $categories = $this->categoryService->getAllCategory();
 
             $this->view('seller/product-list', [
                 "products" => $products,
                 "categories" => $this->categoryService->getAllCategory(),
-                "selectedCategory" => $categoryId
+                "selectedCategory" => $categoryId,
+                "search" => $search
             ]);
         } catch (\Exception $e) {
             echo "Error: " . $e->getMessage();

@@ -219,10 +219,15 @@ class ProductRepository
     // ========================== FOR SELLER ==========================
 
     // GET PRODUCT BY STORE (category)
-    public function findByStore(int $storeId, ?int $categoryId = null): array
+    public function findByStore(int $storeId, ?int $categoryId = null, ?string $search = null): array
     {
         $sql = "SELECT 
-                p.*, 
+                p.product_id,
+                p.product_name,
+                p.description,
+                p.price,
+                p.stock,
+                p.main_image_path,
                 STRING_AGG(c.name, ', ') AS category
             FROM product p
             LEFT JOIN category_item ci ON p.product_id = ci.product_id
@@ -230,11 +235,18 @@ class ProductRepository
             WHERE p.store_id = :store_id
             AND p.deleted_at IS NULL";
 
+        // params ambil storeid dari query, dimasukkin dalam bentuk array
         $params = ['store_id' => $storeId];
 
-        if ($categoryId) {
-            $sql .= " AND c.category_id = :category_id";
-            $params['category_id'] = $categoryId;
+        if (!is_null($categoryId)) {
+            $sql .= " AND c.category_id = :categoryId";
+            $params['categoryId'] = $categoryId;
+        }
+
+        // Substring match + Case insensitive
+        if (!empty($search)) {
+            $sql .= " AND p.product_name ILIKE :search";
+            $params['search'] = '%' . $search . '%'; 
         }
 
         $sql .= " GROUP BY p.product_id ORDER BY p.updated_at DESC";
