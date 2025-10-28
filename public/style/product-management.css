@@ -12,9 +12,70 @@ body {
 	line-height: 1.6;
 }
 
+#loading {
+	text-align: center;
+	margin-top: 1em;
+	color: #555;
+	font-weight: bold;
+}
+
 main {
 	padding: 48px;
 }
+
+/* Modal */
+.modal {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: rgba(0, 0, 0, 0.4);
+}
+.hidden {
+	display: none;
+}
+.modal-content {
+	background: #fff;
+	padding: 1em 1.5em;
+	border-radius: 8px;
+	text-align: center;
+}
+
+.modal-actions {
+	display: flex;
+	justify-content: center;
+	gap: 0.75em;
+}
+
+.modal-actions button {
+	border: none;
+	border-radius: 6px;
+	padding: 0.5em 1.2em;
+	cursor: pointer;
+	font-size: 0.95rem;
+	transition: background-color 0.2s ease;
+}
+
+#confirmYes {
+	background-color: #e53935;
+	color: #fff;
+}
+
+#confirmYes:hover {
+	background-color: #c62828;
+}
+
+#confirmNo {
+	background-color: #ccc;
+	color: #222;
+}
+
+#confirmNo:hover {
+	background-color: #b5b5b5;
+}
+
+/* End Modal */
 
 h1 {
 	font-size: 24px;
@@ -174,6 +235,11 @@ select {
 	transition: all 0.3s ease;
 	text-transform: uppercase;
 	letter-spacing: 0.5px;
+}
+
+.delete-btn .disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
 }
 
 .edit-btn {

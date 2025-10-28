@@ -71,6 +71,16 @@
                 </table>
             <?php endif; ?>
         </section>
+        <div id="confirmModal" class="modal hidden">
+            <div class="modal-content">
+                <p>Apakah anda yakin ingin menghapus produk ini?</p>
+                <div class="modal-actions">
+                <button id="confirmYes">Ya</button>
+                <button id="confirmNo">Tidak</button>
+                </div>
+            </div>
+            </div>
+
     </main>
 
     <script src="/script/product-management.js"></script>
