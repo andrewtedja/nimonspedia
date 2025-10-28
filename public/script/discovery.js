@@ -25,7 +25,7 @@ function debounce(func, delay) {
 
 function debounceSearch() {
     debounce(() => {
-        const searchInput = document.getElementById('product-search').value;
+        const searchInput = document.getElementById('product-search').value.trim();
         if (currentState.search !== searchInput) {
             currentState.search = searchInput;
             currentState.page = 1;

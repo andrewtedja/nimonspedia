@@ -17,7 +17,7 @@ class ProductService
         return $this->productRepository->findAll();
     }
 
-    public function getAllProductsPaginated(int $page, int $limit, string $search = '', string $category = '', ?int $minPrice = null, ?int $maxPrice = null): array
+    public function getAllProductsPaginated(int $page, int $limit, array $search = [], array $category = [], ?int $minPrice = null, ?int $maxPrice = null): array
     {
         $totalItems = $this->productRepository->countTotalProducts($search, $category, $minPrice, $maxPrice);
         $paginator = new Paginator($totalItems, $page, $limit);

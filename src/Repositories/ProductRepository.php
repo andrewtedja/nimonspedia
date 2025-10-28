@@ -66,7 +66,7 @@ class ProductRepository
         return $products;
     }
 
-    public function countTotalProducts(string $search = '', string $category = '', ?int $minPrice = null, ?int $maxPrice = null): int
+    public function countTotalProducts(array $search = [], array $category = [], ?int $minPrice = null, ?int $maxPrice = null): int
     {
         $conditions = [];
         $params = [];
@@ -74,13 +74,20 @@ class ProductRepository
         // $conditions[] = "deleted_at IS NULL";
 
         if ($search) {
-            $conditions[] = "product_name ILIKE :search";
-            $params[':search'] = '%' . $search . '%';
+            $search_where = [];
+            foreach ($search as $key => $value) {
+                $search_where[] = "product_name ILIKE :search{$key}";
+                $params[":search{$key}"] = '%' . $value . '%';
+            }
+
+            $conditions[] = '(' . implode(' OR ', $search_where) . ')';
         }
 
         if ($category) {
-            $conditions[] = "category.name ILIKE :category";
-            $params[':category'] = '%' . $category . '%';
+            foreach ($category as $key => $value) {
+                $conditions[] = "category.name ILIKE :category{$key}";
+                $params[":category{$key}"] = '%' . $value . '%';
+            }
         }
 
         if ($minPrice) {
@@ -107,7 +114,7 @@ class ProductRepository
         return (int)$stmt->fetchColumn();
     }
 
-    public function findPaginatedProducts(int $limit, int $offset, string $search = '', ?string $category = '', ?int $minPrice = null, ?int $maxPrice = null): array
+    public function findPaginatedProducts(int $limit, int $offset, array $search = [], ?array $category = [], ?int $minPrice = null, ?int $maxPrice = null): array
     {
         $conditions = [];
         $params = [];
@@ -115,13 +122,20 @@ class ProductRepository
         // $conditions[] = "deleted_at IS NULL";
 
         if ($search) {
-            $conditions[] = "product_name ILIKE :search";
-            $params[':search'] = '%' . $search . '%';
+            $search_where = [];
+            foreach ($search as $key => $value) {
+                $search_where[] = "product_name ILIKE :search{$key}";
+                $params[":search{$key}"] = '%' . $value . '%';
+            }
+
+            $conditions[] = '(' . implode(' OR ', $search_where) . ')';
         }
 
         if ($category) {
-            $conditions[] = "category.name ILIKE :category";
-            $params[':category'] = '%' . $category . '%';
+            foreach ($category as $key => $value) {
+                $conditions[] = "category.name ILIKE :category{$key}";
+                $params[":category{$key}"] = '%' . $value . '%';
+            }
         }
 
         if ($minPrice) {
