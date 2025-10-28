@@ -54,6 +54,7 @@ class AuthService
 
         if ($result != null) {
             if ($password === $result->password) {
+                $_SESSION["user_id"] = $result->user_id;
                 $_SESSION["login"] = true;
                 $_SESSION["name"] = $result->name;
                 $_SESSION["role"] = $result->role;
