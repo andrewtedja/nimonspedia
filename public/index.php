@@ -7,6 +7,11 @@ use App\Core\DIContainer;
 require_once __DIR__ . '/../src/Core/Autoloader.php';
 session_start();
 
+// debug
+// echo '<pre>';
+// print_r($_SESSION);
+// echo '</pre>';
+
 // autoloader register
 $autoloader = new App\Core\Autoloader(__DIR__ . '/../src/');
 $autoloader->register();
@@ -33,6 +38,9 @@ $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHan
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
 $router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHandler::class, 'handleGetAllProductsPaginated']);
 $router->addRoute(HTTPMethod::GET, '/api/categories', [App\Handlers\API\CategoryHandler::class, 'handleGetAllCategory']);
+
+$router->addRoute(HTTPMethod::GET,'/api/seller/dashboard', [App\Handlers\API\SellerDashboardHandler::class, 'handleDashboard']);
+
 
 // non-API routes
 $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);
