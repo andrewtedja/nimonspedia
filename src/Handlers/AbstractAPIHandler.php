@@ -3,6 +3,7 @@
 namespace App\Handlers;
 
 use App\Core\HTTPStatusCode;
+use App\Core\Paginator;
 use App\Core\Response;
 
 abstract class AbstractAPIHandler extends AbstractHandler
@@ -12,8 +13,8 @@ abstract class AbstractAPIHandler extends AbstractHandler
         parent::__construct();
     }
 
-    protected function json(HTTPStatusCode $statusCode, string $message, ?array $data = null): void
+    protected function json(HTTPStatusCode $statusCode, string $message, ?array $data = null, ?Paginator $paginator = null): void
     {
-        Response::json($statusCode, $message, $data);
+        Response::json($statusCode, $message, $data, $paginator);
     }
 }

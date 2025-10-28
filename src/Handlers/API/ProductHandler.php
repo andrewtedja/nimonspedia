@@ -7,6 +7,8 @@ use App\Core\HTTPStatusCode;
 use App\Handlers\AbstractAPIHandler;
 use App\Services\ProductService;
 
+use App\Core\Paginator;
+
 class ProductHandler extends AbstractAPIHandler
 {
 
@@ -43,10 +45,11 @@ class ProductHandler extends AbstractAPIHandler
             $category = $request->query("category", '');
             $minPrice = $request->query("min_price", null);
             $maxPrice = $request->query("max_price", null);
-            $products = $this->productService->getAllProductsPaginated($page, $limit, $search, $category, $minPrice, $maxPrice);
+            [$products, $pagination] = $this->productService->getAllProductsPaginated($page, $limit, $search, $category, $minPrice, $maxPrice);
 
+            // echo implode(" ", $pagination->getMetadata());
             // response pakai json: status 200 (OK), message sukses, data array users
-            $this->json(HTTPStatusCode::from(200), "succesfully fetched all products", $products);
+            $this->json(HTTPStatusCode::from(200), "succesfully fetched all products", $products, $pagination);
 
         } catch (\Exception $e) {
 

@@ -21,7 +21,7 @@ class ProductService
     {
         $totalItems = $this->productRepository->countTotalProducts($search, $category, $minPrice, $maxPrice);
         $paginator = new Paginator($totalItems, $page, $limit);
-        return $this->productRepository->findPaginatedProducts($paginator->getLimit(), $paginator->getOffset(), $search, $category, $minPrice, $maxPrice);
+        return [$this->productRepository->findPaginatedProducts($paginator->getLimit(), $paginator->getOffset(), $search, $category, $minPrice, $maxPrice), $paginator];
     }
 
     public function getProductByID(int $productId): ?Product
