@@ -218,13 +218,29 @@ class ProductRepository
 
     // ========================== FOR SELLER ==========================
 
-    public function findByStore(int $storeId): array
+    // GET PRODUCT BY STORE (category)
+    public function findByStore(int $storeId, ?int $categoryId = null): array
     {
-        $sql = "SELECT * FROM product 
-                WHERE store_id = :store_id AND deleted_at IS NULL
-                ORDER BY updated_at DESC";
+        $sql = "SELECT 
+                p.*, 
+                STRING_AGG(c.name, ', ') AS category
+            FROM product p
+            LEFT JOIN category_item ci ON p.product_id = ci.product_id
+            LEFT JOIN category c ON ci.category_id = c.category_id
+            WHERE p.store_id = :store_id
+            AND p.deleted_at IS NULL";
+
+        $params = ['store_id' => $storeId];
+
+        if ($categoryId) {
+            $sql .= " AND c.category_id = :category_id";
+            $params['category_id'] = $categoryId;
+        }
+
+        $sql .= " GROUP BY p.product_id ORDER BY p.updated_at DESC";
+
         $stmt = $this->db->prepare($sql);
-        $stmt->execute(['store_id' => $storeId]);
+        $stmt->execute($params);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         return array_map(fn($r) => new Product($r), $rows);

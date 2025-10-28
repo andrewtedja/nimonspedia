@@ -32,7 +32,9 @@ class SellerProductHandler extends AbstractAPIHandler
 
         try {
             $sellerId = $_SESSION['user_id'];
-            $products = $this->productService->getProductsBySeller($sellerId);
+            $categoryId = $request->query('category_id');
+
+            $products = $this->productService->getProductsBySeller($sellerId, $categoryId);
             $this->json(HTTPStatusCode::from(200), 'Success', $products);
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::from(500), $e->getMessage());

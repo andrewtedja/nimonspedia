@@ -7,6 +7,19 @@
 </head>
 <body>
     <h2>Kelola Produk</h2>
+    
+    <form method="GET" action="/seller/products">
+    <label for="category_id">Filter by Category:</label>
+    <select name="category_id" id="category_id" onchange="this.form.submit()">
+        <option value="">Semua Kategori</option>
+        <?php foreach ($categories as $cat): ?>
+            <option value="<?= $cat->category_id ?>"
+                <?= ($selectedCategory == $cat->category_id) ? 'selected' : '' ?>>
+                <?= htmlspecialchars($cat->name) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    </form>
 
     <?php if (empty($products)) : ?>
         <p>No products yet. <a href="/seller/products/add">Add your first product</a></p>
@@ -23,14 +36,15 @@
                 </tr>
             </thead>
             <tbody>
+                // Todo: status
                 <?php foreach ($products as $p): ?>
                     <tr data-id="<?= htmlspecialchars($p->product_id) ?>">
                         <td><?= htmlspecialchars($p->product_name) ?></td>
-                        <td><?= htmlspecialchars($p->category_name) ?></td>
+                        <td><?= htmlspecialchars($p->category ?? '-') ?></td>
                         <td><?= number_format($p->price) ?></td>
                         <td><?= htmlspecialchars($p->stock) ?></td>
+                        <td></td> 
                         
-                        <td></td> // TODO : STATUS
                         <td>
                             <button class="edit-btn">Edit</button>
                             <button class="delete-btn">Delete</button>
