@@ -13,7 +13,7 @@ class ProductHandler extends AbstractAPIHandler
 {
 
     public function __construct(
-        private ProductService $productService
+        private ProductService $productService,
     )
     {
         parent::__construct();

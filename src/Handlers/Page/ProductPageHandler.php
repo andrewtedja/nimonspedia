@@ -5,11 +5,14 @@ namespace App\Handlers\Page;
 use App\Core\Request;
 use App\Handlers\AbstractPageHandler;
 use App\Services\CategoryService;
+use App\Services\ProductService;
+use Exception;
 
 class ProductPageHandler extends AbstractPageHandler
 {
     public function __construct(
-        private CategoryService $categoryService
+        private CategoryService $categoryService,
+        private ProductService $productService
     )
     {
         parent::__construct();
@@ -25,6 +28,19 @@ class ProductPageHandler extends AbstractPageHandler
         } catch (\Exception $e) {
             echo "Error: " . $e->getMessage();
         }
+    }
+
+    public function handleGetProductById(Request $request): void
+    {
+        $product_id = $request->params("id", null);
+
+        if ($product_id === null) {
+            throw new \Exception("invalid product ID");
+        }
+
+        $this->view('product-detail', [
+            "product_id" => $product_id
+        ]);
     }
 
 }

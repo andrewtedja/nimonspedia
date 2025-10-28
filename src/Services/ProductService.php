@@ -8,7 +8,7 @@ use App\Repositories\ProductRepository;
 use App\Repositories\StoreRepository;
 
 class ProductService
-{   
+{
     public function __construct(
         private ProductRepository $productRepository,
         private ?StoreRepository $storeRepository = null
@@ -28,7 +28,13 @@ class ProductService
 
     public function getProductByID(int $productId): ?Product
     {
-        return $this->productRepository->findById($productId);
+        $product = $this->productRepository->findById($productId);
+
+        // hydrate store for a single product. its fine
+        $product->store = $this->storeRepository->findById($product->store_id);
+
+        return $product;
+
     }
 
     // ======================== FOR SELLER ========================
