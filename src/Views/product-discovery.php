@@ -17,7 +17,11 @@
                 <h4>Kategori</h4>
                 <div id="category-filter-list">
                     <label>
-                        <input type="checkbox" name="category" value="all" checked> Semua Kategori
+                        <?php if ($category): ?>
+                            <?php foreach ($category as $k => $v): ?>
+                                <input type="checkbox" name="category" value="<?= htmlspecialchars($v->name, ENT_QUOTES, 'UTF-8') ?>">  <?= htmlspecialchars($v->name) ?>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
                     </label>
                 </div>
             </div>

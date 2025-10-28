@@ -46,8 +46,8 @@ class ProductHandler extends AbstractAPIHandler
             $minPrice = $request->query("min_price", null);
             $maxPrice = $request->query("max_price", null);
 
-            $search = explode(' ', $search_raw);
-            $category = explode(' ', $category_raw);
+            $search = $search_raw ? explode(' ', $search_raw) : [];
+            $category = $category_raw ? explode(' ', $category_raw) : [];
             [$products, $pagination] = $this->productService->getAllProductsPaginated($page, $limit, $search, $category, $minPrice, $maxPrice);
 
             // echo implode(" ", $pagination->getMetadata());

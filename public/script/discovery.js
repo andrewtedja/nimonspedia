@@ -57,7 +57,7 @@ function updateURL(metadata) {
     if (metadata.current_page > 1) params.set('page', metadata.current_page);
     if (currentState.limit !== 8) params.set('limit', currentState.limit);
     if (currentState.search) params.set('search', currentState.search);
-    if (currentState.categories.length > 0) params.set('categories', currentState.categories.join(','));
+    if (currentState.categories.length > 0) params.set('category', currentState.categories.join(' '));
     if (currentState.min_price) params.set('min_price', currentState.min_price);
     if (currentState.max_price) params.set('max_price', currentState.max_price);
 
@@ -127,14 +127,14 @@ async function fetchProducts(page = currentState.page) {
     params.set('page', currentState.page);
     params.set('limit', currentState.limit);
     if (currentState.search) params.set('search', currentState.search);
-    if (currentState.categories.length > 0) params.set('categories', currentState.categories.join(','));
+    if (currentState.categories.length > 0) params.set('category', currentState.categories.join(' '));
     if (currentState.min_price) params.set('min_price', currentState.min_price);
     if (currentState.max_price) params.set('max_price', currentState.max_price);
 
     try {
         const url = `/api/products?${params.toString()}`;
         console.log(url)
-        const response = await fetch(encodeURI(url));
+        const response = await fetch(url);
         const data = await response.json();
 
         // update DOM

@@ -3,8 +3,8 @@
 namespace App\Repositories;
 
 use App\Core\Database;
+use App\Models\Category;
 use App\Models\Product;
-use App\Models\User;
 use PDO;
 
 class ProductRepository
@@ -68,10 +68,18 @@ class ProductRepository
 
     public function countTotalProducts(array $search = [], array $category = [], ?int $minPrice = null, ?int $maxPrice = null): int
     {
-        $conditions = [];
+        $conditions = ["product.product_id IN (SELECT product_id FROM category_product)"];
         $params = [];
 
         // $conditions[] = "deleted_at IS NULL";
+
+        $categoryConditions = [];
+        if ($category) {
+            foreach ($category as $key => $value) {
+                $categoryConditions[] = "name = :nijika{$key}";
+                $params[":nijika{$key}"] = $value;
+            }
+        }
 
         if ($search) {
             $search_where = [];
@@ -83,12 +91,6 @@ class ProductRepository
             $conditions[] = '(' . implode(' OR ', $search_where) . ')';
         }
 
-        if ($category) {
-            foreach ($category as $key => $value) {
-                $conditions[] = "category.name ILIKE :category{$key}";
-                $params[":category{$key}"] = '%' . $value . '%';
-            }
-        }
 
         if ($minPrice) {
             $conditions[] = "price >= :min_price";
@@ -100,13 +102,20 @@ class ProductRepository
             $params[':max_price'] = $maxPrice;
         }
 
+        $whereClause = 'WHERE ' . implode(' AND ', $conditions);
+        $categoryWhereClause = count($categoryConditions) > 0 ? 'WHERE ' . implode(' OR ', $categoryConditions) : '';
         $whereClause = count($conditions) > 0 ? 'WHERE ' . implode(' AND ', $conditions) : '';
 
-        $sql = "SELECT COUNT(product.product_id)
+        $sql = "WITH category_product AS (
+                    SELECT product_id
+                    FROM category
+                        NATURAL JOIN category_item
+                    {$categoryWhereClause}
+                )
+                SELECT COUNT(product.product_id)
                 FROM product
-                JOIN category_item ON product.product_id = category_item.product_id
-                JOIN category ON category.category_id = category_item.category_id
                 {$whereClause}";
+
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
@@ -116,10 +125,18 @@ class ProductRepository
 
     public function findPaginatedProducts(int $limit, int $offset, array $search = [], ?array $category = [], ?int $minPrice = null, ?int $maxPrice = null): array
     {
-        $conditions = [];
+        $conditions = ["product.product_id IN (SELECT product_id FROM category_product)"];
         $params = [];
 
         // $conditions[] = "deleted_at IS NULL";
+
+        $categoryConditions = [];
+        if ($category) {
+            foreach ($category as $key => $value) {
+                $categoryConditions[] = "name = :nijika{$key}";
+                $params[":nijika{$key}"] = $value;
+            }
+        }
 
         if ($search) {
             $search_where = [];
@@ -131,12 +148,6 @@ class ProductRepository
             $conditions[] = '(' . implode(' OR ', $search_where) . ')';
         }
 
-        if ($category) {
-            foreach ($category as $key => $value) {
-                $conditions[] = "category.name ILIKE :category{$key}";
-                $params[":category{$key}"] = '%' . $value . '%';
-            }
-        }
 
         if ($minPrice) {
             $conditions[] = "price >= :min_price";
@@ -148,19 +159,30 @@ class ProductRepository
             $params[':max_price'] = $maxPrice;
         }
 
-        $whereClause = count($conditions) > 0 ? 'WHERE ' . implode(' AND ', $conditions) : '';
 
-        $sql = "SELECT product.*, category.name as category FROM product
-                JOIN category_item ON product.product_id = category_item.product_id
-                JOIN category ON category.category_id = category_item.category_id
+        $whereClause = 'WHERE ' . implode(' AND ', $conditions);
+        $categoryWhereClause = count($categoryConditions) > 0 ? 'WHERE ' . implode(' OR ', $categoryConditions) : '';
+
+
+        $sql = "WITH category_product AS (
+                    SELECT product_id
+                    FROM category
+                        NATURAL JOIN category_item
+                    {$categoryWhereClause}
+                )
+                SELECT * FROM product
                 {$whereClause}
-                LIMIT :limit OFFSET :offset";
+                LIMIT :limit
+                OFFSET :offset
+                ";
 
         $params[':limit'] = $limit;
         $params[':offset'] = $offset;
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
+
+        // echo $sql;
 
         $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $products = [];
