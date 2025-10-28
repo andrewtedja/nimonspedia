@@ -19,11 +19,11 @@ class ProductService
         return $this->productRepository->findAll();
     }
 
-    public function getAllProductsPaginated(int $page, int $limit, array $search = [], array $category = [], ?int $minPrice = null, ?int $maxPrice = null): array
+    public function getAllProductsPaginated(int $page, int $limit, array $search = [], array $category = [], ?int $minPrice = null, ?int $maxPrice = null, ?int $storeId = null): array
     {
-        $totalItems = $this->productRepository->countTotalProducts($search, $category, $minPrice, $maxPrice);
+        $totalItems = $this->productRepository->countTotalProducts($search, $category, $minPrice, $maxPrice, $storeId);
         $paginator = new Paginator($totalItems, $page, $limit);
-        return [$this->productRepository->findPaginatedProducts($paginator->getLimit(), $paginator->getOffset(), $search, $category, $minPrice, $maxPrice), $paginator];
+        return [$this->productRepository->findPaginatedProducts($paginator->getLimit(), $paginator->getOffset(), $search, $category, $minPrice, $maxPrice, $storeId), $paginator];
     }
 
     public function getProductByID(int $productId): ?Product

@@ -66,7 +66,7 @@ class ProductRepository
         return $products;
     }
 
-    public function countTotalProducts(array $search = [], array $category = [], ?int $minPrice = null, ?int $maxPrice = null): int
+    public function countTotalProducts(array $search = [], array $category = [], ?int $minPrice = null, ?int $maxPrice = null, ?int $storeId = null): int
     {
         $conditions = ["product.product_id IN (SELECT product_id FROM category_product)"];
         $params = [];
@@ -100,6 +100,11 @@ class ProductRepository
         if ($maxPrice) {
             $conditions[] = "price <= :max_price";
             $params[':max_price'] = $maxPrice;
+        }
+
+        if ($storeId) {
+            $conditions[] = "store_id = :store_id";
+            $params[':store_id'] = $storeId;
         }
 
         $whereClause = 'WHERE ' . implode(' AND ', $conditions);
@@ -123,7 +128,7 @@ class ProductRepository
         return (int)$stmt->fetchColumn();
     }
 
-    public function findPaginatedProducts(int $limit, int $offset, array $search = [], ?array $category = [], ?int $minPrice = null, ?int $maxPrice = null): array
+    public function findPaginatedProducts(int $limit, int $offset, array $search = [], ?array $category = [], ?int $minPrice = null, ?int $maxPrice = null, ?int $storeId = null): array
     {
         $conditions = ["product.product_id IN (SELECT product_id FROM category_product)"];
         $params = [];
@@ -159,6 +164,10 @@ class ProductRepository
             $params[':max_price'] = $maxPrice;
         }
 
+        if ($storeId) {
+            $conditions[] = "store_id = :store_id";
+            $params[':store_id'] = $storeId;
+        }
 
         $whereClause = 'WHERE ' . implode(' AND ', $conditions);
         $categoryWhereClause = count($categoryConditions) > 0 ? 'WHERE ' . implode(' OR ', $categoryConditions) : '';
@@ -221,8 +230,8 @@ class ProductRepository
     // GET PRODUCT BY STORE (category)
     public function findByStore(int $storeId, ?int $categoryId = null): array
     {
-        $sql = "SELECT 
-                p.*, 
+        $sql = "SELECT
+                p.*,
                 STRING_AGG(c.name, ', ') AS category
             FROM product p
             LEFT JOIN category_item ci ON p.product_id = ci.product_id
@@ -250,8 +259,8 @@ class ProductRepository
     public function countUniqueProductsByStore(int $storeId): int
     {
         $stmt = $this->db->prepare(
-            "SELECT COUNT(DISTINCT product_id) 
-             FROM product 
+            "SELECT COUNT(DISTINCT product_id)
+             FROM product
              WHERE store_id = :store_id AND deleted_at IS NULL"
         );
         $stmt->execute(['store_id' => $storeId]);
@@ -262,10 +271,10 @@ class ProductRepository
     public function countLowStock(int $storeId, int $threshold = 10): int
     {
         $stmt = $this->db->prepare(
-            "SELECT COUNT(*) 
-             FROM product 
-             WHERE store_id = :store_id 
-               AND stock < :threshold 
+            "SELECT COUNT(*)
+             FROM product
+             WHERE store_id = :store_id
+               AND stock < :threshold
                AND deleted_at IS NULL"
         );
         $stmt->execute([
@@ -279,8 +288,8 @@ class ProductRepository
     public function softDelete(Product $product): bool
     {
         $stmt = $this->db->prepare("
-            UPDATE product 
-            SET deleted_at = NOW() 
+            UPDATE product
+            SET deleted_at = NOW()
             WHERE product_id = :id
         ");
         return $stmt->execute(['id' => $product->product_id]);
