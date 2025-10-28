@@ -121,7 +121,11 @@ class Router
 
             $request = new Request($params);
 
-            $controller->$methodName($request);
+            try {
+                $controller->$methodName($request);
+            } catch (\Exception $e) {
+                $this->handleError("Request handling error.", 500);
+            }
         } else {
             $this->handleError("Invalid route handler format.", 500);
         }
