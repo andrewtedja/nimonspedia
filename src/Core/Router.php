@@ -9,6 +9,7 @@ class Router
 {
     // [METHOD => [URI => ['handler' => [Controller, Method], 'middleware' => [MiddlewareClass::class, ...]]]]
     protected array $routes = [];
+    protected array $patternRoutes = [];
     public function __construct(protected DIContainer $container) {}
 
     /**
@@ -22,10 +23,23 @@ class Router
     public function addRoute(HTTPMethod $method, string $uri, array $handler, array $middlewares = []): void
     {
         $uri = $this->normalizeUri($uri);
-        $this->routes[$method->name][$uri] = [
-            'handler' => $handler,
-            'middleware' => $middlewares
-        ];
+        $regex = preg_replace('#\((\w+)\)#', '(?P<$1>[^/]+)', $uri);
+
+
+        if ($regex === $uri) {
+            $this->routes[$method->name][$uri] = [
+                'handler' => $handler,
+                'middleware' => $middlewares
+            ];
+        } else {
+            $regex = '#^' . $regex . '$#';
+            $this->patternRoutes[$regex] = [
+                'uri' => $uri,
+                'method' => $method->name,
+                'handler' => $handler,
+                'middleware' => $middlewares
+            ];
+        }
     }
 
     public function serve(): void
@@ -34,13 +48,36 @@ class Router
         $uri = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
         $uri = $this->normalizeUri($uri);
 
+        $found = false;
         if (isset($this->routes[$method]) && array_key_exists($uri, $this->routes[$method])) {
             $route = $this->routes[$method][$uri];
 
             $this->executeMiddlewares($route['middleware']);
 
             $this->executeHandler($route['handler']);
+
+            $found = true;
         } else {
+            foreach ($this->patternRoutes as $pattern => $v) {
+                // echo $pattern;
+                if (isset($v['method']) && $v['method'] === $method && preg_match($pattern, $uri, $matches)) {
+                    $this->executeMiddlewares($v['middleware']);
+
+                    $params = array_filter(
+                        $matches,
+                        fn($k) => !is_int($k),
+                        ARRAY_FILTER_USE_KEY
+                    );
+
+
+                    $this->executeHandler($v['handler'], $params);
+                    $found = true;
+                    break;
+                }
+            }
+        }
+
+        if (!$found) {
             $this->handleNotFound();
         }
     }
@@ -64,7 +101,7 @@ class Router
         }
     }
 
-    protected function executeHandler(array $handler): void
+    protected function executeHandler(array $handler, array $params = []): void
     {
         if (count($handler) === 2) {
             $controllerClass = $handler[0];
@@ -81,7 +118,8 @@ class Router
                 $this->handleError("Controller method '{$methodName}' not found in '{$controllerClass}'.", 500);
                 return;
             }
-            $request = new Request();
+
+            $request = new Request($params);
 
             $controller->$methodName($request);
         } else {
