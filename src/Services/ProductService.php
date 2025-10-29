@@ -39,7 +39,7 @@ class ProductService
 
     // ======================== FOR SELLER ========================
 
-    public function getProductsBySeller(int $sellerId, ?int $categoryId = null): array
+    public function getProductsBySeller(int $sellerId, ?int $categoryId = null, ?string $search = null): array
     {
         if (!$this->storeRepository) {
             throw new \Exception("StoreRepository not available");
@@ -50,7 +50,7 @@ class ProductService
             throw new \Exception("Store not found for this seller");
         }
 
-        return $this->productRepository->findByStore($store->store_id, $categoryId);
+        return $this->productRepository->findByStore($store->store_id, $categoryId, $search);
     }
 
     public function deleteProduct(int $productId, int $sellerId): bool
