@@ -126,6 +126,59 @@ input::placeholder {
   text-align: center;
 }
 
+.username {
+  margin-bottom: 0.55rem;
+}
+
+.address {
+  margin-top: 0.75rem;
+}
+
+.user-type {
+  width: 100%;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.user-type > .radio-container {
+  width: 100%;
+  border: 10px solid #00aa5b;
+  border-radius: 15px;
+  display: flex;
+  background-color: #00aa5b;
+  align-content: center;
+  justify-items: center;
+  margin-top: -0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.user-type > * > label {
+  margin-left: 0.3rem;
+  margin-right: 0.3rem;
+  align-content: center;
+  color: white;
+  justify-content: center;
+}
+
+.penjual {
+  margin-left: 1rem;
+}
+
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+}
+
+.mt055 {
+  margin-top: 0.55rem;
+}
+
+.penjual-info {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #07140e;
+}
 @media (min-width: 401px) {
   body {
     display: flex;
@@ -142,7 +195,7 @@ input::placeholder {
   }
 
   .form-header {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
   }
 
   .page-title > h1 {
@@ -154,11 +207,13 @@ input::placeholder {
     background-color: #ffffff;
     border-radius: 0.9rem;
     box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.1);
-    width: 20rem;
-    padding: 0.75rem 1.5rem 1rem 1.5rem;
+    width: 25rem;
+    padding: 0.75rem 1rem 1rem 1rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    margin-bottom: 2rem;
+    margin-top: -1rem;
   }
 
   .form-header {
