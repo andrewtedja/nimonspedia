@@ -104,8 +104,8 @@ input::placeholder {
 
 .btn-submit {
   margin-top: 0.5rem;
-  color: #aab4c8;
-  background-color: #e4ebf5;
+  color: white;
+  background-color: #00aa5b;
   border: 0px;
   font-weight: 800;
   font-size: 14px;
@@ -114,7 +114,7 @@ input::placeholder {
 }
 
 .btn-submit:hover {
-  background-color: #00aa5b;
+  background-color: #019b53;
   color: white;
   cursor: pointer;
   transition-property: color, background-color;
