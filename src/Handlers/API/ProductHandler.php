@@ -13,7 +13,7 @@ class ProductHandler extends AbstractAPIHandler
 {
 
     public function __construct(
-        private ProductService $productService
+        private ProductService $productService,
     )
     {
         parent::__construct();
@@ -46,9 +46,11 @@ class ProductHandler extends AbstractAPIHandler
             $minPrice = $request->query("min_price", null);
             $maxPrice = $request->query("max_price", null);
 
+            $store_id = $request->query("store_id", null);
+
             $search = $search_raw ? explode(' ', $search_raw) : [];
             $category = $category_raw ? explode(' ', $category_raw) : [];
-            [$products, $pagination] = $this->productService->getAllProductsPaginated($page, $limit, $search, $category, $minPrice, $maxPrice);
+            [$products, $pagination] = $this->productService->getAllProductsPaginated($page, $limit, $search, $category, $minPrice, $maxPrice, $store_id);
 
             // echo implode(" ", $pagination->getMetadata());
             // response pakai json: status 200 (OK), message sukses, data array users
