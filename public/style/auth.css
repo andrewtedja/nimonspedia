@@ -68,6 +68,7 @@ a {
 }
 
 .text-input {
+  position: relative;
   width: 100%;
 }
 
@@ -182,6 +183,32 @@ input[type="radio"] {
 
 .hidden {
   display: none;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 6px; 
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-btn img {
+  opacity: 0.8;
+  width: 20px;
+  height: 20px;
+  transition: opacity 0.2s ease;
+}
+
+.eye-btn:hover img {
+  opacity: 0.6;
 }
 
 @media (min-width: 401px) {

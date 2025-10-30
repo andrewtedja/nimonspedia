@@ -31,6 +31,9 @@
             </div>
             <div class="text-input password">
               <input type="password" name="password" placeholder="Password" />
+              <button type="button" class="eye-btn toggle-password">
+                <img src="assets/eye-password-show-svgrepo-com.svg" alt="Show Password" />
+              </button>
             </div>
           </div>
           <div class="help">
@@ -49,5 +52,6 @@
         </p>
       </div>
     </div>
+    <script src="script/auth.js"></script>
   </body>
 </html>

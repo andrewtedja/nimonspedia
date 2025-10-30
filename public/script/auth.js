@@ -1,3 +1,21 @@
+const togglePassword = document.querySelectorAll(".toggle-password");
+
+togglePassword.forEach((btn) => {
+  const passwordInput = btn.previousElementSibling;
+  const eyeIcon = btn.querySelector("img");
+
+  btn.addEventListener("click", () => {
+    const isPassword = passwordInput.type === "password";
+    if (isPassword) {
+      passwordInput.type = "text";
+      eyeIcon.src = "../assets/eye-password-hide-svgrepo-com.svg";
+    } else {
+      passwordInput.type = "password";
+      eyeIcon.src = "../assets/eye-password-show-svgrepo-com.svg";
+    }
+  });
+});
+
 const allElementsHidden = document.querySelectorAll(".hidden");
 const clickedPembeli = document.getElementById("pembeli");
 const clickedPenjual = document.getElementById("penjual");
