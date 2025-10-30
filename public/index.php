@@ -3,6 +3,8 @@
 use App\Core\HTTPMethod;
 use App\Core\Database;
 use App\Core\DIContainer;
+use App\Core\Transaction\PdoTransactionControl;
+use App\Core\Transaction\TransactionControlInterface;
 
 require_once __DIR__ . '/../src/Core/Autoloader.php';
 session_start();
@@ -29,6 +31,10 @@ $container->set(Database::class, fn() => new Database(
     $config['database'],
     $config['user'],
     $config['password']
+));
+
+$container->set(TransactionControlInterface::class, fn() => new PdoTransactionControl(
+    $container->get(Database::class)
 ));
 
 $router = new App\Core\Router($container);

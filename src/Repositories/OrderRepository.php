@@ -22,8 +22,8 @@ class OrderRepository
     public function save(Order $order): int
     {
         $sql = "INSERT INTO {$this->tableName}
-                (buyer_id, store_id, total_price, shipping_address, order_status, reject_reason, confirmed_at, delivery_time, received_at, created_at)
-                VALUES (:buyer_id, :store_id, :total_price, :shipping_address, :order_status, :reject_reason, :confirmed_at, :delivery_time, :received_at, NOW())
+                (buyer_id, store_id, total_price, shipping_address, status, reject_reason, confirmed_at, delivery_time, received_at, created_at)
+                VALUES (:buyer_id, :store_id, :total_price, :shipping_address, :status, :reject_reason, :confirmed_at, :delivery_time, :received_at, NOW())
                 RETURNING order_id";
 
         $stmt = $this->db->prepare($sql);
@@ -33,7 +33,7 @@ class OrderRepository
             ':store_id' => $order->store_id,
             ':total_price' => $order->total_price,
             ':shipping_address' => $order->shipping_address,
-            ':order_status' => OrderStatus::from($order->order_status),
+            ':status' => OrderStatus::from($order->order_status)->value,
             ':reject_reason' => $order->reject_reason,
             ':confirmed_at' => $order->confirmed_at,
             ':delivery_time' => $order->delivery_time,
@@ -96,7 +96,7 @@ class OrderRepository
             ':store_id' => $order->store_id,
             ':total_price' => $order->total_price,
             ':shipping_address' => $order->shipping_address,
-            ':status' => OrderStatus::from($order->status),
+            ':status' => OrderStatus::from($order->order_status),
             ':reject_reason' => $order->reject_reason,
             ':confirmed_at' => $order->confirmed_at,
             ':delivery_time' => $order->delivery_time,
@@ -108,30 +108,30 @@ class OrderRepository
     // GET count of orders by store and status
     public function countByStoreAndStatus(int $storeId, string $status): int
     {
-        $sql = "SELECT COUNT(*) FROM {$this->tableName} 
-                WHERE store_id = :store_id 
+        $sql = "SELECT COUNT(*) FROM {$this->tableName}
+                WHERE store_id = :store_id
                 AND status = :status";
-        
+
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
             'store_id' => $storeId,
             'status' => $status
         ]);
-        
+
         return (int) $stmt->fetchColumn();
     }
 
     // GET total revenue (total harga semua order on_delivery/received) by store
     public function getTotalRevenueByStore(int $storeId): float
     {
-        $sql = "SELECT COALESCE(SUM(total_price), 0) 
-                FROM {$this->tableName} 
-                WHERE store_id = :store_id 
+        $sql = "SELECT COALESCE(SUM(total_price), 0)
+                FROM {$this->tableName}
+                WHERE store_id = :store_id
                 AND status IN ('on_delivery', 'received')";
-        
+
         $stmt = $this->db->prepare($sql);
         $stmt->execute(['store_id' => $storeId]);
-        
+
         return (float) $stmt->fetchColumn();
     }
 
@@ -145,13 +145,13 @@ class OrderRepository
                 WHERE o.store_id = :store_id
                 ORDER BY o.created_at DESC
                 LIMIT :limit";
-        
+
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
             'store_id' => $storeId,
             'limit' => $limit
         ]);
-        
+
         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
         return array_map(fn($row) => new Order($row), $results);
     }

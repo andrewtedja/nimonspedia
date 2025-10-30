@@ -9,7 +9,7 @@ class Order
     public int $store_id;
     public int $total_price;
     public string $shipping_address;
-    public string $order_status;
+    public string $order_status = OrderStatus::WAITING_APPROVAL->value;
     public ?string $reject_reason = null;
     public ?\DateTime $confirmed_at = null;
     public ?\DateTime $delivery_time = null;

@@ -170,7 +170,7 @@ function renderSummary(data) {
 
         let localTotal = 0;
         group.items.forEach(item => {
-            localTotal = item.quantity * item.product.price;
+            localTotal += (item.quantity * item.product.price);
         });
         grandTotal += localTotal;
 
