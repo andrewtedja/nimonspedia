@@ -45,6 +45,7 @@ $router->addRoute(HTTPMethod::GET, '/api/products/(id)', [App\Handlers\API\Produ
 $router->addRoute(HTTPMethod::GET, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleGetSellerProducts']);
 $router->addRoute(HTTPMethod::DELETE, '/api/seller/products/(id)', [App\Handlers\API\SellerProductHandler::class, 'handleDeleteProductById']);
 $router->addRoute(HTTPMethod::POST, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleCreateProduct']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/products/(id)/update', [App\Handlers\API\SellerProductHandler::class, 'handleUpdateProduct']);
 
 // non-API routes
 $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);
@@ -57,5 +58,5 @@ $router->addRoute(HTTPMethod::GET, '/store/(id)', [App\Handlers\Page\StorePageHa
 
 $router->addRoute(HTTPMethod::GET, '/seller/products', [App\Handlers\Page\SellerProductPageHandler::class, 'handleSellerProductList']);
 $router->addRoute(HTTPMethod::GET, '/seller/products/new', [App\Handlers\Page\SellerAddProductPageHandler::class, 'handleAddProductPage']);
-
+$router->addRoute(HTTPMethod::GET, '/seller/edit', [App\Handlers\Page\SellerEditProductPageHandler::class, 'handleEditProductPage']);
 $router->serve();

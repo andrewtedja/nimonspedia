@@ -229,27 +229,62 @@ class ProductRepository
     }
 
     /**
-     * Update user data in db
+     * Update product data in db
      */
-    public function update(Product $product): bool
+    public function update(Product $product, array $categoryIds = []): bool
     {
-        $sql = "UPDATE {$this->tableName} SET
-                product_name = :product_name,
-                description = :description,
-                price = :price,
-                stock = :stock,
-                main_image_path = :main_image_path
-                WHERE product_id = :product_id";
+        $this->db->beginTransaction();
 
-        $stmt = $this->db->prepare($sql);
+        try {
+            $sql = "UPDATE {$this->tableName} SET
+                    product_name = :product_name,
+                    description = :description,
+                    price = :price,
+                    stock = :stock,
+                    main_image_path = :main_image_path,
+                    updated_at = NOW()
+                    WHERE product_id = :product_id";
 
-        return $stmt->execute([
-            ':product_name' => $product->product_name,
-            ':description' => $product->description,
-            ':price' => $product->price,
-            ':stock' => $product->stock,
-            ':main_image_path' => $product->main_image_path,
-        ]);
+            $stmt = $this->db->prepare($sql);
+            $success = $stmt->execute([
+                ':product_id' => $product->product_id,
+                ':product_name' => $product->product_name,
+                ':description' => $product->description,
+                ':price' => $product->price,
+                ':stock' => $product->stock,
+                ':main_image_path' => $product->main_image_path
+            ]);
+
+            if (!$success) {
+                throw new \Exception("Failed to update product");
+            }
+
+            // Update categories if provided
+            if (!empty($categoryIds)) {
+                // Remove existing categories
+                $stmt = $this->db->prepare("DELETE FROM category_item WHERE product_id = :product_id");
+                $stmt->execute([':product_id' => $product->product_id]);
+
+                // Add new categories
+                $stmt = $this->db->prepare("
+                    INSERT INTO category_item (category_id, product_id)
+                    VALUES (:category_id, :product_id)
+                ");
+                
+                foreach ($categoryIds as $categoryId) {
+                    $stmt->execute([
+                        ':category_id' => $categoryId,
+                        ':product_id' => $product->product_id
+                    ]);
+                }
+            }
+
+            $this->db->commit();
+            return true;
+        } catch (\Exception $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
     }
 
     // ========================== FOR SELLER ==========================
@@ -342,5 +377,20 @@ class ProductRepository
             WHERE product_id = :id
         ");
         return $stmt->execute(['id' => $product->product_id]);
+    }
+
+    // Find product category
+    public function findProductCategory(int $productId): ?Category
+    {
+        $sql = "SELECT c.* FROM category c
+                JOIN category_item ci ON c.category_id = ci.category_id
+                WHERE ci.product_id = :product_id
+                LIMIT 1";
+                
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['product_id' => $productId]);
+        $data = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        return $data ? new Category($data) : null;
     }
 }

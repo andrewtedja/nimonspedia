@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title><?= htmlspecialchars($title ?? 'Seller - Product Management') ?></title>
+    <link rel="stylesheet" href="/style/seller-modal.css">
     <link rel="stylesheet" href="/style/product-management.css">
     <link rel="stylesheet" href="/style/toast.css" />
     <link rel="stylesheet" href="/style/seller-navbar.css" />
@@ -99,8 +100,20 @@
                                 <td><?= htmlspecialchars($p->stock) ?></td>
                                 <td></td> 
                                 <td>
-                                    <a href="/seller/edit?product_id=<?= htmlspecialchars($p->product_id) ?>" class="edit-btn">Edit</a>
-                                    <button class="delete-btn">Delete</button>
+                                    <a href="/seller/edit?product_id=<?= htmlspecialchars($p->product_id) ?>" class="edit-btn" title="Edit">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 20h9" />
+                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                                        </svg>
+                                    </a>
+
+                                    <button class="delete-btn" title="Delete">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6" />
+                                            <path d="M19 6l-2 14H7L5 6" />
+                                            <path d="M10 11v6M14 11v6M9 6V4h6v2" />
+                                        </svg>
+                                    </button>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

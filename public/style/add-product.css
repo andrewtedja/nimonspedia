@@ -2,6 +2,7 @@
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
+	font-family: sans-serif;
 }
 
 #editor {
@@ -24,7 +25,6 @@
 .add-product-inner {
 	width: 100%;
 	max-width: 1000px;
-	overflow: hidden;
 }
 
 /*  Header  */
@@ -140,7 +140,6 @@
 	object-fit: cover;
 	border-radius: 8px;
 	margin-bottom: 8px;
-	box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
 }
 
 .preview-text {
@@ -158,7 +157,6 @@
 	object-fit: cover;
 	border-radius: 12px;
 	margin-bottom: 8px;
-	box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
 	cursor: pointer;
 }
 

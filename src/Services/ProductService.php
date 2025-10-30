@@ -2,10 +2,13 @@
 
 namespace App\Services;
 
+use App\Models\Category;
 use App\Models\Product;
 use App\Core\Paginator;
 use App\Repositories\ProductRepository;
 use App\Repositories\StoreRepository;
+use App\Repositories\CategoryRepository;
+
 
 class ProductService
 {
@@ -125,4 +128,49 @@ class ProductService
         return $this->productRepository->softDelete($product);
     }
 
+    // for edit
+    // GET Product:id dari Seller
+    public function getProductByIdAndSeller(int $productId, int $sellerId): ?Product
+    {
+        if (!$this->storeRepository) {
+            throw new \Exception("StoreRepository not available");
+        }
+
+        $store = $this->storeRepository->findByUserId($sellerId);
+        if (!$store) {
+            return null;
+        }
+
+        $product = $this->productRepository->findById($productId);
+        if (!$product || $product->store_id !== $store->store_id) {
+            return null;
+        }
+
+        return $product;
+    }
+
+    // GET category dari Product
+    public function getProductCategory(int $productId): ?Category
+    {
+        return $this->productRepository->findProductCategory($productId);
+    }
+
+    // UPDATE Product
+    public function updateProduct(array $data, array $categoryIds = []): bool
+    {
+        if (empty($data['product_name']) || strlen($data['product_name']) > 200) {
+            throw new \Exception("Product name is required and must be less than 200 characters");
+        }
+
+        if (!isset($data['price']) || $data['price'] < 1000) {
+            throw new \Exception("Price must be at least 1000");
+        }
+
+        if (!isset($data['stock']) || $data['stock'] < 0) {
+            throw new \Exception("Stock cannot be negative");
+        }
+
+        $product = new Product($data);
+        return $this->productRepository->update($product, $categoryIds);
+    }
 }

@@ -1,3 +1,10 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: sans-serif;
+}
+
 .navbar {
 	position: sticky;
 	top: 0;
@@ -99,4 +106,10 @@ a.logout {
 	.navbar-logo img {
 		height: 32px;
 	}
+}
+
+/* Make page content scrollable under the sticky navbar so dropdowns are not clipped */
+main {
+	overflow-y: auto;
+	max-height: calc(100vh - 72px); /* navbar height = 72px */
 }

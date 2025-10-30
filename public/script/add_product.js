@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		// Validate size (max 2MB)
 		if (file.size > 2 * 1024 * 1024) {
-			showToast("Ukuran maksimal 2MB!", "error");
+			showToast("Ukuran maksimal foto 2MB!", "error");
 			e.target.value = "";
 			return;
 		}
