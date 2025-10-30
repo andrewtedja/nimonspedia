@@ -12,4 +12,5 @@ class Product extends BaseModel
     public int $stock;
     public ?string $main_image_path = null;
     public ?string $category = null;
+    public ?Store $store = null;
 }

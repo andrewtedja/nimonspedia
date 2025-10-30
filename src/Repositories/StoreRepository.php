@@ -27,6 +27,16 @@ class StoreRepository
         return $data ? new Store($data) : null;
     }
 
+    // GET STORE BY STORE ID
+    public function findById(int $storeId): ?Store
+    {
+        $stmt = $this->db->prepare("SELECT * FROM store WHERE store_id = :id");
+        $stmt->execute(['id' => $storeId]);
+        $row = $stmt->fetch();
+        return $row ? new Store($row) : null;
+    }
+
+
     // CREATE STORE
     public function create(int $userId, string $storeName, ?string $desc = null): Store
     {

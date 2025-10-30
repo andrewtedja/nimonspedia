@@ -7,10 +7,14 @@ use App\Core\DIContainer;
 require_once __DIR__ . '/../src/Core/Autoloader.php';
 session_start();
 
-// debug
-// echo '<pre>';
-// print_r($_SESSION);
-// echo '</pre>';
+
+// // debug session
+// if (isset($_SESSION) && !empty($_SESSION)) {
+//     echo '<pre>';
+//     print_r($_SESSION);
+//     echo '</pre>';
+// }
+
 
 // autoloader register
 $autoloader = new App\Core\Autoloader(__DIR__ . '/../src/');
@@ -37,7 +41,12 @@ $router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIH
 $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
 $router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHandler::class, 'handleGetAllProductsPaginated']);
-$router->addRoute(HTTPMethod::GET, '/api/categories', [App\Handlers\API\CategoryHandler::class, 'handleGetAllCategory']);
+$router->addRoute(HTTPMethod::GET, '/api/products/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductById']);
+
+$router->addRoute(HTTPMethod::GET, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleGetSellerProducts']);
+$router->addRoute(HTTPMethod::DELETE, '/api/seller/products/(id)', [App\Handlers\API\SellerProductHandler::class, 'handleDeleteProductById']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleCreateProduct']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/products/(id)/update', [App\Handlers\API\SellerProductHandler::class, 'handleUpdateProduct']);
 
 $router->addRoute(HTTPMethod::GET,'/api/seller/dashboard', [App\Handlers\API\SellerDashboardHandler::class, 'handleDashboard']);
 
@@ -48,6 +57,11 @@ $router->addRoute(HTTPMethod::GET, '/test-form', [App\Handlers\Page\TestPageHand
 $router->addRoute(HTTPMethod::GET, '/login', [App\Handlers\Page\AuthPageHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::GET, '/register', [App\Handlers\Page\AuthPageHandler::class, 'handleRegister']);
 $router->addRoute(HTTPMethod::GET, '/products', [App\Handlers\Page\ProductPageHandler::class, 'handleProductDiscovery']);
+$router->addRoute(HTTPMethod::GET, '/products/(id)', [App\Handlers\Page\ProductPageHandler::class, 'handleGetProductById']);
+$router->addRoute(HTTPMethod::GET, '/store/(id)', [App\Handlers\Page\StorePageHandler::class, 'handleGetStoreDetail']);
 
 
+$router->addRoute(HTTPMethod::GET, '/seller/products', [App\Handlers\Page\SellerProductPageHandler::class, 'handleSellerProductList']);
+$router->addRoute(HTTPMethod::GET, '/seller/products/new', [App\Handlers\Page\SellerAddProductPageHandler::class, 'handleAddProductPage']);
+$router->addRoute(HTTPMethod::GET, '/seller/edit', [App\Handlers\Page\SellerEditProductPageHandler::class, 'handleEditProductPage']);
 $router->serve();

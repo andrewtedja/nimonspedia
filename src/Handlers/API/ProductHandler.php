@@ -13,7 +13,7 @@ class ProductHandler extends AbstractAPIHandler
 {
 
     public function __construct(
-        private ProductService $productService
+        private ProductService $productService,
     )
     {
         parent::__construct();
@@ -46,13 +46,41 @@ class ProductHandler extends AbstractAPIHandler
             $minPrice = $request->query("min_price", null);
             $maxPrice = $request->query("max_price", null);
 
-            $search = explode(' ', $search_raw);
-            $category = explode(' ', $category_raw);
-            [$products, $pagination] = $this->productService->getAllProductsPaginated($page, $limit, $search, $category, $minPrice, $maxPrice);
+            $store_id = $request->query("store_id", null);
+
+            $search = $search_raw ? explode(' ', $search_raw) : [];
+            $category = $category_raw ? explode(' ', $category_raw) : [];
+            [$products, $pagination] = $this->productService->getAllProductsPaginated($page, $limit, $search, $category, $minPrice, $maxPrice, $store_id);
 
             // echo implode(" ", $pagination->getMetadata());
             // response pakai json: status 200 (OK), message sukses, data array users
             $this->json(HTTPStatusCode::from(200), "succesfully fetched all products", $products, $pagination);
+
+        } catch (\Exception $e) {
+
+            // response pakai json: status 500 (internal server error), error message, tanpa data
+            $this->json(HTTPStatusCode::InternalServerError, "failed to fetch products: ". $e->getMessage());
+        }
+    }
+
+    public function handleGetProductById(Request $request): void
+    {
+        try {
+            $product_id = $request->params("id", null);
+
+            if ($product_id === null) {
+                $this->json(HTTPStatusCode::InternalServerError, "Invalid product ID: " . $product_id);
+                return;
+            }
+
+            $product = $this->productService->getProductByID($product_id);
+
+            // response pakai json: status 200 (OK), message sukses, data array users
+            if ($product) {
+                $this->json(HTTPStatusCode::from(200), "succesfully fetched all products", $product);
+            } else {
+                $this->json(HTTPStatusCode::from(404), "Invalid product ID");
+            }
 
         } catch (\Exception $e) {
 

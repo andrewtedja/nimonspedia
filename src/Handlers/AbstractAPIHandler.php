@@ -13,7 +13,7 @@ abstract class AbstractAPIHandler extends AbstractHandler
         parent::__construct();
     }
 
-    protected function json(HTTPStatusCode $statusCode, string $message, ?array $data = null, ?Paginator $paginator = null): void
+    protected function json(HTTPStatusCode $statusCode, string $message, mixed $data = null, ?Paginator $paginator = null): void
     {
         Response::json($statusCode, $message, $data, $paginator);
     }
