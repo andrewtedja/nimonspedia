@@ -1,0 +1,86 @@
+/* ===============================
+   Global Modal Styles (Unified)
+   =============================== */
+
+.modal {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: rgba(0, 0, 0, 0.35);
+	z-index: 2000;
+	transition: opacity 0.25s ease;
+}
+
+.hidden {
+	display: none;
+}
+
+.modal-content {
+	background: #fff;
+	padding: 1em 1.5em;
+	border-radius: 8px;
+	text-align: center;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+	min-width: 320px;
+	max-width: 90vw;
+}
+
+.modal-content h2 {
+	margin-bottom: 8px;
+	font-size: 500 !important;
+	color: #222;
+}
+
+.modal-content p {
+	font-size: 500 !important;
+	margin-bottom: 1.25em;
+	color: #333;
+}
+
+.modal-actions {
+	display: flex;
+	justify-content: center;
+	gap: 0.75em;
+}
+
+.modal-actions button {
+	border: none;
+	border-radius: 6px;
+	padding: 0.5em 1.2em;
+	cursor: pointer;
+	font-size: 0.95rem;
+	font-weight: 500;
+	transition: background-color 0.2s ease;
+}
+
+/* Confirm / Yes */
+.modal-actions .btn-confirm,
+#confirmYes {
+	background-color: #178715;
+	color: #fff;
+}
+.modal-actions .btn-confirm:hover,
+#confirmYes:hover {
+	background-color: #147112;
+}
+
+/* Cancel / No */
+.modal-actions .btn-cancel,
+#confirmNo {
+	background-color: #ccc;
+	color: #222;
+}
+.modal-actions .btn-cancel:hover,
+#confirmNo:hover {
+	background-color: #b5b5b5;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+	.modal-content {
+		width: 90%;
+		padding: 0.8em 1em;
+	}
+}

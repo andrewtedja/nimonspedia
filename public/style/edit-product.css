@@ -1,0 +1,27 @@
+body {
+	height: 100;
+	overflow: hidden; /* or auto */
+}
+
+.btn[disabled],
+.btn-primary[disabled] {
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+/* Preview image styling (same as add product) */
+.preview-image {
+	max-width: 100%;
+	max-height: 200px;
+	object-fit: contain;
+	border-radius: 8px;
+	margin-bottom: 8px;
+	display: flex;
+}
+
+.preview-text {
+	font-size: 14px;
+	color: #666;
+	margin: 8px 0 0;
+	text-align: center;
+}

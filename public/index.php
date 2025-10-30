@@ -14,6 +14,7 @@ session_start();
 //     echo '</pre>';
 // }
 
+
 // autoloader register
 $autoloader = new App\Core\Autoloader(__DIR__ . '/../src/');
 $autoloader->register();
@@ -48,8 +49,13 @@ $router->addRoute(HTTPMethod::DELETE, '/api/cart/(id)', [App\Handlers\API\BuyerT
 
 $router->addRoute(HTTPMethod::POST, '/api/checkout', [App\Handlers\API\BuyerTransactionHandler::class, 'handleCheckout']);
 
+$router->addRoute(HTTPMethod::GET,'/api/seller/dashboard', [App\Handlers\API\SellerDashboardHandler::class, 'handleDashboard']);
 $router->addRoute(HTTPMethod::GET, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleGetSellerProducts']);
 $router->addRoute(HTTPMethod::DELETE, '/api/seller/products/(id)', [App\Handlers\API\SellerProductHandler::class, 'handleDeleteProductById']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleCreateProduct']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/products/(id)/update', [App\Handlers\API\SellerProductHandler::class, 'handleUpdateProduct']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/store/update', [App\Handlers\API\SellerStoreHandler::class, 'handleUpdateStore']);
+
 
 // non-API routes
 $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);
@@ -63,7 +69,12 @@ $router->addRoute(HTTPMethod::GET, '/store/(id)', [App\Handlers\Page\StorePageHa
 $router->addRoute(HTTPMethod::GET, '/my-cart', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleShoppingCart']);
 $router->addRoute(HTTPMethod::GET, '/checkout', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleCheckout']);
 
+$router->addRoute(HTTPMethod::GET, '/seller/dashboard', [App\Handlers\Page\SellerDashboardPageHandler::class, 'handleDashboard']);
 $router->addRoute(HTTPMethod::GET, '/seller/products', [App\Handlers\Page\SellerProductPageHandler::class, 'handleSellerProductList']);
+$router->addRoute(HTTPMethod::GET, '/seller/products/new', [App\Handlers\Page\SellerAddProductPageHandler::class, 'handleAddProductPage']);
+$router->addRoute(HTTPMethod::GET, '/seller/edit', [App\Handlers\Page\SellerEditProductPageHandler::class, 'handleEditProductPage']);
+
 
 
 $router->serve();
+

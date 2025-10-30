@@ -82,11 +82,11 @@ class OrderRepository
                 store_id = :store_id,
                 total_price = :total_price,
                 shipping_address = :shipping_address,
-                order_status = :order_status,
+                status = :status,
                 reject_reason = :reject_reason,
                 confirmed_at = :confirmed_at,
                 delivery_time = :delivery_time,
-                received_at = :received_at,
+                received_at = :received_at
                 WHERE cart_item_id = :cart_item_id";
 
         $stmt = $this->db->prepare($sql);
@@ -96,12 +96,64 @@ class OrderRepository
             ':store_id' => $order->store_id,
             ':total_price' => $order->total_price,
             ':shipping_address' => $order->shipping_address,
-            ':order_status' => OrderStatus::from($order->order_status),
+            ':status' => OrderStatus::from($order->status),
             ':reject_reason' => $order->reject_reason,
             ':confirmed_at' => $order->confirmed_at,
             ':delivery_time' => $order->delivery_time,
             ':received_at' => $order->received_at
         ]);
+    }
+
+    // For seller
+    // GET count of orders by store and status
+    public function countByStoreAndStatus(int $storeId, string $status): int
+    {
+        $sql = "SELECT COUNT(*) FROM {$this->tableName} 
+                WHERE store_id = :store_id 
+                AND status = :status";
+        
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            'store_id' => $storeId,
+            'status' => $status
+        ]);
+        
+        return (int) $stmt->fetchColumn();
+    }
+
+    // GET total revenue (total harga semua order on_delivery/received) by store
+    public function getTotalRevenueByStore(int $storeId): float
+    {
+        $sql = "SELECT COALESCE(SUM(total_price), 0) 
+                FROM {$this->tableName} 
+                WHERE store_id = :store_id 
+                AND status IN ('on_delivery', 'received')";
+        
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['store_id' => $storeId]);
+        
+        return (float) $stmt->fetchColumn();
+    }
+
+
+    // GET recent orders dari store (order by last created order)
+    public function getRecentOrdersByStore(int $storeId, int $limit = 5): array
+    {
+        $sql = "SELECT o.*, u.username as buyer_name
+                FROM {$this->tableName} o
+                JOIN user_ u ON o.buyer_id = u.user_id
+                WHERE o.store_id = :store_id
+                ORDER BY o.created_at DESC
+                LIMIT :limit";
+        
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            'store_id' => $storeId,
+            'limit' => $limit
+        ]);
+        
+        $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return array_map(fn($row) => new Order($row), $results);
     }
 
 }

@@ -54,4 +54,20 @@ class StoreRepository
         $data = $stmt->fetch(PDO::FETCH_ASSOC);
         return new Store($data);
     }
+
+    public function update(int $storeId, string $storeName, string $desc): void
+    {
+        $stmt = $this->db->prepare("
+            UPDATE {$this->table}
+            SET store_name = :store_name,
+                store_description = :store_description,
+                updated_at = NOW()
+            WHERE store_id = :store_id
+        ");
+        $stmt->execute([
+            'store_name' => $storeName,
+            'store_description' => $desc,
+            'store_id' => $storeId,
+        ]);
+    }
 }
