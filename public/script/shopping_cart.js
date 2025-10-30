@@ -110,7 +110,7 @@ function removeItem(cartItemId) {
     }
 
     const xhr = new XMLHttpRequest();
-    xhr.open('DELETE', `/api/cart/item/${cartItemId}`, true);
+    xhr.open('DELETE', `/api/cart/${cartItemId}`, true);
 
     const btn = document.getElementById(`remove-btn-${cartItemId}`);
     const originalText = btn.innerHTML;

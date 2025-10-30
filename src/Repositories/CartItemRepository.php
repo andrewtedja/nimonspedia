@@ -86,6 +86,18 @@ class CartItemRepository
         return $cartItems;
     }
 
+    public function deleteById(int $cart_item_id): bool
+    {
+        $sql = "DELETE FROM {$this->tableName}
+                WHERE cart_item_id = :cart_item_id";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            ':cart_item_id' => $cart_item_id
+        ]);
+    }
+
     /**
      * Update cart item data in db
      */

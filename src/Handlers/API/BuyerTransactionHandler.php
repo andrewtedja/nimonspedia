@@ -79,10 +79,18 @@ class BuyerTransactionHandler extends AbstractAPIHandler
         }
 
         try {
-            $buyerId = $_SESSION['user_id'];
 
-            $userCart = $this->buyerTransactionService->getCartProductGroupedByStore($buyerId);
-            $this->json(HTTPStatusCode::from(200), 'Success', $userCart);
+            $cart_id = $request->params("id", null);
+
+            if ($cart_id === null) {
+                throw new \Exception("invalid cart ID");
+            }
+
+            if ($this->cartService->deleteCartByID($cart_id)) {
+                $this->json(HTTPStatusCode::from(200), 'Success');
+            } else {
+                $this->json(HTTPStatusCode::BadRequest, 'Delete error');
+            }
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::from(500), $e->getMessage());
         }

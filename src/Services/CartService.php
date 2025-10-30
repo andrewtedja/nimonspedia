@@ -32,4 +32,9 @@ class CartService
 
             return $this->cartItemRepository->update($cartItem);
     }
+
+    public function deleteCartByID(int $cartId): bool
+    {
+        return $this->cartItemRepository->deleteById($cartId);
+    }
 }
