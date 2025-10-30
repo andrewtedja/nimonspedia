@@ -9,7 +9,7 @@ use PDO;
 
 class ProductRepository
 {
-    protected PDO $db;
+    private PDO $db;
     private string $tableName = 'product';
 
     public function __construct(Database $database)
