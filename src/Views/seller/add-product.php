@@ -5,11 +5,17 @@
     <title>Tambah Produk Baru</title>
     <link rel="stylesheet" href="/style/add-product.css" />
     <link rel="stylesheet" href="/style/toast.css" />
+    <link rel="stylesheet" href="/style/seller-navbar.css" />
 
     <!-- Quill .js -->
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
 </head>
 <body>
+    <header>
+        <nav>
+            <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
+        </nav>
+    </header>
     <main class="add-product-container">
         <div class="add-product-inner">
             <div class="add-product-header">
@@ -73,7 +79,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                             </svg>
                             <p class="upload-text">Klik untuk upload foto</p>
-                            <p class="upload-size">Maksimal 2 MB</p>
+                            <p class="upload-size">Max 2MB</p>
                         </div>
                     </div>
                 </aside>

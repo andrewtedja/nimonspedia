@@ -5,9 +5,14 @@
     <title><?= htmlspecialchars($title ?? 'Seller - Product Management') ?></title>
     <link rel="stylesheet" href="/style/product-management.css">
     <link rel="stylesheet" href="/style/toast.css" />
-   
+    <link rel="stylesheet" href="/style/seller-navbar.css" />
 </head>
 <body>
+    <header>
+        <nav>
+            <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
+        </nav>
+    </header>
     <main>
         <div class="header-bar">
             <h1>Kelola Produk</h1>
