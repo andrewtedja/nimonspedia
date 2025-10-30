@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\CartItem;
 use App\Repositories\CartItemRepository;
 use App\Repositories\ProductRepository;
 
@@ -11,10 +12,24 @@ class CartService
         private CartItemRepository $cartItemRepository
     ) {}
 
+    public function getCartByID(int $cartId): ?CartItem
+    {
+        $cartItem = $this->cartItemRepository->findById($cartId);
+
+        return $cartItem;
+    }
+
     public function getCartByUserID(int $userId): array
     {
         $cartItems = $this->cartItemRepository->findUserCartItems($userId);
 
         return $cartItems;
+    }
+
+    public function patchCartQuantity(int $cartId, int $quantity) {
+            $cartItem = $this->getCartByID($cartId);
+            $cartItem->quantity = $quantity;
+
+            return $this->cartItemRepository->update($cartItem);
     }
 }

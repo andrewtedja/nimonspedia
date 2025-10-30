@@ -6,11 +6,13 @@ use App\Core\Request;
 use App\Core\HTTPStatusCode;
 use App\Handlers\AbstractAPIHandler;
 use App\Services\BuyerTransactionService;
+use App\Services\CartService;
 
 class BuyerTransactionHandler extends AbstractAPIHandler
 {
 
     public function __construct(
+        private CartService $cartService,
         private BuyerTransactionService $buyerTransactionService
     )
     {
@@ -38,4 +40,51 @@ class BuyerTransactionHandler extends AbstractAPIHandler
         }
     }
 
+    public function handlePatchCart(Request $request): void
+    {
+        if (
+            !isset($_SESSION['user_id']) ||
+            !isset($_SESSION['role']) ||
+            $_SESSION['role'] !== 'BUYER'
+        ) {
+            $this->json(HTTPStatusCode::from(401), 'Unauthorized');
+            return;
+        }
+
+
+        try {
+            $cartItemId = $request->form("cart_item_id", null);
+            $newQuantity = $request->form("quantity", null);
+
+            if ($this->cartService->patchCartQuantity($cartItemId, $newQuantity)) {
+                $this->json(HTTPStatusCode::from(200), 'Success');
+            } else {
+                $this->json(HTTPStatusCode::BadRequest, 'Patch error');
+            }
+
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::from(500), $e->getMessage());
+        }
+    }
+
+    public function handleDeleteCartProduct(Request $request): void
+    {
+        if (
+            !isset($_SESSION['user_id']) ||
+            !isset($_SESSION['role']) ||
+            $_SESSION['role'] !== 'BUYER'
+        ) {
+            $this->json(HTTPStatusCode::from(401), 'Unauthorized');
+            return;
+        }
+
+        try {
+            $buyerId = $_SESSION['user_id'];
+
+            $userCart = $this->buyerTransactionService->getCartProductGroupedByStore($buyerId);
+            $this->json(HTTPStatusCode::from(200), 'Success', $userCart);
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::from(500), $e->getMessage());
+        }
+    }
 }

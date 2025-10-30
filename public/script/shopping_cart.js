@@ -25,10 +25,16 @@ const DEBOUNCE_DELAY = 500;
 function debounceUpdateQuantity(cartItemId, newQuantity) {
     clearTimeout(debounceTimeout[cartItemId]);
 
-    document.getElementById(`subtotal-${cartItemId}`).textContent = '...';
+    let subtotal = document.getElementById(`subtotal-${cartItemId}`);
+    const price = parseInt(subtotal.getAttribute('data-price'));
+
+    if (!isNaN(price)) {
+        subtotal.textContent = `${formatRupiah(price*newQuantity)}`;
+    }
 
     // new timeout
     debounceTimeout[cartItemId] = setTimeout(() => {
+        delete debounceTimeout[cartItemId]
         updateItemQuantity(cartItemId, newQuantity);
     }, DEBOUNCE_DELAY);
 }
@@ -71,14 +77,12 @@ function fetchCartItems() {
 
 function updateItemQuantity(cartItemId, newQuantity) {
     const xhr = new XMLHttpRequest();
-    xhr.open('PATCH', '/api/cart/quantity', true);
+    xhr.open('PATCH', '/api/cart', true);
     xhr.setRequestHeader('Content-Type', 'application/json');
 
     xhr.onload = function() {
         if (xhr.status === 200) {
             const data = JSON.parse(xhr.responseText);
-            document.getElementById(`subtotal-${cartItemId}`).textContent = formatRupiah(data.new_subtotal);
-            document.getElementById('summary-grand-total-price').textContent = formatRupiah(data.new_grand_total);
             showToast('Kuantitas berhasil diperbarui.');
         } else {
             const input = document.getElementById(`qty-input-${cartItemId}`);
@@ -87,6 +91,9 @@ function updateItemQuantity(cartItemId, newQuantity) {
             const data = JSON.parse(xhr.responseText);
             showToast(data.message || 'Gagal mengubah kuantitas.', 'error');
 
+        }
+
+        if (Object.keys(debounceTimeout).length === 0) {
             fetchCartItems();
         }
     };
@@ -138,14 +145,16 @@ function renderCartContent(cartGroups) {
 
     console.log(cartGroups);
     cartGroups.forEach(group => {
+        totalPrice = 0
+        group.items.forEach(item => {
+            totalPrice += item.product.price * item.quantity
+        });
         const storeGroupDiv = document.createElement('div');
         storeGroupDiv.className = 'store-group';
-        storeGroupDiv.innerHTML = `<div class="store-header">${group.store_name} (Total: ${formatRupiah(group.store_total)})</div>`;
+        storeGroupDiv.innerHTML = `<div class="store-header">${group.store_name} (Total: ${formatRupiah(totalPrice)})</div>`;
 
-        let totalPrice = 0;
 
         group.items.forEach(item => {
-            totalPrice += item.product.price * item.quantity;
             storeGroupDiv.innerHTML += `
                 <div class="cart-item-card">
                     <img src="${item.product.main_image_path || '/public/images/default.jpg'}" alt="${item.product.product_name}" class="item-image">
@@ -167,7 +176,7 @@ function renderCartContent(cartGroups) {
                         </div>
 
                         <div class="item-subtotal">
-                            <span id="subtotal-${item.cart_item_id}">${formatRupiah(item.product.price * item.quantity)}</span>
+                            <span data-price="${item.product.price}" id="subtotal-${item.cart_item_id}">${formatRupiah(item.product.price * item.quantity)}</span>
                         </div>
 
                         <button type="button" id="remove-btn-${item.cart_item_id}"

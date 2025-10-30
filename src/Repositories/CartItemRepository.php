@@ -94,7 +94,7 @@ class CartItemRepository
         $sql = "UPDATE {$this->tableName} SET
                 buyer_id = :buyer_id,
                 product_id = :product_id,
-                quantity = :quantity,
+                quantity = :quantity
                 WHERE cart_item_id = :cart_item_id";
 
         $stmt = $this->db->prepare($sql);
@@ -102,7 +102,8 @@ class CartItemRepository
         return $stmt->execute([
             ':buyer_id' => $cartItem->buyer_id,
             ':product_id' => $cartItem->product_id,
-            ':quantity' => $cartItem->quantity
+            ':quantity' => $cartItem->quantity,
+            ':cart_item_id' => $cartItem->cart_item_id
         ]);
     }
 
