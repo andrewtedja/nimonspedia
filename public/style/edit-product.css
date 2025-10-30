@@ -16,6 +16,7 @@ body {
 	object-fit: contain;
 	border-radius: 8px;
 	margin-bottom: 8px;
+	display: flex;
 }
 
 .preview-text {

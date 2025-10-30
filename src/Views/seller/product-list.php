@@ -10,9 +10,7 @@
 </head>
 <body>
     <header>
-        <nav>
-            <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
-        </nav>
+        <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
     </header>
     <main>
         <div class="header-bar">
@@ -72,7 +70,7 @@
         <section class="table-container">
             <?php if (empty($products)) : ?>
                 <p>No products yet.</p>
-                <a href="/seller/products/add">Tambah Produk Pertama</a>
+                <a href="/seller/products/add" class="add-product-btn">Tambah Produk Pertama</a>
             <?php else : ?>
                 <table id="product-table">
                     <thead>

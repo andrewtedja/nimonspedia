@@ -6,15 +6,13 @@
     <link rel="stylesheet" href="/style/add-product.css" />
     <link rel="stylesheet" href="/style/toast.css" />
     <link rel="stylesheet" href="/style/seller-navbar.css" />
-
     <!-- Quill .js -->
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+    
 </head>
 <body>
     <header>
-        <nav>
-            <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
-        </nav>
+        <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
     </header>
     <main class="add-product-container">
         <div class="add-product-inner">

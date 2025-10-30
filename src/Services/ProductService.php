@@ -173,4 +173,27 @@ class ProductService
         $product = new Product($data);
         return $this->productRepository->update($product, $categoryIds);
     }
+
+    // GET Dashboard Stats (untuk seller dashboarrd)
+    public function getDashboardStats(int $sellerId): array
+    {
+        if (!$this->storeRepository) {
+            throw new \Exception("StoreRepository not available");
+        }
+
+        // Ambil store_id berdasarkan seller_id
+        $store = $this->storeRepository->findByUserId($sellerId);
+        if (!$store) {
+            throw new \Exception("Store not found for this seller");
+        }
+
+        // Hitung total produk unik & stok rendah
+        $uniqueProductsCount = $this->productRepository->countUniqueProductsByStore($store->store_id);
+        $lowStockProducts = $this->productRepository->countLowStock($store->store_id, 10);
+
+        return [
+            'unique_products_count' => $uniqueProductsCount,
+            'low_stock_products' => $lowStockProducts,
+        ];
+    }
 }

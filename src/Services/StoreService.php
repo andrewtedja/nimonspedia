@@ -17,4 +17,18 @@ class StoreService
 
         return $store;
     }
+
+    // for seller dboard
+    public function updateStore(int $userId, string $name, string $desc): void
+    {
+        $store = $this->storeRepository->findByUserId($userId);
+
+        if (!$store) {
+            throw new \Exception("Store not found for this user");
+        }
+
+        $storeId = $store->store_id;
+        $this->storeRepository->update($storeId, $name, $desc);
+    }
+
 }

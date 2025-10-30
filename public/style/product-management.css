@@ -2,7 +2,7 @@
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
-	font-family: sans-serif;
+	font-family: "Inter", "Segoe UI", Roboto, sans-serif;
 }
 
 body {
@@ -45,7 +45,7 @@ body {
 }
 
 main {
-	padding: 48px 10rem;
+	padding: 48px 12rem;
 }
 
 h1 {
@@ -251,8 +251,14 @@ p {
 	color: #666;
 }
 
-a {
-	display: inline-block;
+main a:hover {
+	background-color: #17a94f;
+}
+
+main a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
 	padding: 10px 24px;
 	background-color: #1dbf60;
 	color: white;
@@ -261,10 +267,6 @@ a {
 	font-weight: 600;
 	font-size: 14px;
 	transition: all 0.3s ease;
-}
-
-a:hover {
-	background-color: #17a94f;
 }
 
 /* Responsive  */

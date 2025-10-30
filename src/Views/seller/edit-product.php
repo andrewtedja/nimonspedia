@@ -12,9 +12,7 @@
 </head>
 <body>
     <header>
-        <nav>
-            <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
-        </nav>
+        <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
     </header>
     <main class="add-product-container">
         <div class="add-product-inner">
