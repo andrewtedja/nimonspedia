@@ -46,6 +46,8 @@ $router->addRoute(HTTPMethod::GET, '/api/cart', [App\Handlers\API\BuyerTransacti
 $router->addRoute(HTTPMethod::PATCH, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handlePatchCart']);
 $router->addRoute(HTTPMethod::DELETE, '/api/cart/(id)', [App\Handlers\API\BuyerTransactionHandler::class, 'handleDeleteCartProduct']);
 
+$router->addRoute(HTTPMethod::POST, '/api/checkout', [App\Handlers\API\BuyerTransactionHandler::class, 'handleCheckout']);
+
 $router->addRoute(HTTPMethod::GET, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleGetSellerProducts']);
 $router->addRoute(HTTPMethod::DELETE, '/api/seller/products/(id)', [App\Handlers\API\SellerProductHandler::class, 'handleDeleteProductById']);
 
@@ -59,6 +61,7 @@ $router->addRoute(HTTPMethod::GET, '/products/(id)', [App\Handlers\Page\ProductP
 $router->addRoute(HTTPMethod::GET, '/store/(id)', [App\Handlers\Page\StorePageHandler::class, 'handleGetStoreDetail']);
 
 $router->addRoute(HTTPMethod::GET, '/my-cart', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleShoppingCart']);
+$router->addRoute(HTTPMethod::GET, '/checkout', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleCheckout']);
 
 $router->addRoute(HTTPMethod::GET, '/seller/products', [App\Handlers\Page\SellerProductPageHandler::class, 'handleSellerProductList']);
 

@@ -95,4 +95,23 @@ class BuyerTransactionHandler extends AbstractAPIHandler
             $this->json(HTTPStatusCode::from(500), $e->getMessage());
         }
     }
+
+    public function handleCheckout(Request $request): void
+    {
+        if (
+            !isset($_SESSION['user_id']) ||
+            !isset($_SESSION['role']) ||
+            $_SESSION['role'] !== 'BUYER'
+        ) {
+            $this->json(HTTPStatusCode::from(401), 'Unauthorized');
+            return;
+        }
+
+        try {
+
+            $this->json(HTTPStatusCode::NotImplemented, 'Not implemented');
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::from(500), $e->getMessage());
+        }
+    }
 }
