@@ -20,14 +20,14 @@ document.addEventListener("DOMContentLoaded", () => {
 		// ================= VALIDATION ================
 		// Validate file type
 		if (!file.type.startsWith("image/")) {
-			showToast("❌ File harus berupa gambar!", "error");
+			showToast("File harus berupa gambar!", "error");
 			e.target.value = "";
 			return;
 		}
 
 		// Validate size (max 2MB)
 		if (file.size > 2 * 1024 * 1024) {
-			showToast("❌ Ukuran maksimal 2MB!", "error");
+			showToast("Ukuran maksimal 2MB!", "error");
 			e.target.value = "";
 			return;
 		}
@@ -78,6 +78,15 @@ document.addEventListener("DOMContentLoaded", () => {
 	form.addEventListener("submit", (e) => {
 		e.preventDefault();
 
+		if (
+			!fileInput.files ||
+			fileInput.files.length === 0 ||
+			!fileInput.files[0]
+		) {
+			showToast("Foto produk wajib diupload!", "error");
+			return;
+		}
+
 		// rich text
 		document.getElementById("descInput").value = quill.root.innerHTML;
 
@@ -88,19 +97,14 @@ document.addEventListener("DOMContentLoaded", () => {
 		const stock = parseInt(stockInput.value, 10);
 
 		if (isNaN(price) || price < 1000) {
-			showToast("❌ Harga harus angka dan minimal 1000.", "error");
+			showToast("Harga harus angka dan minimal 1000.", "error");
 			priceInput.focus();
 			return;
 		}
 
 		if (isNaN(stock) || stock < 0) {
-			showToast("❌ Stok harus angka dan tidak boleh negatif.", "error");
+			showToast("Stok harus angka dan tidak boleh negatif.", "error");
 			stockInput.focus();
-			return;
-		}
-
-		if (!fileInput.files || !fileInput.files[0]) {
-			showToast("❌ Foto produk wajib diupload!", "error");
 			return;
 		}
 
@@ -117,28 +121,27 @@ document.addEventListener("DOMContentLoaded", () => {
 				const response = JSON.parse(xhr.responseText);
 
 				if (xhr.status === 200 || xhr.status === 201) {
-					showToast("✅ Produk berhasil ditambahkan!", "success");
+					showToast("Produk berhasil ditambahkan!", "success");
 					setTimeout(() => {
 						window.location.href = "/seller/products";
 					}, 1000);
 				} else {
 					showToast(
-						"❌ " +
-							(response.message || "Gagal menambahkan produk"),
+						response.message || "Gagal menambahkan produk",
 						"error"
 					);
 					submitBtn.textContent = "Simpan Produk";
 					submitBtn.disabled = false;
 				}
 			} catch (e) {
-				showToast("❌ Gagal menambahkan produk", "error");
+				showToast("Gagal menambahkan produk", "error");
 				submitBtn.textContent = "Simpan Produk";
 				submitBtn.disabled = false;
 			}
 		};
 
 		xhr.onerror = function () {
-			showToast("❌ Terjadi kesalahan jaringan", "error");
+			showToast("Terjadi kesalahan jaringan", "error");
 			submitBtn.textContent = "Simpan Produk";
 			submitBtn.disabled = false;
 		};

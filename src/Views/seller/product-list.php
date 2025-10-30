@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title><?= htmlspecialchars($title ?? 'Seller - Product Management') ?></title>
     <link rel="stylesheet" href="/style/product-management.css">
+    <link rel="stylesheet" href="/style/toast.css" />
    
 </head>
 <body>
@@ -128,7 +129,8 @@
         <?php endif; ?>
 
     </main>
-
+    
+    <script src="/script/toast.js"></script>
     <script src="/script/product-management.js"></script>
 </body>
 </html>

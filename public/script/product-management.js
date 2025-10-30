@@ -24,10 +24,17 @@ document.addEventListener("DOMContentLoaded", function () {
 				xhr.onload = function () {
 					// reload otomatis
 					if (xhr.status === 200) {
-						setTimeout(() => window.location.reload(), 800);
+						row.remove();
+						showToast("Produk berhasil dihapus!", "success");
+						setTimeout(() => window.location.reload(), 1000);
+					} else {
+						showToast("Gagal menghapus produk.", "error");
+						btn.textContent = "Delete";
+						btn.classList.remove("disabled");
 					}
 				};
 				xhr.send();
+				btn.classList.add("disabled");
 			};
 
 			btnNo.onclick = function () {
