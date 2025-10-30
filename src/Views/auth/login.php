@@ -20,10 +20,10 @@
         <div class="form-header">
           <div class="login">
             <h4>Masuk ke Nimonspedia</h4>
-            <p><a href="Register.html">Daftar</a></p>
+            <p><a href="register">Daftar</a></p>
           </div>
         </div>
-        <form action="/api/auth/login" method="post">
+        <form action="/api/auth/login" method="POST">
           <div class="info-input">
             <div class="text-input">
               <input type="text" name="email" placeholder="Email" />
