@@ -9,7 +9,7 @@ $currentPath = $_SERVER['REQUEST_URI'] ?? '';
             <!-- <a href="/seller/dashboard" class="navbar-logo">
                 <img src="/assets/logo.png" alt="Logo" />
             </a> -->
-            <a href="/seller/dashboard" class="navbar-brand">Tokopedia Seller</a>
+            <a href="/seller/dashboard" class="navbar-brand">Nimonspedia Seller</a>
         </div>
 
         <div class="navbar-center">

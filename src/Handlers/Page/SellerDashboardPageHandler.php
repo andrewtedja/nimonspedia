@@ -21,7 +21,7 @@ class SellerDashboardPageHandler extends AbstractPageHandler
             $dashboardData = $this->dashboardService->getDashboardData($sellerId);
             
             $this->view('seller/dashboard', [
-                'title' => 'Dashboard - Tokopedia Seller',
+                'title' => 'Dashboard - Nimonspedia Seller',
                 'data' => $dashboardData
             ]);
         } catch (\Exception $e) {
