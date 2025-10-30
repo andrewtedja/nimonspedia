@@ -61,7 +61,7 @@
                 </div>
               </div>
             </div>
-          <div class="mt055">
+          <div class="hidden mt055">
             <label class="penjual-info" for="logo">Logo</label>
             <input type="file" id="logo" name="logo" accept="image/png, image/jpeg" />
           </div>
@@ -85,5 +85,6 @@
         theme: 'snow'
       });
     </script>
+    <script src="script/auth.js"></script>
   </body>
 </html>

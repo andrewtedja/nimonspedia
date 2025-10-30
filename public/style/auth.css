@@ -179,6 +179,11 @@ input[type="radio"] {
   font-weight: 600;
   color: #07140e;
 }
+
+.hidden {
+  display: none;
+}
+
 @media (min-width: 401px) {
   body {
     display: flex;
