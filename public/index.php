@@ -14,6 +14,7 @@ session_start();
 //     echo '</pre>';
 // }
 
+
 // autoloader register
 $autoloader = new App\Core\Autoloader(__DIR__ . '/../src/');
 $autoloader->register();
@@ -43,6 +44,7 @@ $router->addRoute(HTTPMethod::GET, '/api/products/(id)', [App\Handlers\API\Produ
 
 $router->addRoute(HTTPMethod::GET, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleGetSellerProducts']);
 $router->addRoute(HTTPMethod::DELETE, '/api/seller/products/(id)', [App\Handlers\API\SellerProductHandler::class, 'handleDeleteProductById']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleCreateProduct']);
 
 // non-API routes
 $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);
@@ -54,6 +56,6 @@ $router->addRoute(HTTPMethod::GET, '/products/(id)', [App\Handlers\Page\ProductP
 $router->addRoute(HTTPMethod::GET, '/store/(id)', [App\Handlers\Page\StorePageHandler::class, 'handleGetStoreDetail']);
 
 $router->addRoute(HTTPMethod::GET, '/seller/products', [App\Handlers\Page\SellerProductPageHandler::class, 'handleSellerProductList']);
-
+$router->addRoute(HTTPMethod::GET, '/seller/products/new', [App\Handlers\Page\SellerAddProductPageHandler::class, 'handleAddProductPage']);
 
 $router->serve();

@@ -17,25 +17,52 @@ class ProductRepository
         $this->db = $database->getConnection();
     }
 
-    public function save(Product $product): int
+    // CREATE PRODUCT
+    public function save(Product $product, array $categoryIds = []): int
     {
-        $sql = "INSERT INTO {$this->tableName}
-                (product_name, description, price, stock, main_image_path, created_at, updated_at)
-                VALUES (:product_name, :description, :price, :stock, :main_image_path, NOW(), NOW())
-                RETURNING product_id";
+        $this->db->beginTransaction(); // rollback all transactions if one fails
 
-        $stmt = $this->db->prepare($sql);
+        try {
+            $sql = "INSERT INTO {$this->tableName}
+                    (store_id, product_name, description, price, stock, main_image_path, created_at, updated_at)
+                    VALUES (:store_id, :product_name, :description, :price, :stock, :main_image_path, NOW(), NOW())
+                    RETURNING product_id";
 
-        $stmt->execute([
-            ':product_name' => $product->product_name,
-            ':description' => $product->description,
-            ':price' => $product->price,
-            ':stock' => $product->stock,
-            ':main_image_path' => $product->main_image_path,
-        ]);
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute([
+                ':store_id' => $product->store_id,
+                ':product_name' => $product->product_name,
+                ':description' => $product->description,
+                ':price' => $product->price,
+                ':stock' => $product->stock,
+                ':main_image_path' => $product->main_image_path,
+            ]);
 
-        return $stmt->fetchColumn();
+            $productId = $stmt->fetchColumn();
+
+            // Insert relasi ke category_item (kalau ada kategori dipilih)
+            if (!empty($categoryIds)) {
+                $stmtCat = $this->db->prepare("
+                    INSERT INTO category_item (category_id, product_id)
+                    VALUES (:category_id, :product_id)
+                ");
+                foreach ($categoryIds as $catId) {
+                    $stmtCat->execute([
+                        ':category_id' => $catId,
+                        ':product_id' => $productId,
+                    ]);
+                }
+            }
+
+            $this->db->commit();
+            return $productId;
+
+        } catch (\Exception $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
     }
+
 
     /**
      * Cari product dengan ID
@@ -228,7 +255,7 @@ class ProductRepository
     // ========================== FOR SELLER ==========================
 
     // GET PRODUCT BY STORE (category)
-    public function findByStore(int $storeId, ?int $categoryId = null, ?string $search = null): array
+    public function findByStore(int $storeId, ?int $categoryId = null, ?string $search = null, ?string $sort = null): array
     {
         $sql = "SELECT
                 p.*,
@@ -253,7 +280,20 @@ class ProductRepository
             $params['search'] = '%' . $search . '%'; 
         }
 
-        $sql .= " GROUP BY p.product_id ORDER BY p.updated_at DESC";
+        $sql .= " GROUP BY p.product_id";
+
+
+        // Buat sorting
+        $orderBy = match($sort) {
+            'name_asc' => ' ORDER BY p.product_name ASC',
+            'name_desc' => ' ORDER BY p.product_name DESC',
+            'price_asc' => ' ORDER BY p.price ASC',
+            'price_desc' => ' ORDER BY p.price DESC',
+            'stock_asc' => ' ORDER BY p.stock ASC',
+            'stock_desc' => ' ORDER BY p.stock DESC',
+            default => ' ORDER BY p.updated_at DESC'
+        };
+        $sql .= $orderBy;
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
@@ -261,6 +301,8 @@ class ProductRepository
 
         return array_map(fn($r) => new Product($r), $rows);
     }
+
+    
 
     // GET UNIQUE PRODUCT COUNT BY STORE
     public function countUniqueProductsByStore(int $storeId): int

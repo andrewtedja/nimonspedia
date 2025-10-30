@@ -4,10 +4,17 @@
     <meta charset="UTF-8">
     <title><?= htmlspecialchars($title ?? 'Seller - Product Management') ?></title>
     <link rel="stylesheet" href="/style/product-management.css">
+   
 </head>
 <body>
     <main>
-        <h1>Kelola Produk</h1>
+        <div class="header-bar">
+            <h1>Kelola Produk</h1>
+            <a href="/seller/products/new" class="add-product-btn">  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg> Tambah Produk Baru</a>
+        </div>
+
         
         <div class="toolbar">
             <input 
@@ -18,7 +25,13 @@
             >
 
             <form method="GET" action="/seller/products" id="filterForm">
-                <label for="category_id">Filter by Category:</label>
+                <?php if (!empty($sort)): ?>
+                    <input type="hidden" name="sort" value="<?= htmlspecialchars($sort) ?>">
+                <?php endif; ?>
+                <?php if (!empty($search)): ?>
+                    <input type="hidden" name="search" value="<?= htmlspecialchars($search) ?>">
+                <?php endif; ?>
+                
                 <select name="category_id" id="category_id" onchange="this.form.submit()">
                     <option value="">Semua Kategori</option>
                     <?php foreach ($categories as $cat): ?>
@@ -27,6 +40,24 @@
                             <?= htmlspecialchars($cat->name) ?>
                         </option>
                     <?php endforeach; ?>
+                </select>
+            </form>
+             <form method="GET" action="/seller/products" id="sortForm">
+                <?php if (!empty($selectedCategory)): ?>
+                    <input type="hidden" name="category_id" value="<?= $selectedCategory ?>">
+                <?php endif; ?>
+                <?php if (!empty($search)): ?>
+                    <input type="hidden" name="search" value="<?= htmlspecialchars($search) ?>">
+                <?php endif; ?>
+                
+                <select name="sort" id="sort" onchange="this.form.submit()">
+                    <option value="">Urutkan: Nama (A-Z)</option>
+                    <option value="name_asc" <?= ($sort ?? '') === 'name_asc' ? 'selected' : '' ?>>Nama (A-Z)</option>
+                    <option value="name_desc" <?= ($sort ?? '') === 'name_desc' ? 'selected' : '' ?>>Nama (Z-A)</option>
+                    <option value="price_asc" <?= ($sort ?? '') === 'price_asc' ? 'selected' : '' ?>>Harga (Terendah)</option>
+                    <option value="price_desc" <?= ($sort ?? '') === 'price_desc' ? 'selected' : '' ?>>Harga (Tertinggi)</option>
+                    <option value="stock_asc" <?= ($sort ?? '') === 'stock_asc' ? 'selected' : '' ?>>Stok (Terendah)</option>
+                    <option value="stock_desc" <?= ($sort ?? '') === 'stock_desc' ? 'selected' : '' ?>>Stok (Tertinggi)</option>
                 </select>
             </form>
         </div>
@@ -62,7 +93,7 @@
                                 <td><?= htmlspecialchars($p->stock) ?></td>
                                 <td></td> 
                                 <td>
-                                    <button class="edit-btn">Edit</button>
+                                    <a href="/seller/edit?product_id=<?= htmlspecialchars($p->product_id) ?>" class="edit-btn">Edit</a>
                                     <button class="delete-btn">Delete</button>
                                 </td>
                             </tr>
@@ -79,11 +110,25 @@
                 <button id="confirmNo">Tidak</button>
                 </div>
             </div>
-            </div>
+        </div>
+
+        <!-- TOAST -->
+        <?php if (isset($_GET['success'])): ?>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            showToast("Produk berhasil ditambahkan!", "success");
+        });
+        </script>
+        <?php elseif (isset($_GET['error'])): ?>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            showToast("Gagal menambahkan produk.", "error");
+        });
+        </script>
+        <?php endif; ?>
 
     </main>
 
     <script src="/script/product-management.js"></script>
-
 </body>
 </html>

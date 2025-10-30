@@ -19,8 +19,35 @@ body {
 	font-weight: bold;
 }
 
+.header-bar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24px;
+}
+
+.add-product-btn {
+	background-color: #00a63e;
+	color: white;
+	font-weight: 600;
+	font-size: 16px;
+	padding: 8px 24px;
+	border-radius: 8px;
+	text-decoration: none;
+	transition: all 0.2s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.add-product-btn:hover {
+	background-color: #0e7e39;
+	box-shadow: 0 4px 10px rgba(29, 191, 96, 0.25);
+	transform: translateY(-1px);
+}
+
 main {
-	padding: 48px;
+	padding: 48px 10rem;
 }
 
 /* Modal */
@@ -79,10 +106,8 @@ main {
 
 h1 {
 	font-size: 24px;
-	font-weight: 600;
+	font-weight: 700;
 	color: #1a1a1a;
-	margin-bottom: 24px;
-	padding: 0 20px;
 }
 
 .table-container {
@@ -111,11 +136,12 @@ h1 {
 	border: 1px solid #d0d0d0;
 	border-radius: 8px;
 	font-size: 14px;
-	outline: none;
+	/* outline: none; */
 }
 
-#searchInput:hover {
-	outline: none;
+#searchInput:hover,
+#searchInput:focus {
+	border-color: #1dbf60;
 }
 
 #searchInput::placeholder {
@@ -145,6 +171,12 @@ select {
 	cursor: pointer;
 	transition: all 0.3s ease;
 	min-width: 150px;
+	outline: none;
+}
+
+select:focus {
+	outline: none;
+	border-color: #1dbf60;
 }
 
 #product-table {
@@ -188,10 +220,11 @@ select {
 }
 
 #product-table td img {
+	border: 2px solid gray;
 	width: 48px;
 	height: 48px;
 	object-fit: cover;
-	border-radius: 4px;
+	border-radius: 12px;
 	margin-right: 12px;
 	vertical-align: middle;
 	display: inline-block;
@@ -205,7 +238,7 @@ select {
 
 /* Category */
 #product-table td:nth-child(2) {
-	font-weight: 700;
+	font-weight: 400;
 }
 
 /* Price */

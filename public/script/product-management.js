@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				xhr.onload = function () {
 					// reload otomatis
 					if (xhr.status === 200) {
-						setsetTimeout(() => window.location.reload(), 800);
+						setTimeout(() => window.location.reload(), 800);
 					}
 				};
 				xhr.send();
