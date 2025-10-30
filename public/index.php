@@ -40,6 +40,9 @@ $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHan
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
 $router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHandler::class, 'handleGetAllProductsPaginated']);
 $router->addRoute(HTTPMethod::GET, '/api/products/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductById']);
+$router->addRoute(HTTPMethod::GET, '/api/store/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductsByStoreId']);
+
+$router->addRoute(HTTPMethod::GET, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetCart']);
 
 $router->addRoute(HTTPMethod::GET, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleGetSellerProducts']);
 $router->addRoute(HTTPMethod::DELETE, '/api/seller/products/(id)', [App\Handlers\API\SellerProductHandler::class, 'handleDeleteProductById']);
@@ -52,6 +55,8 @@ $router->addRoute(HTTPMethod::GET, '/register', [App\Handlers\Page\AuthPageHandl
 $router->addRoute(HTTPMethod::GET, '/products', [App\Handlers\Page\ProductPageHandler::class, 'handleProductDiscovery']);
 $router->addRoute(HTTPMethod::GET, '/products/(id)', [App\Handlers\Page\ProductPageHandler::class, 'handleGetProductById']);
 $router->addRoute(HTTPMethod::GET, '/store/(id)', [App\Handlers\Page\StorePageHandler::class, 'handleGetStoreDetail']);
+
+$router->addRoute(HTTPMethod::GET, '/my-cart', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleShoppingCart']);
 
 $router->addRoute(HTTPMethod::GET, '/seller/products', [App\Handlers\Page\SellerProductPageHandler::class, 'handleSellerProductList']);
 

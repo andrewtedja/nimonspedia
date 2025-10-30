@@ -88,4 +88,30 @@ class ProductHandler extends AbstractAPIHandler
             $this->json(HTTPStatusCode::InternalServerError, "failed to fetch products: ". $e->getMessage());
         }
     }
+
+    public function handleGetProductsByStoreId(Request $request): void
+    {
+        try {
+            $store_id = $request->params("id", null);
+
+            if ($store_id === null) {
+                $this->json(HTTPStatusCode::InternalServerError, "Invalid store ID: " . $store_id);
+                return;
+            }
+
+            $products = $this->productService->getProductsByStore($store_id);
+
+            // response pakai json: status 200 (OK), message sukses, data array users
+            if ($products) {
+                $this->json(HTTPStatusCode::from(200), "succesfully fetched all products", $products);
+            } else {
+                $this->json(HTTPStatusCode::from(404), "Invalid store ID");
+            }
+
+        } catch (\Exception $e) {
+
+            // response pakai json: status 500 (internal server error), error message, tanpa data
+            $this->json(HTTPStatusCode::InternalServerError, "failed to fetch products: ". $e->getMessage());
+        }
+    }
 }

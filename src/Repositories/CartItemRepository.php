@@ -63,6 +63,29 @@ class CartItemRepository
         return $cartItems;
     }
 
+    public function findUserCartItems(int $buyerId): array
+    {
+        $sql = "SELECT *
+                FROM {$this->tableName}
+                WHERE buyer_id = :buyer_id";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([
+            ':buyer_id' => $buyerId
+        ]);
+
+        $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $cartItems = [];
+
+        foreach($res as $cartItem) {
+            $cartItems[] = new CartItem($cartItem);
+        }
+
+        return $cartItems;
+    }
+
     /**
      * Update cart item data in db
      */
