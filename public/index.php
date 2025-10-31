@@ -46,6 +46,8 @@ $router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIH
 $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
 $router->addRoute(HTTPMethod::GET, '/api/profile', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfile']);
+$router->addRoute(HTTPMethod::POST, '/api/profile/balance', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileBalance']);
+$router->addRoute(HTTPMethod::GET, '/api/profile/balance', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfileBalance']);
 $router->addRoute(HTTPMethod::PATCH, '/api/profile/data', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileData']);
 $router->addRoute(HTTPMethod::PATCH, '/api/profile/password', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfilePassword']);
 $router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHandler::class, 'handleGetAllProductsPaginated']);
@@ -75,7 +77,7 @@ $router->addRoute(HTTPMethod::GET, '/test-form', [App\Handlers\Page\TestPageHand
 $router->addRoute(HTTPMethod::GET, '/login', [App\Handlers\Page\AuthPageHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::GET, '/register', [App\Handlers\Page\AuthPageHandler::class, 'handleRegister']);
 $router->addRoute(HTTPMethod::GET, '/profile', [App\Handlers\Page\BuyerProfilePageHandler::class, 'handleProfile']);
-$router->addRoute(HTTPMethod::GET, '/products', [App\Handlers\Page\ProductPageHandler::class, 'handleProductDiscovery']);
+$router->addRoute(HTTPMethod::GET, '/', [App\Handlers\Page\ProductPageHandler::class, 'handleProductDiscovery']);
 $router->addRoute(HTTPMethod::GET, '/products/(id)', [App\Handlers\Page\ProductPageHandler::class, 'handleGetProductById']);
 $router->addRoute(HTTPMethod::GET, '/store/(id)', [App\Handlers\Page\StorePageHandler::class, 'handleGetStoreDetail']);
 

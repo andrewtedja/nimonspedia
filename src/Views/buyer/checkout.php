@@ -10,6 +10,10 @@
 </head>
 
 <body>
+    <header>
+        <?php include __DIR__ . '/../components/buyer-navbar.php'; ?>
+    </header>
+
     <div class="checkout-page">
         <h2>Konfirmasi Checkout</h2>
 

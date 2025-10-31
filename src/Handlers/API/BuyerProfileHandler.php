@@ -33,6 +33,19 @@ class BuyerProfileHandler extends AbstractAPIHandler
         }
     }
 
+    public function handleGetBuyerProfileBalance(Request $request): void
+    {
+        $userId = $_SESSION['user_id'] ?? null;
+        $user = $this->userService->getProfile($userId);
+        if ($user) {
+            $this->json(HTTPStatusCode::OK, "berhasil mendapatkan balance", [
+                "balance" => $user->balance
+            ]);
+        } else {
+            $this->json(HTTPStatusCode::BadRequest, "gagal mendapatkan balance");
+        }
+    }
+
     public function handlePatchBuyerProfileData(Request $request): void
     {
         $userId = $_SESSION['user_id'] ?? null;
@@ -45,6 +58,22 @@ class BuyerProfileHandler extends AbstractAPIHandler
             $this->json(HTTPStatusCode::OK, "berhasil mengubah data profil");
         } else {
             $this->json(HTTPStatusCode::BadRequest, "gagal menngubah data profil");
+        }
+    }
+
+    public function handlePatchBuyerProfileBalance(Request $request): void
+    {
+        $userId = $_SESSION['user_id'] ?? null;
+
+        try {
+            $value = (int)$request->form("value", null);
+            if($this->userService->addBalance($userId, $value)) {
+                $this->json(HTTPStatusCode::OK, "Berhasil menambah balance");
+            } else {
+                $this->json(HTTPStatusCode::BadRequest, "Gagal menambah balance");
+            }
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::from(500), "Gagal menambah balance");
         }
     }
 

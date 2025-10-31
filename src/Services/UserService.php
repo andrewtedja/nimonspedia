@@ -96,4 +96,18 @@ class UserService
         $this->userRepository->update($user);
 
     }
+
+    public function addBalance(int $userId, int $value): bool
+    {
+        $user = $this->userRepository->findById($userId);
+
+        if (!$user) {
+            throw new \Exception("User tidak ditemukan.");
+        }
+
+        $user->balance += $value;
+
+        return $this->userRepository->update($user);
+
+    }
 }
