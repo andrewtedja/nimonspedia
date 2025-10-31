@@ -74,4 +74,26 @@ class UserService
 
         return $user;
     }
+
+    public function updatePassword(int $userId, string $old_password, ?string $new_password): void
+    {
+        $user = $this->userRepository->findById($userId);
+
+        if (!$user) {
+            throw new \Exception("User tidak ditemukan.");
+        }
+
+        if (!$new_password) {
+            throw new \Exception("Password baru tidak valid.");
+        }
+
+        if(!password_verify($old_password, $user->password)) {
+            throw new \Exception("Password lama tidak match.");
+        }
+
+        $user->password = password_hash($new_password, PASSWORD_DEFAULT);
+
+        $this->userRepository->update($user);
+
+    }
 }
