@@ -50,11 +50,11 @@
             </div>
             <div class="user-type">
             <div class="radio-container">
-              <input type="radio" id="pembeli" value="pembeli" name="user-select" checked>
+              <input type="radio" id="pembeli" value="BUYER" name="role" checked>
               <label for="pembeli">Pembeli</label>
             </div>
             <div class="radio-container penjual">
-              <input type="radio" id="penjual" value="penjual" name="user-select">
+              <input type="radio" id="penjual" value="SELLER" name="role">
               <label for="pembeli">Penjual</label>
             </div>
             </div>
