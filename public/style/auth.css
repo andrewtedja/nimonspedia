@@ -211,6 +211,43 @@ input[type="radio"] {
   opacity: 0.6;
 }
 
+input[type="radio"] {
+  accent-color: #00aa5b;
+}
+
+input[type="file"] {
+  width: 100%;
+  font-size: 14px;
+  border: 2px solid #808080;
+  border-radius: 8px;
+  padding: 8px;
+  background-color: white;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  background-color: #00aa5b;
+  color: white;
+  border: none;
+  border-radius: 1rem;
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background-color 0.2s ease;
+  align-content: center;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #009650;
+}
+
+input[type="file"]:focus {
+  outline: 3px solid #019b53;
+  outline-offset: 3px;
+}
+
 @media (min-width: 401px) {
   body {
     display: flex;
