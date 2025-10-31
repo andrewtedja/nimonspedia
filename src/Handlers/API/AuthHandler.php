@@ -27,4 +27,16 @@ class AuthHandler extends AbstractAPIHandler
             $this->json(HTTPStatusCode::BadRequest, "gagal masuk ke nimonspedia");
         }
     }
+
+    public function handleResgister(Request $request): void 
+    {
+        $email = $request->form("email");
+        $password = $request->form("password");
+        $isLogin = $this->authService->loginUser($email, $password);
+        if ($isLogin) {
+            $this->json(HTTPStatusCode::Accepted, "berhasil daftar ke nimonspedia");
+        } else {
+            $this->json(HTTPStatusCode::BadRequest, "gagal masuk ke nimonspedia");
+        }
+    }
 }
