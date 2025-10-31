@@ -142,4 +142,30 @@ class BuyerTransactionHandler extends AbstractAPIHandler
             $this->json(HTTPStatusCode::from(500), $e->getMessage());
         }
     }
+
+    public function handleReceiveOrder(Request $request): void
+    {
+        if (
+            !isset($_SESSION['user_id']) ||
+            !isset($_SESSION['role']) ||
+            $_SESSION['role'] !== 'BUYER'
+        ) {
+            $this->json(HTTPStatusCode::from(401), 'Unauthorized');
+            return;
+        }
+
+
+        try {
+            $orderId = $request->params("id", null);
+
+            if ($this->buyerTransactionService->receiveOrder($orderId)) {
+                $this->json(HTTPStatusCode::from(200), 'Success');
+            } else {
+                $this->json(HTTPStatusCode::BadRequest, 'Error, cannot receive order');
+            }
+
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::from(500), $e->getMessage());
+        }
+    }
 }

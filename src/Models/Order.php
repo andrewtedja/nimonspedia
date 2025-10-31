@@ -25,11 +25,12 @@ class Order
             if (property_exists($this, $key)) {
                 if (in_array($key, ['created_at', 'confirmed_at', 'delivery_time', 'received_at']) && is_string($value)) {
                     $this->$key = new \DateTime($value);
-                } elseif (in_array($key, ['order_status'])) {
-                    $this->$key = OrderStatus::from($value);
                 } else {
                     $this->$key = $value;
                 }
+            }
+            if (in_array($key, ['status'])) {
+                $this->order_status = OrderStatus::from($value)->value;
             }
         }
     }

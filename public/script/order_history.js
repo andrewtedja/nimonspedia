@@ -97,7 +97,7 @@ function confirmOrderReceived(orderId, deliveryTime) {
     }
 
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', `/api/buyer/orders/${orderId}/receive`, true);
+    xhr.open('POST', `/api/orders/${orderId}/receive`, true);
 
     const originalBtn = document.getElementById(`receive-btn-${orderId}`);
     originalBtn.disabled = true;

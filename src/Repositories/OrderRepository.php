@@ -103,20 +103,21 @@ class OrderRepository
                 confirmed_at = :confirmed_at,
                 delivery_time = :delivery_time,
                 received_at = :received_at
-                WHERE cart_item_id = :cart_item_id";
+                WHERE order_id = :order_id";
 
         $stmt = $this->db->prepare($sql);
 
         return $stmt->execute([
+            ':order_id' => $order->order_id,
             ':buyer_id' => $order->buyer_id,
             ':store_id' => $order->store_id,
             ':total_price' => $order->total_price,
             ':shipping_address' => $order->shipping_address,
-            ':status' => OrderStatus::from($order->order_status),
+            ':status' => OrderStatus::from($order->order_status)->value,
             ':reject_reason' => $order->reject_reason,
-            ':confirmed_at' => $order->confirmed_at,
-            ':delivery_time' => $order->delivery_time,
-            ':received_at' => $order->received_at
+            ':confirmed_at' => $order->confirmed_at ? $order->confirmed_at->format('Y-m-d H:i:s') : null,
+            ':delivery_time' => $order->delivery_time ? $order->delivery_time->format('Y-m-d H:i:s') : null,
+            ':received_at' => $order->received_at ? $order->received_at->format('Y-m-d H:i:s') : null
         ]);
     }
 

@@ -59,9 +59,9 @@
     color: white;
 }
 
-.status-waiting_approval { background-color: #ffc107; color: #333; }
+.status-waiting-approval { background-color: #ffc107; color: #333; }
 .status-approved { background-color: #007bff; }
-.status-on_delivery { background-color: #17a2b8; }
+.status-on-delivery { background-color: #17a2b8; }
 .status-received { background-color: #28a745; }
 .status-rejected { background-color: #dc3545; }
 

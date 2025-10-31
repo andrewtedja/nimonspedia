@@ -11,6 +11,7 @@ use App\Repositories\ProductRepository;
 use App\Repositories\StoreRepository;
 use App\Core\Transaction;
 use App\Core\Transaction\TransactionControlInterface;
+use App\Models\OrderStatus;
 use App\Repositories\UserRepository;
 
 class BuyerTransactionService
@@ -62,6 +63,21 @@ class BuyerTransactionService
         }
 
         return array_values($storeGroups);
+    }
+
+    public function receiveOrder(int $orderId): bool
+    {
+        $order = $this->orderRepository->findById($orderId);
+
+        if (!$order) {
+            return false;
+        }
+
+        $order->order_status = OrderStatus::RECEIVED->value;
+
+        $this->orderRepository->update($order);
+
+        return true;
     }
 
     public function checkout(int $userId, string $shippingAddress, int $grandTotal): bool
