@@ -44,4 +44,9 @@ class AuthHandler extends AbstractAPIHandler
         
         $this->json(HTTPStatusCode::Accepted, "berhasil daftar ke nimonspedia", $data);
     }
+
+    public function logout() : void {
+        session_destroy();
+        $this->redirect('/login');
+    }
 }

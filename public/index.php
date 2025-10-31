@@ -45,6 +45,7 @@ $router->addRoute(HTTPMethod::GET, '/api/test', [App\Handlers\API\TestAPIHandler
 $router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIHandler::class, 'handleTestFormAPI']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
+$router->addRoute(HTTPMethod::POST, '/api/auth/logout', [App\Handlers\API\AuthHandler::class, 'logout']);
 $router->addRoute(HTTPMethod::GET, '/api/profile', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfile']);
 $router->addRoute(HTTPMethod::PATCH, '/api/profile/data', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileData']);
 $router->addRoute(HTTPMethod::PATCH, '/api/profile/password', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfilePassword']);
