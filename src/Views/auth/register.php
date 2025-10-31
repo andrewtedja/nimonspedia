@@ -54,7 +54,7 @@
               <label for="pembeli">Pembeli</label>
             </div>
             <div class="radio-container penjual">
-              <input type="radio" id="penjual" value="SELLER" name="role">
+              <input type="radio" id="penjual" value="SELLER" name="role" onclick="showSellerForm();">
               <label for="pembeli">Penjual</label>
             </div>
             </div>

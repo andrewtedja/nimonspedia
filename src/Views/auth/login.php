@@ -23,11 +23,12 @@
             <p><a href="register">Daftar</a></p>
           </div>
         </div>
-        <form action="/api/auth/login" method="POST">
+        <form id="loginForm" action="/api/auth/login" method="POST">
           <div class="info-input">
             <div class="text-input">
               <input type="text" name="email" placeholder="Email" />
               <p>Contoh: user@gmail.com</p>
+              <span class="error-text" id="error-email"></span>
             </div>
             <div class="text-input password">
               <input type="password" name="password" placeholder="Password" />
@@ -35,6 +36,7 @@
                 <img src="assets/eye-password-show-svgrepo-com.svg" alt="Show Password" />
               </button>
             </div>
+            <span class="error-text" id="error-password"></span>
           </div>
           <div class="help">
             <p><a href="#">Butuh Bantuan?</a></p>

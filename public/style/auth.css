@@ -90,7 +90,7 @@ input::placeholder {
 }
 
 .password {
-  margin-top: 0.75rem;
+  margin-top: 0.4rem;
 }
 
 .help {
@@ -246,6 +246,12 @@ input[type="file"]::file-selector-button:hover {
 input[type="file"]:focus {
   outline: 3px solid #019b53;
   outline-offset: 3px;
+}
+
+.error-text {
+  color: #fa3131;
+  margin-left: 0.85rem;
+  font-size: 12px;
 }
 
 @media (min-width: 401px) {
