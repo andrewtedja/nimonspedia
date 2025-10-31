@@ -24,6 +24,14 @@
                     <option value="received">Received</option>
                     <option value="rejected">Rejected</option>
                 </select>
+                <label for="limit-select">Tampilkan per halaman:</label>
+                <select id="limit-select" onchange="fetchOrders()">
+                    <option value="2">2</option>
+                    <option value="4">4</option>
+                    <option value="8" selected>8</option>
+                    <option value="12">12</option>
+                    <option value="20">20</option>
+                </select>
             </div>
 
             <div class="filter-group-inline">
@@ -52,11 +60,14 @@
         </div>
 
         <div id="detail-modal" class="modal-overlay" style="display:none;">
-        <div class="modal-content">
-        </div>
+            <div class="modal-content">
+            </div>
         </div>
 
         <div id="toast-container"></div>
+    </div>
+
+    <div id="pagination-controls" class="pagination-controls">
     </div>
 
     <script src="/script/order_history.js"></script>

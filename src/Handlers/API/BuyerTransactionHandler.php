@@ -54,8 +54,13 @@ class BuyerTransactionHandler extends AbstractAPIHandler
         try {
             $buyerId = $_SESSION['user_id'];
 
-            $userCart = $this->buyerTransactionService->getOrderHistory($buyerId);
-            $this->json(HTTPStatusCode::from(200), 'Success', $userCart);
+            $page = $request->query("page", 1);
+            $limit = $request->query("limit", 8);
+            $status = $request->query("status", "all");
+            $sort = $request->query("sort", 'newest');
+
+            [$orders, $pagination] = $this->buyerTransactionService->getOrderHistoryPaginated($buyerId, $page, $limit, $status, $sort);
+            $this->json(HTTPStatusCode::from(200), 'Success', $orders, $pagination);
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::from(500), $e->getMessage());
         }

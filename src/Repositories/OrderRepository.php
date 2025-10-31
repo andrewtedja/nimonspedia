@@ -73,6 +73,70 @@ class OrderRepository
         return $orders;
     }
 
+    public function countAllByBuyerId(int $id, string $status): int
+    {
+        $conditions = ["buyer_id = :id"];
+        $params = [];
+        $params[":id"] = $id;
+
+        if ($status && $status !== 'all') {
+            $conditions[] = "status = :status";
+            $params[":status"] = $status;
+        }
+
+        $whereClause = count($conditions) > 0 ? 'WHERE ' . implode(' AND ', $conditions) : '';
+
+        $sql = "SELECT COUNT(*)
+                FROM {$this->tableName}
+                {$whereClause}";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        return (int)$stmt->fetchColumn();
+    }
+
+    public function findAllByBuyerIdPaginated(int $id, int $limit, int $offset, string $status, string $sort): array
+    {
+        $conditions = ["buyer_id = :id"];
+        $params = [];
+        $params[":id"] = $id;
+
+        if ($status && $status !== 'all') {
+            $conditions[] = "status = :status";
+            $params[":status"] = $status;
+        }
+
+        $order = '';
+        if ($sort === "newest") {
+            $order = "ORDER BY created_at DESC";
+        } elseif ($sort === "oldest") {
+            $order = "ORDER BY created_at ASC";
+        }
+
+        $whereClause = count($conditions) > 0 ? 'WHERE ' . implode(' AND ', $conditions) : '';
+
+        $sql = "SELECT *
+                FROM {$this->tableName}
+                {$whereClause}
+                {$order}
+                LIMIT :limit
+                OFFSET :offset
+                ";
+
+        $stmt = $this->db->prepare($sql);
+        $params[":limit"] = $limit;
+        $params[":offset"] = $offset;
+        $stmt->execute($params);
+        $data = $stmt->fetchAll();
+
+        foreach($data as $order) {
+            $orders[] = new Order($order);
+        }
+
+        return $orders;
+    }
+
 
     public function findAll(): array
     {

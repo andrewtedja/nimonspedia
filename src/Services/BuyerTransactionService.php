@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Core\Paginator;
 use App\Models\Order;
 use App\Models\OrderItems;
 use App\Repositories\CartItemRepository;
@@ -43,6 +44,28 @@ class BuyerTransactionService
             $order->store = $this->storeRepository->findById($order->store_id);
         }
         return $orders;
+    }
+
+    public function getOrderHistoryPaginated(int $userId, int $page, int $limit, string $status, string $sort): array
+    {
+        // $orders = $this->orderRepository->findAllByBuyerId($userId);
+        $ordersCount = $this->orderRepository->countAllByBuyerId($userId, $status);
+        $paginator = new Paginator($ordersCount, $page, $limit);
+        $orders = $this->orderRepository->findAllByBuyerIdPaginated($userId, $paginator->getLimit(), $paginator->getOffset(), $status, $sort);
+        foreach ($orders as $order) {
+            $orderItems = $this->orderItemsRepository->findAllByOrderId($order->order_id);
+            // $products = [];
+            foreach ($orderItems as $orderItem) {
+                // $product = $this->productRepository->findById($orderItem->product_id);
+                // $products[] = $product;
+                $orderItem->product = $this->productRepository->findById($orderItem->product_id);
+            }
+            // $order->products = $products;
+            $order->orderItems = $orderItems;
+
+            $order->store = $this->storeRepository->findById($order->store_id);
+        }
+        return [$orders, $paginator];
     }
 
     public function getCartProductGroupedByStore(int $userId): array

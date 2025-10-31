@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // --- State Management ---
 let currentState = {
     page: 1,
+    limit: parseInt(document.getElementById('limit-select').value),
     status: 'all',
     sort: 'newest'
 };
@@ -41,10 +42,11 @@ function showToast(message, type = 'success') {
     }, 4000);
 }
 
-function fetchOrders(page) {
+function fetchOrders(page = currentState.page) {
     currentState.page = page;
     currentState.status = document.getElementById('status-filter').value;
     currentState.sort = document.getElementById('sort-by').value;
+    currentState.limit = parseInt(document.getElementById('limit-select').value);
 
     // Tampilkan Loading
     renderLoadingSkeleton(5);
@@ -53,6 +55,7 @@ function fetchOrders(page) {
 
     const params = new URLSearchParams();
     params.set('page', currentState.page);
+    params.set('limit', currentState.limit);
     params.set('status', currentState.status);
     params.set('sort', currentState.sort);
 
@@ -67,7 +70,7 @@ function fetchOrders(page) {
             if (data.data && data.data.length > 0) {
                 renderOrderList(data.data);
                 currentOrders = data.data;
-                // renderPagination(data.pagination);
+                renderPagination(data.pagination);
                 document.getElementById('order-list-container').style.display = 'block';
             } else {
                 renderEmptyState();
@@ -259,11 +262,10 @@ function displayError(message) {
 
 function renderPagination(metadata) {
     // Logic render pagination (sama seperti di Discovery Page)
-    const controls = document.getElementById('order-pagination-controls');
+    const controls = document.getElementById('pagination-controls');
     controls.innerHTML = '';
 
-    if (metadata.total_pages <= 1) return;
-
+    // if (metadata.total_pages <= 1) return;
     const { current_page, total_pages } = metadata;
 
     controls.innerHTML += `<button onclick="fetchOrders(${current_page - 1})" ${current_page === 1 ? 'disabled' : ''}>&laquo; Sebelumnya</button>`;
@@ -273,5 +275,7 @@ function renderPagination(metadata) {
         controls.innerHTML += `<a href="#" onclick="event.preventDefault(); fetchOrders(${i})" class="${activeClass}">${i}</a>`;
     }
 
+
     controls.innerHTML += `<button onclick="fetchOrders(${current_page + 1})" ${current_page === total_pages ? 'disabled' : ''}>Berikutnya &raquo;</button>`;
+
 }
