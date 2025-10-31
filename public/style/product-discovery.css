@@ -1,0 +1,264 @@
+/* --- Base Layout --- */
+.discovery-layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.sidebar-filter {
+    width: 250px;
+    flex-shrink: 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.main-content {
+    flex-grow: 1;
+}
+
+/* --- Controls --- */
+.search-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+#product-search {
+    width: 60%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* --- Filter Sidebar --- */
+.filter-group {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #eee;
+}
+
+.filter-group h4 {
+    margin-top: 0;
+    font-size: 1.1em;
+}
+
+.filter-group input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 5px;
+    box-sizing: border-box;
+}
+
+.filter-toggle-mobile {
+    display: none; /* Sembunyikan di desktop */
+}
+
+/* --- Product Grid --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.product-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    position: relative;
+    padding-bottom: 15px; /* Ruang untuk info di bawah */
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.product-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 10px 15px;
+}
+
+.product-name a {
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    height: 2.4em; /* Batasi 2 baris */
+    overflow: hidden;
+}
+
+.product-price {
+    font-size: 1.2em;
+    color: #cc0000;
+    margin-bottom: 8px;
+}
+
+.store-name a {
+    font-size: 0.9em;
+    color: #666;
+    text-decoration: none;
+}
+
+/* --- Out of Stock Styling --- */
+.product-card.out-of-stock {
+    opacity: 0.5;
+    pointer-events: none; /* Non-aktifkan klik */
+}
+
+.out-of-stock .stock-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(255, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* --- Pagination Controls --- */
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-top: 30px;
+}
+
+.pagination-controls button,
+.pagination-controls a {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.pagination-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-controls .active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* --- Loading Skeleton --- */
+.skeleton-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 350px; /* Samakan dengan card asli */
+    background: #f0f0f0;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-card .skeleton-image {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%);
+}
+
+.skeleton-card .skeleton-text {
+    height: 15px;
+    margin: 10px 15px;
+    background-color: #e2e2e2;
+    border-radius: 4px;
+}
+
+.skeleton-card .skeleton-text.short { width: 60%; }
+.skeleton-card .skeleton-text.long { width: 90%; }
+.skeleton-card .skeleton-text.price { width: 40%; height: 20px; margin-top: 15px; }
+
+@keyframes pulse {
+    0% { background-color: #f0f0f0; }
+    50% { background-color: #e5e5e5; }
+    100% { background-color: #f0f0f0; }
+}
+
+/* --- Empty State --- */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    color: #888;
+    margin-top: 40px;
+}
+
+/* ============================== */
+/* --- Responsiveness (400x800) --- */
+/* ============================== */
+@media (max-width: 800px) {
+    .discovery-layout {
+        flex-direction: column;
+    }
+
+    .sidebar-filter {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .filter-content {
+        display: none; /* Sembunyikan filter secara default di mobile */
+        padding-top: 10px;
+    }
+
+    .filter-toggle-mobile {
+        display: block; /* Tampilkan tombol toggle */
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .filter-content.open {
+        display: block;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .product-image-container {
+        height: 150px;
+    }
+
+    .search-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #product-search {
+        width: 100%;
+    }
+
+    .search-controls > label, .search-controls > select {
+        width: 100%;
+    }
+}

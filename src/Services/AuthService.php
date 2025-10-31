@@ -53,7 +53,8 @@ class AuthService
         $result = $this->userRepository->findByEmail($email);
 
         if ($result != null) {
-            if ($password === $result->password) {
+            if (password_verify($password, $result->password)) {
+                $_SESSION["user_id"] = $result->user_id;
                 $_SESSION["login"] = true;
                 $_SESSION["name"] = $result->name;
                 $_SESSION["role"] = $result->role;
@@ -67,5 +68,5 @@ class AuthService
             return false;
         }
         return true;
-    } 
+    }
 }

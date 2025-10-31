@@ -9,7 +9,7 @@ class Response
     protected const VIEW_BASE_PATH = __DIR__ . '/../Views/';
 
     // send response JSON
-    public static function json(HTTPStatusCode $statusCode, string $message, mixed $data): void
+    public static function json(HTTPStatusCode $statusCode, string $message, mixed $data, ?Paginator $pagination): void
     {
         http_response_code($statusCode->value);
         header('Content-Type: application/json');
@@ -18,6 +18,10 @@ class Response
             "message" => $message,
             "data" => $data
         );
+
+        if ($pagination) {
+            $status["pagination"] = $pagination->getMetadata();
+        }
         echo json_encode($status);
         exit;
     }
