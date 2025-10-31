@@ -48,4 +48,18 @@ class BuyerTransactionPageHandler extends AbstractPageHandler
         ]);
     }
 
+    public function handleGetOrders(Request $request): void
+    {
+        if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'BUYER') {
+            $this->redirect('/login');
+        }
+
+        // $userId = $_SESSION['user_id'];
+
+        // $user = $this->userService->getProfile($userId);
+
+
+        $this->view('buyer/order-history', [
+        ]);
+    }
 }

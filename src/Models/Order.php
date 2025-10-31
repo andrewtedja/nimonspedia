@@ -7,6 +7,7 @@ class Order
     public ?int $order_id = null;
     public int $buyer_id;
     public int $store_id;
+    public ?Store $store;
     public int $total_price;
     public string $shipping_address;
     public string $order_status = OrderStatus::WAITING_APPROVAL->value;
@@ -15,6 +16,8 @@ class Order
     public ?\DateTime $delivery_time = null;
     public ?\DateTime $received_at = null;
     public ?\DateTime $created_at = null;
+
+    public ?array $orderItems;
 
     public function __construct(array $data = [])
     {

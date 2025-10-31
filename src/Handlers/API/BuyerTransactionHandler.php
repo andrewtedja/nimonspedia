@@ -40,6 +40,27 @@ class BuyerTransactionHandler extends AbstractAPIHandler
         }
     }
 
+    public function handleGetOrders(Request $request): void
+    {
+        if (
+            !isset($_SESSION['user_id']) ||
+            !isset($_SESSION['role']) ||
+            $_SESSION['role'] !== 'BUYER'
+        ) {
+            $this->json(HTTPStatusCode::from(401), 'Unauthorized');
+            return;
+        }
+
+        try {
+            $buyerId = $_SESSION['user_id'];
+
+            $userCart = $this->buyerTransactionService->getOrderHistory($buyerId);
+            $this->json(HTTPStatusCode::from(200), 'Success', $userCart);
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::from(500), $e->getMessage());
+        }
+    }
+
     public function handlePatchCart(Request $request): void
     {
         if (

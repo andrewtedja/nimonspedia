@@ -57,6 +57,22 @@ class OrderRepository
         return $data ? new Order($data) : null;
     }
 
+    public function findAllByBuyerId(int $id): array
+    {
+        $sql = "SELECT *
+                FROM {$this->tableName}
+                WHERE buyer_id = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        $data = $stmt->fetchAll();
+
+        foreach($data as $order) {
+            $orders[] = new Order($order);
+        }
+
+        return $orders;
+    }
+
 
     public function findAll(): array
     {

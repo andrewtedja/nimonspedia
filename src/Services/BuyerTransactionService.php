@@ -25,6 +25,25 @@ class BuyerTransactionService
         private TransactionControlInterface $tx
     ) {}
 
+    public function getOrderHistory(int $userId): array
+    {
+        $orders = $this->orderRepository->findAllByBuyerId($userId);
+        foreach ($orders as $order) {
+            $orderItems = $this->orderItemsRepository->findAllByOrderId($order->order_id);
+            // $products = [];
+            foreach ($orderItems as $orderItem) {
+                // $product = $this->productRepository->findById($orderItem->product_id);
+                // $products[] = $product;
+                $orderItem->product = $this->productRepository->findById($orderItem->product_id);
+            }
+            // $order->products = $products;
+            $order->orderItems = $orderItems;
+
+            $order->store = $this->storeRepository->findById($order->store_id);
+        }
+        return $orders;
+    }
+
     public function getCartProductGroupedByStore(int $userId): array
     {
         $cartItems = $this->cartItemRepository->findUserCartItems($userId);

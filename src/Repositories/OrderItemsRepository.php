@@ -65,6 +65,22 @@ class OrderItemsRepository
         return $orderItemss;
     }
 
+    public function findAllByOrderId(int $id): array
+    {
+        $sql = "SELECT *
+                FROM {$this->tableName}
+                WHERE order_id = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        $data = $stmt->fetchAll();
+
+        foreach($data as $order) {
+            $orders[] = new OrderItems($order);
+        }
+
+        return $orders;
+    }
+
     /**
      * Update order item data in db
      */

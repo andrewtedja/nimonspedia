@@ -10,4 +10,6 @@ class OrderItems extends BaseModel
     public int $quantity;
     public int $price_at_order;
     public int $subtotal;
+
+    public ?Product $product;
 }
