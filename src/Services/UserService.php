@@ -67,8 +67,8 @@ class UserService
             throw new \Exception("User tidak ditemukan.");
         }
 
-        $user->name = $name;
-        $user->address = $address;
+        $user->name = $name ?? $user->name;
+        $user->address = $address ?? $user->address;
 
         $this->userRepository->update($user);
 
