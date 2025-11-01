@@ -9,14 +9,6 @@ use App\Core\Transaction\TransactionControlInterface;
 require_once __DIR__ . '/../src/Core/Autoloader.php';
 session_start();
 
-// // debug session
-// if (isset($_SESSION) && !empty($_SESSION)) {
-//     echo '<pre>';
-//     print_r($_SESSION);
-//     echo '</pre>';
-// }
-
-
 // autoloader register
 $autoloader = new App\Core\Autoloader(__DIR__ . '/../src/');
 $autoloader->register();
@@ -24,6 +16,7 @@ $autoloader->register();
 $config = require __DIR__ . '/../config/database.php';
 
 $container = new DIContainer();
+
 // register core services
 $container->set(Database::class, fn() => new Database(
     $config['host'],
@@ -37,6 +30,8 @@ $container->set(TransactionControlInterface::class, fn() => new PdoTransactionCo
     $container->get(Database::class)
 ));
 
+
+// setup router
 $router = new App\Core\Router($container);
 
 // API routes
@@ -45,24 +40,24 @@ $router->addRoute(HTTPMethod::GET, '/api/test', [App\Handlers\API\TestAPIHandler
 $router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIHandler::class, 'handleTestFormAPI']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
-$router->addRoute(HTTPMethod::GET, '/api/profile', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfile']);
-$router->addRoute(HTTPMethod::POST, '/api/profile/balance', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileBalance']);
-$router->addRoute(HTTPMethod::GET, '/api/profile/balance', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfileBalance']);
-$router->addRoute(HTTPMethod::PATCH, '/api/profile/data', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileData']);
-$router->addRoute(HTTPMethod::PATCH, '/api/profile/password', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfilePassword']);
 $router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHandler::class, 'handleGetAllProductsPaginated']);
 $router->addRoute(HTTPMethod::GET, '/api/products/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductById']);
 $router->addRoute(HTTPMethod::GET, '/api/store/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductsByStoreId']);
 
-$router->addRoute(HTTPMethod::GET, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetCart']);
-$router->addRoute(HTTPMethod::PATCH, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handlePatchCart']);
-$router->addRoute(HTTPMethod::DELETE, '/api/cart/(id)', [App\Handlers\API\BuyerTransactionHandler::class, 'handleDeleteCartProduct']);
+// API buyer routes
+$router->addRoute(HTTPMethod::GET, '/api/profile', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfile'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST, '/api/profile/balance', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileBalance'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/api/profile/balance', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfileBalance'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::PATCH, '/api/profile/data', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileData'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::PATCH, '/api/profile/password', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfilePassword'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetCart'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::PATCH, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handlePatchCart'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::DELETE, '/api/cart/(id)', [App\Handlers\API\BuyerTransactionHandler::class, 'handleDeleteCartProduct'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST, '/api/checkout', [App\Handlers\API\BuyerTransactionHandler::class, 'handleCheckout'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/api/orders', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetOrders'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST,'/api/orders/(id)/receive', [App\Handlers\API\BuyerTransactionHandler::class, 'handleReceiveOrder'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 
-$router->addRoute(HTTPMethod::POST, '/api/checkout', [App\Handlers\API\BuyerTransactionHandler::class, 'handleCheckout']);
-
-$router->addRoute(HTTPMethod::GET, '/api/orders', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetOrders']);
-$router->addRoute(HTTPMethod::POST,'/api/orders/(id)/receive', [App\Handlers\API\BuyerTransactionHandler::class, 'handleReceiveOrder']);
-
+// API seller routes
 $router->addRoute(HTTPMethod::GET,'/api/seller/dashboard', [App\Handlers\API\SellerDashboardHandler::class, 'handleDashboard']);
 $router->addRoute(HTTPMethod::GET, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleGetSellerProducts']);
 $router->addRoute(HTTPMethod::DELETE, '/api/seller/products/(id)', [App\Handlers\API\SellerProductHandler::class, 'handleDeleteProductById']);
@@ -76,21 +71,20 @@ $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::
 $router->addRoute(HTTPMethod::GET, '/test-form', [App\Handlers\Page\TestPageHandler::class, 'handleTestForm']);
 $router->addRoute(HTTPMethod::GET, '/login', [App\Handlers\Page\AuthPageHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::GET, '/register', [App\Handlers\Page\AuthPageHandler::class, 'handleRegister']);
-$router->addRoute(HTTPMethod::GET, '/profile', [App\Handlers\Page\BuyerProfilePageHandler::class, 'handleProfile']);
 $router->addRoute(HTTPMethod::GET, '/', [App\Handlers\Page\ProductPageHandler::class, 'handleProductDiscovery']);
 $router->addRoute(HTTPMethod::GET, '/products/(id)', [App\Handlers\Page\ProductPageHandler::class, 'handleGetProductById']);
 $router->addRoute(HTTPMethod::GET, '/store/(id)', [App\Handlers\Page\StorePageHandler::class, 'handleGetStoreDetail']);
 
-$router->addRoute(HTTPMethod::GET, '/my-cart', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleShoppingCart']);
-$router->addRoute(HTTPMethod::GET, '/checkout', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleCheckout']);
-$router->addRoute(HTTPMethod::GET, '/orders', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleGetOrders']);
+// non-API buyer routes
+$router->addRoute(HTTPMethod::GET, '/profile', [App\Handlers\Page\BuyerProfilePageHandler::class, 'handleProfile'], [App\Core\Middlewares\BuyerPageMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/cart', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleShoppingCart'], [App\Core\Middlewares\BuyerPageMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/checkout', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleCheckout'], [App\Core\Middlewares\BuyerPageMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/orders', [App\Handlers\Page\BuyerTransactionPageHandler::class, 'handleGetOrders'], [App\Core\Middlewares\BuyerPageMiddleware::class]);
 
+// non-API seller routes
 $router->addRoute(HTTPMethod::GET, '/seller/dashboard', [App\Handlers\Page\SellerDashboardPageHandler::class, 'handleDashboard']);
 $router->addRoute(HTTPMethod::GET, '/seller/products', [App\Handlers\Page\SellerProductPageHandler::class, 'handleSellerProductList']);
 $router->addRoute(HTTPMethod::GET, '/seller/products/new', [App\Handlers\Page\SellerAddProductPageHandler::class, 'handleAddProductPage']);
 $router->addRoute(HTTPMethod::GET, '/seller/edit', [App\Handlers\Page\SellerEditProductPageHandler::class, 'handleEditProductPage']);
 
-
-
 $router->serve();
-

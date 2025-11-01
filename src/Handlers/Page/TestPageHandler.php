@@ -23,7 +23,7 @@ class TestPageHandler extends AbstractPageHandler
         try {
             $users = $this->userService->getAllUsers();
 
-            $this->view('test-page', [
+            $this->view('components/navbar', [
                 'title' => 'User List',
                 'users' => $users
             ]);

@@ -16,11 +16,6 @@ class SellerAddProductPageHandler extends AbstractPageHandler
 
     public function handleAddProductPage(Request $request): void
     {
-        if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'SELLER') {
-            Response::redirect('/login');
-            exit;
-        }
-
         $categories = $this->categoryService->getAllCategory();
 
         $this->view('seller/add-product', [

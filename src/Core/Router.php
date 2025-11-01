@@ -2,7 +2,7 @@
 
 namespace App\Core;
 
-use App\Core\Middleware\MiddlewareInterface;
+use App\Core\Middlewares\MiddlewareInterface;
 use App\Core\Request;
 
 class Router
@@ -47,7 +47,6 @@ class Router
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         $uri = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
         $uri = $this->normalizeUri($uri);
-
         $found = false;
         if (isset($this->routes[$method]) && array_key_exists($uri, $this->routes[$method])) {
             $route = $this->routes[$method][$uri];
@@ -61,7 +60,6 @@ class Router
             foreach ($this->patternRoutes as $pattern => $v) {
                 // echo $pattern;
                 if (isset($v['method']) && $v['method'] === $method && preg_match($pattern, $uri, $matches)) {
-                    $this->executeMiddlewares($v['middleware']);
 
                     $params = array_filter(
                         $matches,
@@ -69,8 +67,9 @@ class Router
                         ARRAY_FILTER_USE_KEY
                     );
 
-
+                    $this->executeMiddlewares($v['middleware'], $params);
                     $this->executeHandler($v['handler'], $params);
+
                     $found = true;
                     break;
                 }
@@ -82,7 +81,7 @@ class Router
         }
     }
 
-    protected function executeMiddlewares(array $middlewares): void
+    protected function executeMiddlewares(array $middlewares, $params = []): void
     {
         foreach ($middlewares as $middlewareClass) {
             if (!class_exists($middlewareClass)) {
@@ -90,14 +89,20 @@ class Router
                 return;
             }
 
-            $middleware = new $middlewareClass();
+            $middleware = $this->container->get($middlewareClass);
 
             if (!$middleware instanceof MiddlewareInterface) {
                 $this->handleError("Middleware '{$middlewareClass}' must implement MiddlewareInterface.", 500);
                 return;
             }
 
-            $middleware->handle();
+            $request = new Request($params);
+
+            try {
+                $middleware->handle($request);
+            } catch (\Exception $e) {
+                $this->handleError("Request middleware error.", 500);
+            }
         }
     }
 

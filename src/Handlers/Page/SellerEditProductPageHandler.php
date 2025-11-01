@@ -19,11 +19,6 @@ class SellerEditProductPageHandler extends AbstractPageHandler
 
     public function handleEditProductPage(Request $request): void
     {
-        if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'SELLER') {
-            Response::redirect('/login');
-            exit;
-        }
-
         $productId = (int) $request->query('product_id');
         if (!$productId) {
             Response::redirect('/seller/products');
@@ -33,7 +28,7 @@ class SellerEditProductPageHandler extends AbstractPageHandler
         try {
             $sellerId = $_SESSION['user_id'];
             $product = $this->productService->getProductByIdAndSeller($productId, $sellerId);
-            
+
             if (!$product) {
                 Response::redirect('/seller/products');
                 exit;

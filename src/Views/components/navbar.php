@@ -1,11 +1,20 @@
 <?php
 $loggedIn = isset($_SESSION['login']);
 $username = $_SESSION['name'] ?? 'Guest';
+$role = 'BUYER';//$_SESSION['role'] ?? '';
 $initial = strtoupper(substr($username, 0, 1));
 $currentPath = $_SERVER['REQUEST_URI'] ?? '';
 $cartCount = 2;
 $balance = 1234001;
 ?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style/navbar.css" />
+</head>
 <script>
     let balance = <?= $balance ?>;
 </script>
@@ -19,7 +28,7 @@ $balance = 1234001;
         </div>
 
         <div class="navbar-center">
-            <?php if ($loggedIn && $_SESSION["role"] === "SELLER"): ?>
+            <?php if ($loggedIn && $role === "SELLER"): ?>
                 <a href="/seller/dashboard" class="nav-link <?= str_starts_with($currentPath, '/seller/dashboard') ? 'active' : '' ?>">
                     <!-- home icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
@@ -54,8 +63,8 @@ $balance = 1234001;
         <div class="navbar-right">
             <div class="profile-menu">
                 <?php if ($loggedIn): ?>
-                    <?php if ($_SESSION["role"] === "BUYER"): ?>
-                        <a href="/sell" class="nav-link <?= str_starts_with($currentPath, '/seller/orders') ? 'active' : '' ?>">
+                    <?php if ($role === "BUYER"): ?>
+                        <a href="/orders" class="nav-link <?= str_starts_with($currentPath, '/orders') ? 'active' : '' ?>">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
                                 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16
@@ -90,7 +99,7 @@ $balance = 1234001;
                 <?php endif; ?>
 
                 <div class="dropdown hidden" id="profileDropdown">
-                    <?php if ($loggedIn && $_SESSION['role'] === 'BUYER'): ?>
+                    <?php if ($loggedIn && $role === 'BUYER'): ?>
                         <a href="/profile" class="profile">Profile</a>
                         <a href="/orders" class="profile">Pembelian</a>
                     <?php else: ?>
@@ -118,3 +127,5 @@ $balance = 1234001;
 
 
 <script src="/script/navbar.js"></script>
+                    </body>
+                    </html>

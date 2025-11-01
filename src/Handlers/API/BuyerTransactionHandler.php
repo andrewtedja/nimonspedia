@@ -68,15 +68,6 @@ class BuyerTransactionHandler extends AbstractAPIHandler
 
     public function handlePatchCart(Request $request): void
     {
-        if (
-            !isset($_SESSION['user_id']) ||
-            !isset($_SESSION['role']) ||
-            $_SESSION['role'] !== 'BUYER'
-        ) {
-            $this->json(HTTPStatusCode::from(401), 'Unauthorized');
-            return;
-        }
-
 
         try {
             $cartItemId = $request->form("cart_item_id", null);
