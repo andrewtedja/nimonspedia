@@ -14,7 +14,7 @@ class ProductService
 {
     public function __construct(
         private ProductRepository $productRepository,
-        private ?StoreRepository $storeRepository = null
+        private StoreRepository $storeRepository
     ) {}
 
     public function getAllProducts(): array
@@ -26,7 +26,17 @@ class ProductService
     {
         $totalItems = $this->productRepository->countTotalProducts($search, $category, $minPrice, $maxPrice, $storeId);
         $paginator = new Paginator($totalItems, $page, $limit);
-        return [$this->productRepository->findPaginatedProducts($paginator->getLimit(), $paginator->getOffset(), $search, $category, $minPrice, $maxPrice, $storeId), $paginator];
+        $result = $this->productRepository->findPaginatedProducts($paginator->getLimit(), $paginator->getOffset(), $search, $category, $minPrice, $maxPrice, $storeId);
+
+        $storeSet = [];
+        foreach ($result as $product)  {
+            if(!isset($storeSet[$product->store_id])) {
+                $storeSet[$product->store_id] = $this->storeRepository->findById($product->store_id);
+            }
+            $product->store = $storeSet[$product->store_id];
+        }
+
+        return [$result, $paginator];
     }
 
     public function getProductByID(int $productId): ?Product
@@ -69,7 +79,7 @@ class ProductService
 
     // Create product dngn relation category
     public function createProduct(array $data, array $categoryIds = []): int
-    {   
+    {
         // Validation
         if (empty($data['product_name']) || strlen($data['product_name']) > 200) {
             throw new \Exception("Product name is required and must be less than 200 characters");

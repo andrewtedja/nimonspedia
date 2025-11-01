@@ -95,6 +95,15 @@ function resetFilters() {
     fetchProducts();
 }
 
+function handleProductClick(productId) {
+    window.location.href = "/products/" + productId.toString();
+}
+
+function handleToLogin() {
+    event.stopPropagation();
+    window.location.href = '/login';
+}
+
 
 async function fetchCategories() {
     // // Asumsi ada endpoint untuk mengambil daftar kategori
@@ -180,18 +189,18 @@ function renderProductGrid(products) {
         const stockLabel = isOutOfStock ? '<span class="stock-label">Habis</span>' : '';
         const addToCartButton = IS_LOGGED_IN ?
             `<button class="btn btn-sm" onclick="addToCart(${product.product_id})" ${isOutOfStock ? 'disabled' : ''}>+ Keranjang</button>` :
-            `<p class="login-prompt"><a href="/login">Login</a> untuk beli</p>`;
+            `<button class="btn btn-sm" onclick="handleToLogin()" ${isOutOfStock ? 'disabled' : ''}>+ Keranjang</button>`;
 
         grid.innerHTML += `
-            <div class="${cardClass}">
+            <div onclick='handleProductClick(${product.product_id})' class="${cardClass}">
                 ${stockLabel}
                 <div class="product-image-container">
-                    <img src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}">
+                    <img loading="lazy" src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}">
                 </div>
                 <div class="product-info">
-                    <h4 class="product-name"><a href="/product/${product.product_id}">${product.product_name}</a></h4>
+                    <h4 class="product-name">${product.product_name}</h4>
                     <p class="product-price">Rp ${new Intl.NumberFormat('id-ID').format(product.price)}</p>
-                    <p class="store-name">Dari: <a href="/store/${product.store_id}">${product.store_name}</a></p>
+                    <p class="store-name">Dari: <a href="/store/${product.store_id}">${product.store.store_name}</a></p>
                     ${addToCartButton}
                 </div>
             </div>
@@ -223,5 +232,6 @@ function renderPagination(metadata) {
 }
 
 function addToCart(productId) {
+    event.stopPropagation();
     console.log(`Adding product ${productId} to cart...`);
 }

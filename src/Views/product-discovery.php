@@ -70,7 +70,7 @@
     </div>
 
     <script>
-        const IS_LOGGED_IN = true;
+        const IS_LOGGED_IN = <?= json_encode(!empty($_SESSION['login'])) ?>;
     </script>
 
     <script src="script/discovery.js"></script>
