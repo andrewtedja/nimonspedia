@@ -133,7 +133,6 @@ async function fetchProducts(page = currentState.page) {
 
     try {
         const url = `/api/products?${params.toString()}`;
-        console.log(url)
         const response = await fetch(url);
         const data = await response.json();
 

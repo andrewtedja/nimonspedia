@@ -5,11 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars($title ?? 'Buyer - Order History') ?></title>
+    <link rel="stylesheet" href="/style/navbar.css">
     <link rel="stylesheet" href="/style/checkout.css">
     <link rel="stylesheet" href="/style/order-history.css">
 </head>
 
 <body>
+    <header>
+        <?php include __DIR__ . '/../components/navbar.php'; ?>
+    </header>
     <div class="order-history-page">
         <h2>Riwayat Pembelian</h2>
 

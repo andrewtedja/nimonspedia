@@ -1,7 +1,7 @@
 <?php
 $loggedIn = isset($_SESSION['login']);
 $username = $_SESSION['name'] ?? 'Guest';
-$role = 'BUYER';//$_SESSION['role'] ?? '';
+$role = $_SESSION['role'] ?? '';
 $initial = strtoupper(substr($username, 0, 1));
 $currentPath = $_SERVER['REQUEST_URI'] ?? '';
 $cartCount = 2;
@@ -14,10 +14,12 @@ $balance = 1234001;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/style/navbar.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet" />
 </head>
-<script>
-    let balance = <?= $balance ?>;
-</script>
 <nav class="navbar">
     <div class="navbar-inner">
         <div class="navbar-left">
@@ -77,8 +79,8 @@ $balance = 1234001;
                                 <span class="cart-badge"><?= $cartCount ?></span>
                             <?php endif; ?>
                         </a>
+                        <button class="profile-balance" id="profileBalance"></button>
                     <?php endif; ?>
-                    <button class="profile-balance" id="profileBalance"></button>
                     <button class="profile-btn" id="profileBtn" aria-label="Profile menu">
                         <span class="profile-avatar"><?= htmlspecialchars($initial) ?></span>
                         <span class="profile-name"><?= htmlspecialchars($username) ?></span>
@@ -104,7 +106,7 @@ $balance = 1234001;
                         <a href="/orders" class="profile">Pembelian</a>
                     <?php else: ?>
                     <?php endif; ?>
-                    <a href="/logout" class="logout">Logout</a>
+                    <a href="#" onclick="return handleLogout()" class="logout">Logout</a>
                 </div>
             </div>
         </div>
@@ -126,6 +128,10 @@ $balance = 1234001;
 </nav>
 
 
+<script>
+    let balance = <?= $balance ?>;
+</script>
 <script src="/script/navbar.js"></script>
-                    </body>
-                    </html>
+</body>
+
+</html>

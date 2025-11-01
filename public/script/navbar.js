@@ -1,6 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
 	const profileBtn = document.getElementById("profileBtn");
 	const dropdown = document.getElementById("profileDropdown");
+    const openModal = document.getElementById('profileBalance');
+    const closeModal = document.getElementById('closeModal');
+    const modal = document.getElementById('topupModal');
+    const confirmBtn = document.getElementById('confirmTopup');
 
 	if (!profileBtn || !dropdown) return;
 
@@ -20,6 +24,51 @@ document.addEventListener("DOMContentLoaded", () => {
 			dropdown.classList.add("hidden");
 		}
 	});
+
+
+    openModal.onclick = () => {
+        modal.style.display = 'flex';
+    };
+
+    closeModal.onclick = () => {
+        modal.style.display = 'none';
+    };
+
+    window.onclick = (event) => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    };
+
+    confirmBtn.onclick = function() {
+        const amount = document.getElementById('amount').value;
+
+        if (!amount || amount < 1000) {
+            alert('Masukkan nominal minimal Rp1.000,00');
+            return;
+        }
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/profile/balance', true);
+        xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
+
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                alert('Top up berhasil!');
+                modal.style.display = 'none';
+
+                fetchUserBalance();
+            } else {
+                alert('Gagal melakukan top up.');
+            }
+        };
+
+        xhr.onerror = function() {
+            alert('Terjadi kesalahan jaringan.');
+        };
+
+        xhr.send(JSON.stringify({ value: parseInt(amount) }));
+    };
 
 	fetchUserBalance();
 
@@ -60,53 +109,28 @@ function formatRupiah(number) {
 }
 
 
-const openModal = document.getElementById('profileBalance');
-const closeModal = document.getElementById('closeModal');
-const modal = document.getElementById('topupModal');
-const confirmBtn = document.getElementById('confirmTopup');
-
-openModal.onclick = () => {
-    modal.style.display = 'flex';
-};
-
-closeModal.onclick = () => {
-    modal.style.display = 'none';
-};
-
-window.onclick = (event) => {
-    if (event.target === modal) {
-        modal.style.display = 'none';
-    }
-};
-
-confirmBtn.onclick = function() {
-    const amount = document.getElementById('amount').value;
-
-    if (!amount || amount < 1000) {
-        alert('Masukkan nominal minimal Rp1.000,00');
-        return;
-    }
-
+function handleLogout() {
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/api/profile/balance', true);
-    xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
+    xhr.open('POST', '/api/auth/logout', true);
+
+	const profileBalance = document.getElementById("profileBalance");
+    if (profileBalance) {
+        profileBalance.innerText = 'Rp -';
+    }
 
     xhr.onload = function() {
         if (xhr.status === 200) {
-            alert('Top up berhasil!');
-            modal.style.display = 'none';
-
-			fetchUserBalance();
+            window.location.href = "/";
         } else {
-            alert('Gagal melakukan top up.');
+            const errorData = JSON.parse(xhr.responseText);
+            alert(errorData.message);
         }
     };
-
     xhr.onerror = function() {
-        alert('Terjadi kesalahan jaringan.');
+        alert('Kesalahan koneksi jaringan.');
     };
+    xhr.send();
 
-    xhr.send(JSON.stringify({ value: parseInt(amount) }));
-};
+    return false;
 
-
+}
