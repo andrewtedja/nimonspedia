@@ -26,6 +26,13 @@ class CartService
         return $cartItems;
     }
 
+    public function getCartCountByUserID(int $userId): int
+    {
+        $count = $this->cartItemRepository->findUserCartItemsCount($userId);
+
+        return $count;
+    }
+
     public function patchCartQuantity(int $cartId, int $quantity) {
             $cartItem = $this->getCartByID($cartId);
             $cartItem->quantity = $quantity;

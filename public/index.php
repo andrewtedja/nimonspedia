@@ -48,6 +48,7 @@ $router->addRoute(HTTPMethod::GET, '/api/store/(id)', [App\Handlers\API\ProductH
 $router->addRoute(HTTPMethod::GET, '/api/profile', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfile'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST, '/api/profile/balance', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileBalance'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET, '/api/profile/balance', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfileBalance'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/api/profile/cart', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfileCartUniqueItems'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::PATCH, '/api/profile/data', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileData'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::PATCH, '/api/profile/password', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfilePassword'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetCart'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);

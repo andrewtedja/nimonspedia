@@ -75,9 +75,7 @@ $balance = 1234001;
                                 13c-.1.33-.15.67-.15 1 0 1.1.9 2 2 2h12v-2H7.42c-.14
                                 0-.25-.11-.26-.25z" />
                             </svg>
-                            <?php if ($cartCount > 0): ?>
-                                <span class="cart-badge"><?= $cartCount ?></span>
-                            <?php endif; ?>
+                                <span id='cartBadge' class="cart-badge"></span>
                         </a>
                         <button class="profile-balance" id="profileBalance"></button>
                     <?php endif; ?>

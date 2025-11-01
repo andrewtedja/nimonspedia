@@ -86,6 +86,21 @@ class CartItemRepository
         return $cartItems;
     }
 
+    public function findUserCartItemsCount(int $buyerId): int
+    {
+        $sql = "SELECT COUNT(*)
+                FROM {$this->tableName}
+                WHERE buyer_id = :buyer_id";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([
+            ':buyer_id' => $buyerId
+        ]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
     public function deleteById(int $cart_item_id): bool
     {
         $sql = "DELETE FROM {$this->tableName}

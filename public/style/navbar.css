@@ -142,6 +142,11 @@
     min-width: 16px;
     text-align: center;
     line-height: 1;
+	display: none;
+}
+
+.cart-badge.active {
+	display: block;
 }
 /* RIGHT PROFILE MENU */
 .profile-menu {

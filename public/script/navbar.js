@@ -71,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
 	fetchUserBalance();
+	fetchCart();
 
 });
 

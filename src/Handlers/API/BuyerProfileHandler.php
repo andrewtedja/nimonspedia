@@ -6,13 +6,15 @@ use App\Handlers\AbstractAPIHandler;
 use App\Core\HTTPStatusCode;
 use App\Core\Request;
 use App\Services\AuthService;
+use App\Services\CartService;
 use App\Services\UserService;
 
 class BuyerProfileHandler extends AbstractAPIHandler
 {
     public function __construct(
         private UserService $userService,
-        private AuthService $authService
+        private AuthService $authService,
+        private CartService $cartService
     )
     {
         parent::__construct();
@@ -44,6 +46,15 @@ class BuyerProfileHandler extends AbstractAPIHandler
         } else {
             $this->json(HTTPStatusCode::BadRequest, "gagal mendapatkan balance");
         }
+    }
+
+    public function handleGetBuyerProfileCartUniqueItems(Request $request): void
+    {
+        $userId = $_SESSION['user_id'] ?? null;
+        $count = $this->cartService->getCartCountByUserID($userId);
+        $this->json(HTTPStatusCode::OK, "berhasil mendapatkan balance", [
+            "cart_items" => $count
+        ]);
     }
 
     public function handlePatchBuyerProfileData(Request $request): void
