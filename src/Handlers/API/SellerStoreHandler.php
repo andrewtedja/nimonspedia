@@ -16,6 +16,18 @@ class SellerStoreHandler extends AbstractAPIHandler
         $this->storeService = $storeService;
     }
 
+    public function handleGetStoreBalance(): void
+    {
+        $userId = $_SESSION['user_id'];
+
+        try {
+            $store = $this->storeService->getStoreByUserID($userId);
+            $this->json(HTTPStatusCode::from(200), 'success', ['balance' => $store->balance]);
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::from(500), $e->getMessage());
+        }
+    }
+
     public function handleUpdateStore(): void
     {
         // Cek mw temp

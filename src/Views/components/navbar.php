@@ -78,6 +78,8 @@ $balance = 1234001;
                                 <span id='cartBadge' class="cart-badge"></span>
                         </a>
                         <button class="profile-balance" id="profileBalance"></button>
+                    <?php elseif($role === "SELLER"): ?>
+                        <button class="profile-balance" id="storeBalance"></button>
                     <?php endif; ?>
                     <button class="profile-btn" id="profileBtn" aria-label="Profile menu">
                         <span class="profile-avatar"><?= htmlspecialchars($initial) ?></span>

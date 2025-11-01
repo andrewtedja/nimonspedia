@@ -11,6 +11,13 @@ class StoreService
         private StoreRepository $storeRepository
     ) {}
 
+    public function getStoreByUserID(int $userId): ?Store
+    {
+        $store = $this->storeRepository->findByUserId($userId);
+
+        return $store;
+    }
+
     public function getStoreByID(int $storeId): ?Store
     {
         $store = $this->storeRepository->findById($storeId);
