@@ -26,9 +26,11 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 
-    openModal.onclick = () => {
-        modal.style.display = 'flex';
-    };
+    if(openModal) {
+        openModal.onclick = () => {
+            modal.style.display = 'flex';
+        };
+    }
 
     closeModal.onclick = () => {
         modal.style.display = 'none';
@@ -77,22 +79,94 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function fetchUserBalance() {
     const xhr = new XMLHttpRequest();
-    xhr.open('GET', '/api/profile/balance', true);
 
 	const profileBalance = document.getElementById("profileBalance");
+	const storeBalance = document.getElementById("storeBalance");
 
-	profileBalance.innerText = 'Rp -';
+
+    if (profileBalance) {
+        xhr.open('GET', '/api/profile/balance', true);
+        profileBalance.innerText = 'Rp -';
+
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                try {
+                    const data = JSON.parse(xhr.responseText);
+                    if (data.data) {
+                        profileBalance.innerText = formatRupiah(data.data.balance);
+                    } else {
+                    }
+                } catch (e) {
+                    displayError('Gagal mendapatkan data balance.');
+                }
+            } else {
+                const errorData = JSON.parse(xhr.responseText);
+                displayError(errorData.message);
+            }
+        };
+        xhr.onerror = function() {
+            displayError('Kesalahan koneksi jaringan.');
+        };
+        xhr.send();
+    } else {
+        xhr.open('GET', '/api/seller/store/balance', true);
+        storeBalance.innerText = 'Rp -';
+        console.log("ahahah");
+
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                try {
+                    const data = JSON.parse(xhr.responseText);
+                    if (data.data) {
+                        storeBalance.innerText = formatRupiah(data.data.balance);
+                    } else {
+                    }
+                } catch (e) {
+                    displayError('Gagal mendapatkan data store balance.');
+                }
+            } else {
+                const errorData = JSON.parse(xhr.responseText);
+                displayError(errorData.message);
+            }
+        };
+        xhr.onerror = function() {
+            displayError('Kesalahan koneksi jaringan.');
+        };
+        xhr.send();
+    }
+}
+
+function formatRupiah(number) {
+    return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
+}
+
+
+
+function fetchCart() {
+	const cartBadge = document.getElementById("cartBadge");
+
+    if(!cartBadge) return;
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', '/api/profile/cart', true);
+
 
     xhr.onload = function() {
         if (xhr.status === 200) {
             try {
                 const data = JSON.parse(xhr.responseText);
                 if (data.data) {
-					profileBalance.innerText = formatRupiah(data.data.balance);
+					let cartItems = data.data.cart_items;
+					cartBadge.innerText = cartItems;
+                    if (cartItems > 0 ) {
+                        cartBadge.classList = 'cart-badge active'
+                    } else {
+                        cartBadge.classList = 'cart-badge'
+                    }
                 } else {
                 }
             } catch (e) {
-                displayError('Gagal mendapatkan data balance.');
+                displayError('Gagal mendapatkan data cart items.');
             }
         } else {
             const errorData = JSON.parse(xhr.responseText);

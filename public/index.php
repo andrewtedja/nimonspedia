@@ -65,6 +65,7 @@ $router->addRoute(HTTPMethod::DELETE, '/api/seller/products/(id)', [App\Handlers
 $router->addRoute(HTTPMethod::POST, '/api/seller/products', [App\Handlers\API\SellerProductHandler::class, 'handleCreateProduct']);
 $router->addRoute(HTTPMethod::POST, '/api/seller/products/(id)/update', [App\Handlers\API\SellerProductHandler::class, 'handleUpdateProduct']);
 $router->addRoute(HTTPMethod::POST, '/api/seller/store/update', [App\Handlers\API\SellerStoreHandler::class, 'handleUpdateStore']);
+$router->addRoute(HTTPMethod::GET, '/api/seller/store/balance', [App\Handlers\API\SellerStoreHandler::class, 'handleGetStoreBalance']);
 
 
 // non-API routes
