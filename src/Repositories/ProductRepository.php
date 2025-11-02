@@ -270,7 +270,7 @@ class ProductRepository
                     INSERT INTO category_item (category_id, product_id)
                     VALUES (:category_id, :product_id)
                 ");
-                
+
                 foreach ($categoryIds as $categoryId) {
                     $stmt->execute([
                         ':category_id' => $categoryId,
@@ -312,7 +312,7 @@ class ProductRepository
         // Substring match + Case insensitive
         if (!empty($search)) {
             $sql .= " AND p.product_name ILIKE :search";
-            $params['search'] = '%' . $search . '%'; 
+            $params['search'] = '%' . $search . '%';
         }
 
         $sql .= " GROUP BY p.product_id";
@@ -337,7 +337,7 @@ class ProductRepository
         return array_map(fn($r) => new Product($r), $rows);
     }
 
-    
+
 
     // GET UNIQUE PRODUCT COUNT BY STORE
     public function countUniqueProductsByStore(int $storeId): int
@@ -386,11 +386,30 @@ class ProductRepository
                 JOIN category_item ci ON c.category_id = ci.category_id
                 WHERE ci.product_id = :product_id
                 LIMIT 1";
-                
+
         $stmt = $this->db->prepare($sql);
         $stmt->execute(['product_id' => $productId]);
         $data = $stmt->fetch(PDO::FETCH_ASSOC);
-        
+
         return $data ? new Category($data) : null;
+    }
+
+    public function findAllProductCategories(int $productId): array
+    {
+        $sql = "SELECT c.* FROM category c
+                JOIN category_item ci ON c.category_id = ci.category_id
+                WHERE ci.product_id = :product_id";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['product_id' => $productId]);
+        $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $categories = [];
+
+        foreach($data as $category) {
+            $categories[] = new Category($category);
+        }
+
+        return $categories;
     }
 }

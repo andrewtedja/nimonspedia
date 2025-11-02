@@ -35,13 +35,19 @@ class SellerEditProductPageHandler extends AbstractPageHandler
             }
 
             $categories = $this->categoryService->getAllCategory();
-            $productCategory = $this->productService->getProductCategory($productId);
+            $productCategories = $this->productService->getAllProductCategories($productId);
+
+
+            $categoryIds = array_map(function($category) {
+                return $category->category_id;
+            }, $productCategories);
 
             $this->view('seller/edit-product', [
                 'product' => $product,
                 'categories' => $categories,
-                'selectedCategory' => $productCategory?->category_id
+                'selectedCategory' => $categoryIds
             ]);
+
         } catch (\Exception $e) {
             Response::redirect('/seller/products');
         }

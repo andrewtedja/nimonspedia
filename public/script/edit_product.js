@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 	const quill = new Quill("#editor", {
 		theme: "snow",
-		placeholder: "Tulis deskripsi produk di sini... (max 2000 karakter)",
+		placeholder: "Tulis deskripsi produk di sini... (max 2000 karakter)"
 	});
 
 	const form = document.getElementById("editProductForm");
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	function submitForm() {
-		// document.getElementById("descInput").value = quill.root.innerHTML;
+		document.getElementById("descInput").value = quill.root.innerHTML;
 
 		const formData = new FormData(form);
 		const productId = formData.get("product_id");
@@ -84,7 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		const xhr = new XMLHttpRequest();
 		xhr.open("POST", `/api/seller/products/${productId}/update`, true);
-		xhr.setRequestHeader('Content-Type', 'application/json');
 
 		xhr.onload = function () {
 			try {
@@ -116,11 +115,13 @@ document.addEventListener("DOMContentLoaded", () => {
 			submitBtn.disabled = false;
 		};
 
-		const plainObject = Object.fromEntries(formData);
-		plainObject.description = quill.root.innerHTML;
+		const categoryCheckboxes = Array.from(document.querySelectorAll('input[name="category"]:checked'))
+		.map(cb => cb.value)
+		.filter(val => val !== 'all');
+		categoryCheckboxes.forEach((val) => {
+			formData.append("categories[]", val);
+		  });
 
-		const jsonString = JSON.stringify(plainObject);
-
-		xhr.send(jsonString);
+		xhr.send(formData);
 	}
 });

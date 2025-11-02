@@ -146,6 +146,13 @@ document.addEventListener("DOMContentLoaded", () => {
 			submitBtn.disabled = false;
 		};
 
+		const categoryCheckboxes = Array.from(document.querySelectorAll('input[name="category"]:checked'))
+		.map(cb => cb.value)
+		.filter(val => val !== 'all');
+		categoryCheckboxes.forEach((val) => {
+			formData.append("categories[]", val);
+		  });
+
 		xhr.send(formData);
 	});
 });

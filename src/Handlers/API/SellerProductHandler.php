@@ -65,20 +65,17 @@ class SellerProductHandler extends AbstractAPIHandler
             $sellerId = $_SESSION['user_id'];
             $storeId = $this->productService->getStoreIdBySeller($sellerId);
 
-            // Prepare product data
             $data = [
-                'product_name' => $_POST['product_name'],
-                'description' => $_POST['description'] ?? '',
-                'price' => (float)$_POST['price'],
-                'stock' => (int)$_POST['stock'],
+                'product_name' => $request->form('product_name', 'New Product'),
+                'description' => Validator::sanitizeRichText($request->form("description", "")),
+                'price' => (float)$request->form("price", 1000),
+                'stock' => (int)$request->form('stock', 0),
                 'main_image_path' => $filePath,
                 'store_id' => $storeId
             ];
 
             // Handle categories
-            $categoryId = $_POST['category_id'] ?? null;
-            $categoryIds = $categoryId ? [(int)$categoryId] : [];
-
+            $categoryIds = $request->form('categories', []);
             $productId = $this->productService->createProduct($data, $categoryIds);
 
             $this->json(HTTPStatusCode::from(201), 'Product created successfully', ['product_id' => $productId]);
@@ -205,8 +202,7 @@ class SellerProductHandler extends AbstractAPIHandler
                 'store_id' => $product->store_id
             ];
 
-            $categoryId = $_POST['category_id'] ?? null;
-            $categoryIds = $categoryId ? [(int)$categoryId] : [];
+            $categoryIds = $request->form('categories', []);
 
             $success = $this->productService->updateProduct($data, $categoryIds);
 

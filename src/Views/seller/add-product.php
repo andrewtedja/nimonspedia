@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8" />
     <title>Tambah Produk Baru</title>
-    <link rel="stylesheet" href="/style/add-product.css" />
-    <link rel="stylesheet" href="/style/toast.css" />
     <link rel="stylesheet" href="/style/navbar.css" />
+    <link rel="stylesheet" href="/style/toast.css" />
+    <link rel="stylesheet" href="/style/add-product.css" />
     <!-- Quill .js -->
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
-    
+
 </head>
 <body>
     <header>
@@ -34,12 +34,16 @@
 
                     <div class="form-group">
                         <label class="form-label">Kategori <span class="required">*</span></label>
-                        <select name="category_id" class="form-select" required>
-                            <option value="">Pilih Kategori</option>
-                            <?php foreach ($categories as $cat): ?>
-                                <option value="<?= $cat->category_id ?>"><?= htmlspecialchars($cat->name) ?></option>
-                            <?php endforeach; ?>
-                        </select>
+                        <div id="category-filter-list">
+                            <?php if ($categories): ?>
+                                <?php foreach ($categories as $k => $v): ?>
+                                    <div class="checkbox-wrapper-13">
+                                    <input id="<?= $k?>" type="checkbox" name="category" value="<?= htmlspecialchars($v->category_id, ENT_QUOTES, 'UTF-8') ?>"/>
+                                    <label for="<?= $k ?>"><?= htmlspecialchars($v->name) ?></label>
+                                    </div>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </div>
                     </div>
 
                     <div class="form-row">
@@ -86,7 +90,7 @@
             <div id="notifBox" class="hidden"></div>
         </div>
     </main>
-    
+
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.min.js"></script>
     <script src="/script/toast.js"></script>
     <script src="/script/add_product.js"></script>

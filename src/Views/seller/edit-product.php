@@ -27,7 +27,7 @@
 
             <form id="editProductForm" class="form-grid" enctype="multipart/form-data">
                 <input type="hidden" name="product_id" value="<?= htmlspecialchars($product->product_id) ?>">
-                
+
                 <div class="form-card">
                     <div class="form-group">
                         <label class="form-label">Nama Produk <span class="required">*</span></label>
@@ -36,13 +36,16 @@
 
                     <div class="form-group">
                         <label class="form-label">Kategori <span class="required">*</span></label>
-                        <select name="category_id" class="form-select" required>
-                            <?php foreach ($categories as $cat): ?>
-                                <option value="<?= $cat->category_id ?>" <?= $selectedCategory === $cat->category_id ? 'selected' : '' ?>>
-                                    <?= htmlspecialchars($cat->name) ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
+                        <div id="category-filter-list">
+                            <?php if ($categories): ?>
+                                <?php foreach ($categories as $k => $v): ?>
+                                    <div class="checkbox-wrapper-13">
+                                    <input id="<?= $k?>" type="checkbox" name="category" <?=in_array($v->category_id, $selectedCategory) ? 'checked' : '' ?> value="<?= htmlspecialchars($v->category_id, ENT_QUOTES, 'UTF-8') ?>"/>
+                                    <label for="<?= $k ?>"><?= htmlspecialchars($v->name) ?></label>
+                                    </div>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </div>
                     </div>
 
                     <div class="form-row">
@@ -99,7 +102,7 @@
             </div>
         </div>
     </main>
-    
+
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.min.js"></script>
     <script src="/script/toast.js"></script>
     <script src="/script/edit_product.js"></script>

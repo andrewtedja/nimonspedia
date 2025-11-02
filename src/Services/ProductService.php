@@ -165,6 +165,11 @@ class ProductService
         return $this->productRepository->findProductCategory($productId);
     }
 
+    public function getAllProductCategories(int $productId): array
+    {
+        return $this->productRepository->findAllProductCategories($productId);
+    }
+
     // UPDATE Product
     public function updateProduct(array $data, array $categoryIds = []): bool
     {

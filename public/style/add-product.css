@@ -13,6 +13,10 @@
 	padding: 0;
 }
 
+#editor.active {
+	display: block;
+}
+
 .add-product-container {
 	position: relative;
 	padding: 24px 24rem;
@@ -241,4 +245,10 @@
 	.form-grid {
 		grid-template-columns: 1fr;
 	}
+}
+
+#category-filter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 15px;
 }
