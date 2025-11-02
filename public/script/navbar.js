@@ -97,15 +97,15 @@ function fetchUserBalance() {
                     } else {
                     }
                 } catch (e) {
-                    displayError('Gagal mendapatkan data balance.');
+                    showToast('Gagal mendapatkan data balance.', 'error');
                 }
             } else {
                 const errorData = JSON.parse(xhr.responseText);
-                displayError(errorData.message);
+                showToast(errorData.message, 'error');
             }
         };
         xhr.onerror = function() {
-            displayError('Kesalahan koneksi jaringan.');
+            showToast('Kesalahan koneksi jaringan.', 'error');
         };
         xhr.send();
     } else {
@@ -122,15 +122,15 @@ function fetchUserBalance() {
                     } else {
                     }
                 } catch (e) {
-                    displayError('Gagal mendapatkan data store balance.');
+                    showToast('Gagal mendapatkan data store balance.', 'error');
                 }
             } else {
                 const errorData = JSON.parse(xhr.responseText);
-                displayError(errorData.message);
+                showToast(errorData.message, 'error');
             }
         };
         xhr.onerror = function() {
-            displayError('Kesalahan koneksi jaringan.');
+            showToast('Kesalahan koneksi jaringan.', 'error');
         };
         xhr.send();
     }
@@ -139,7 +139,6 @@ function fetchUserBalance() {
 function formatRupiah(number) {
     return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
 }
-
 
 
 function fetchCart() {
@@ -166,15 +165,15 @@ function fetchCart() {
                 } else {
                 }
             } catch (e) {
-                displayError('Gagal mendapatkan data cart items.');
+                showToast('Gagal mendapatkan data cart items.', 'error');
             }
         } else {
             const errorData = JSON.parse(xhr.responseText);
-            displayError(errorData.message);
+            showToast(errorData.message, 'error');
         }
     };
     xhr.onerror = function() {
-        displayError('Kesalahan koneksi jaringan.');
+        showToast('Kesalahan koneksi jaringan.', 'error');
     };
     xhr.send();
 }

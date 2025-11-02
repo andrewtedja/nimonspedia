@@ -1,6 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
     currentState.limit = parseInt(document.getElementById('limit-select').value);
 
+    document.getElementById('toggle-filter-btn').addEventListener('click', () => {
+        document.getElementById('filter-content').classList.toggle('open');
+    });
+
     fetchStoreProducts();
 });
 
@@ -80,6 +84,8 @@ function fetchStoreProducts(page = currentState.page) {
     if (urlParams.has('min_price')) currentState.min_price = urlParams.get('min_price');
     if (urlParams.has('max_price')) currentState.max_price = urlParams.get('max_price');
 
+    currentState.page = page;
+
     if (page !== null) currentState.page = page;
 
     updateFilterState();
@@ -107,15 +113,15 @@ function fetchStoreProducts(page = currentState.page) {
                 renderPagination(data.pagination);
             } catch (e) {
                 console.error('JSON Parse Error:', e);
-                displayError('Gagal memproses data produk toko.');
+                showToast('Gagal memproses data produk toko.', 'error');
             }
         } else {
-            displayError(`Server Error: ${xhr.status}`);
+            showToast(`Server Error: ${xhr.status}`, 'error');
         }
     };
 
     xhr.onerror = function() {
-        displayError('Kesalahan koneksi jaringan.');
+        showToast('Kesalahan koneksi jaringan.', 'error');
     };
 
     xhr.send();
@@ -187,7 +193,6 @@ function renderProductGrid(products) {
                     <p class="product-price">Rp ${new Intl.NumberFormat('id-ID').format(product.price)}</p>
                     ${addToCartButton}
                     </div>
-                    <p class="store-name"><a href="/store/${product.store_id}">${product.store.store_name}</a></p>
                 </div>
             </div>
         `;
@@ -214,12 +219,45 @@ function renderPagination(metadata) {
     controls.innerHTML += `<button onclick="fetchStoreProducts(${current_page + 1})" ${current_page === total_pages ? 'disabled' : ''}>Berikutnya &raquo;</button>`;
 }
 
-function displayError(message) {
-    const grid = document.getElementById('product-grid');
-    grid.innerHTML = `<div class="alert error">${message}</div>`;
-    document.getElementById('empty-state').style.display = 'none';
-}
 
 function addToCart(productId) {
-    console.log(`Adding product ${productId} to cart from store page...`);
+    event.stopPropagation();
+    console.log(`Adding product ${productId} to cart...`);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/cart', true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+
+    xhr.onload = function () {
+        try {
+            const result = JSON.parse(xhr.responseText);
+
+            if (xhr.status >= 200 && xhr.status < 300) {
+                // success
+                showToast(`Berhasil menambahkan 1 item ke keranjang!`, 'success');
+                fetchCart();
+            } else {
+                // error response
+                showToast(result.message || 'Gagal menambahkan ke keranjang.', 'error');
+            }
+        } catch (e) {
+            console.error('Invalid JSON response:', e);
+            showToast('Respon server tidak valid.', 'error');
+        }
+    };
+
+    xhr.onerror = function () {
+        console.error('Add to cart failed: network error');
+        showToast('Terjadi kesalahan koneksi.', 'error');
+    };
+
+    const data = JSON.stringify({
+        product_id: productId,
+        quantity: 1
+    });
+    xhr.send(data);
+}
+
+function handleProductClick(productId) {
+    window.location.href = "/products/" + productId.toString();
 }

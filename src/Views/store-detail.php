@@ -22,11 +22,9 @@
             <div class="store-info-text">
                 <h1 id="store-name-header"><?= htmlspecialchars($store_name) ?></h1>
                 <div class="store-description-container">
-                    <input type="checkbox" id="toggle-description" class="read-more-toggle">
                     <p id="store-description-text">
-                        <?= htmlspecialchars($store_description) ?>
+                        <?= $store_description ?>
                     </p>
-                    <label for="toggle-description" class="read-more-button"></label>
                 </div>
             </div>
         </div>

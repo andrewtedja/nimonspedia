@@ -11,7 +11,7 @@
 
 <body>
     <header>
-        <?php include __DIR__ . '/../components/buyer-navbar.php'; ?>
+        <?php include __DIR__ . '/../components/navbar.php'; ?>
     </header>
 
     <div class="checkout-page">
