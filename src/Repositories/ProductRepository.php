@@ -338,58 +338,6 @@ class ProductRepository
             throw $e;
         }
     }
-
-    public function updateNoTransaction(Product $product, array $categoryIds = []): bool
-    {
-        try {
-            $sql = "UPDATE {$this->tableName} SET
-                    product_name = :product_name,
-                    description = :description,
-                    price = :price,
-                    stock = :stock,
-                    main_image_path = :main_image_path,
-                    updated_at = NOW()
-                    WHERE product_id = :product_id";
-
-            $stmt = $this->db->prepare($sql);
-            $success = $stmt->execute([
-                ':product_id' => $product->product_id,
-                ':product_name' => $product->product_name,
-                ':description' => $product->description,
-                ':price' => $product->price,
-                ':stock' => $product->stock,
-                ':main_image_path' => $product->main_image_path
-            ]);
-
-            if (!$success) {
-                throw new \Exception("Failed to update product");
-            }
-
-            // Update categories if provided
-            if (!empty($categoryIds)) {
-                // Remove existing categories
-                $stmt = $this->db->prepare("DELETE FROM category_item WHERE product_id = :product_id");
-                $stmt->execute([':product_id' => $product->product_id]);
-
-                // Add new categories
-                $stmt = $this->db->prepare("
-                    INSERT INTO category_item (category_id, product_id)
-                    VALUES (:category_id, :product_id)
-                ");
-
-                foreach ($categoryIds as $categoryId) {
-                    $stmt->execute([
-                        ':category_id' => $categoryId,
-                        ':product_id' => $product->product_id
-                    ]);
-                }
-            }
-
-            return true;
-        } catch (\Exception $e) {
-            throw $e;
-        }
-    }
     // ========================== FOR SELLER ==========================
 
     // GET PRODUCT BY STORE (category)
