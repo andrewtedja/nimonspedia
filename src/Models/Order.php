@@ -17,6 +17,8 @@ class Order
     public ?\DateTime $received_at = null;
     public ?\DateTime $created_at = null;
 
+    public ?string $buyer_name = null;
+    public ?string $status = null;
     public ?array $orderItems;
 
     public function __construct(array $data = [])

@@ -30,12 +30,6 @@ class SellerStoreHandler extends AbstractAPIHandler
 
     public function handleUpdateStore(): void
     {
-        // Cek mw temp
-        // if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'SELLER') {
-        //     $this->json(HTTPStatusCode::from(401), 'Unauthorized');
-        //     return;
-        // }
-
         $userId = $_SESSION['user_id'];
         $storeName = $_POST['store_name'] ?? '';
         $storeDescription = $_POST['store_description'] ?? '';
@@ -46,7 +40,8 @@ class SellerStoreHandler extends AbstractAPIHandler
         }
 
         try {
-            $this->storeService->updateStore($userId, $storeName, $storeDescription);
+            $file = $_FILES['store_logo'] ?? null;
+            $this->storeService->updateStore($userId, $storeName, $storeDescription, $file);
             $this->json(HTTPStatusCode::from(200), 'success', ['success' => true]);
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::from(500), $e->getMessage(), ['success' => false]);

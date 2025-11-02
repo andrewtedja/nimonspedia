@@ -45,7 +45,12 @@ body {
 }
 
 main {
-	padding: 48px 12rem;
+	padding: 48px 2rem;
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
 }
 
 h1 {
@@ -66,6 +71,7 @@ h1 {
 	gap: 16px;
 	align-items: center;
 	flex-wrap: wrap;
+	width: 100%;
 	background: white;
 	padding: 16px 20px;
 	border-radius: 8px;
@@ -205,6 +211,7 @@ select:focus {
 .edit-btn,
 .delete-btn {
 	padding: 8px 16px;
+	background: none;
 	margin-right: 8px;
 	border: none;
 	border-radius: 6px;
@@ -212,8 +219,11 @@ select:focus {
 	font-weight: 600;
 	cursor: pointer;
 	transition: all 0.3s ease;
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+	background: none;
 }
 
 .delete-btn .disabled {
@@ -222,25 +232,11 @@ select:focus {
 }
 
 .edit-btn {
-	background-color: #e3f2fd;
 	color: #1976d2;
 }
 
-.edit-btn:hover {
-	background-color: #bbdefb;
-	transform: translateY(-2px);
-	box-shadow: 0 2px 8px rgba(25, 118, 210, 0.2);
-}
-
 .delete-btn {
-	background-color: #ffebee;
 	color: #d32f2f;
-}
-
-.delete-btn:hover {
-	background-color: #ffcdd2;
-	transform: translateY(-2px);
-	box-shadow: 0 2px 8px rgba(211, 47, 47, 0.2);
 }
 
 /* Empty State */

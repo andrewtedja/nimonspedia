@@ -55,19 +55,21 @@ class StoreRepository
         return new Store($data);
     }
 
-    public function update(int $storeId, string $storeName, string $desc): void
+    public function update(int $storeId, array $data): void
     {
         $stmt = $this->db->prepare("
             UPDATE {$this->table}
             SET store_name = :store_name,
                 store_description = :store_description,
+                store_logo_path = :store_logo_path,
                 updated_at = NOW()
             WHERE store_id = :store_id
         ");
         $stmt->execute([
-            'store_name' => $storeName,
-            'store_description' => $desc,
-            'store_id' => $storeId,
+            ':store_name'       => $data['store_name'],
+            ':store_description'=> $data['store_description'],
+            ':store_logo_path'  => $data['store_logo_path'],
+            ':store_id'         => $storeId
         ]);
     }
 }

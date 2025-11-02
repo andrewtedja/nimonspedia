@@ -180,7 +180,7 @@
 .form-select {
 	width: 100%;
 	padding: 12px 16px;
-	border: 1px solid #d0d0d0;
+	border: 1px solid #d0d0d0 !important;
 	border-radius: 6px;
 	font-size: 14px;
 	transition: border-color 0.2s ease;

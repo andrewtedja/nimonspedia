@@ -74,6 +74,7 @@ class OrderItemsRepository
         $stmt->execute([':id' => $id]);
         $data = $stmt->fetchAll();
 
+        $orders = [];
         foreach($data as $order) {
             $orders[] = new OrderItems($order);
         }

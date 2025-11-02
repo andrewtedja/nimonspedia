@@ -9,6 +9,8 @@ use App\Core\Transaction\TransactionControlInterface;
 require_once __DIR__ . '/../src/Core/Autoloader.php';
 session_start();
 
+
+
 // autoloader register
 $autoloader = new App\Core\Autoloader(__DIR__ . '/../src/');
 $autoloader->register();
@@ -45,6 +47,9 @@ $router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHan
 $router->addRoute(HTTPMethod::GET, '/api/products/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductById']);
 $router->addRoute(HTTPMethod::GET, '/api/store/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductsByStoreId']);
 
+
+
+
 // API buyer routes
 $router->addRoute(HTTPMethod::GET, '/api/profile', [App\Handlers\API\BuyerProfileHandler::class, 'handleGetBuyerProfile'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST, '/api/profile/balance', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileBalance'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
@@ -69,6 +74,18 @@ $router->addRoute(HTTPMethod::POST, '/api/seller/products/(id)/update', [App\Han
 $router->addRoute(HTTPMethod::POST, '/api/seller/store/update', [App\Handlers\API\SellerStoreHandler::class, 'handleUpdateStore']);
 $router->addRoute(HTTPMethod::GET, '/api/seller/store/balance', [App\Handlers\API\SellerStoreHandler::class, 'handleGetStoreBalance']);
 
+$router->addRoute(HTTPMethod::GET, '/api/seller/orders', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrders']);
+$router->addRoute(HTTPMethod::GET, '/api/seller/orders/(id)', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrderDetail']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/approve', [App\Handlers\API\SellerOrderHandler::class, 'handleApproveOrder']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/reject', [App\Handlers\API\SellerOrderHandler::class, 'handleRejectOrder']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/delivery', [App\Handlers\API\SellerOrderHandler::class, 'handleSetDelivery']);
+
+$router->addRoute(HTTPMethod::GET, '/api/seller/orders', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrders']);
+$router->addRoute(HTTPMethod::GET, '/api/seller/orders/(id)', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrderDetail']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/approve', [App\Handlers\API\SellerOrderHandler::class, 'handleApproveOrder']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/reject', [App\Handlers\API\SellerOrderHandler::class, 'handleRejectOrder']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/delivery', [App\Handlers\API\SellerOrderHandler::class, 'handleSetDelivery']);
+
 
 // non-API routes
 $router->addRoute(HTTPMethod::GET, '/test', [App\Handlers\Page\TestPageHandler::class, 'handleTest']);
@@ -90,5 +107,5 @@ $router->addRoute(HTTPMethod::GET, '/seller/dashboard', [App\Handlers\Page\Selle
 $router->addRoute(HTTPMethod::GET, '/seller/products', [App\Handlers\Page\SellerProductPageHandler::class, 'handleSellerProductList']);
 $router->addRoute(HTTPMethod::GET, '/seller/products/new', [App\Handlers\Page\SellerAddProductPageHandler::class, 'handleAddProductPage']);
 $router->addRoute(HTTPMethod::GET, '/seller/edit', [App\Handlers\Page\SellerEditProductPageHandler::class, 'handleEditProductPage']);
-
+$router->addRoute(HTTPMethod::GET, '/seller/orders', [App\Handlers\Page\SellerOrderPageHandler::class, 'handleOrderManagement']);
 $router->serve();

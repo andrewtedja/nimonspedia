@@ -6,11 +6,11 @@
     <link rel="stylesheet" href="/style/seller-modal.css">
     <link rel="stylesheet" href="/style/product-management.css">
     <link rel="stylesheet" href="/style/toast.css" />
-    <link rel="stylesheet" href="/style/seller-navbar.css" />
+    <link rel="stylesheet" href="/style/navbar.css" />
 </head>
 <body>
     <header>
-        <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
+        <?php include __DIR__ . '/../components/navbar.php'; ?>
     </header>
     <main>
         <div class="header-bar">
@@ -20,7 +20,6 @@
                 </svg> Tambah Produk Baru</a>
         </div>
 
-        
         <div class="toolbar">
             <input 
                 type="text" 

@@ -7,12 +7,12 @@
     <link rel="stylesheet" href="/style/edit-product.css" />
     <link rel="stylesheet" href="/style/add-product.css" />
     <link rel="stylesheet" href="/style/toast.css" />
-    <link rel="stylesheet" href="/style/seller-navbar.css" />
+    <link rel="stylesheet" href="/style/navbar.css" />
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
 </head>
 <body>
     <header>
-        <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
+        <?php include __DIR__ . '/../components/navbar.php'; ?>
     </header>
     <main class="add-product-container">
         <div class="add-product-inner">

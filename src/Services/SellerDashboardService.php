@@ -41,6 +41,7 @@ class SellerDashboardService
         $productStats = $this->productService->getDashboardStats($sellerId);
         $pendingOrders = $this->orderRepo->countByStoreAndStatus($store->store_id, 'waiting_approval');
         $totalRevenue = $this->orderRepo->getTotalRevenueByStore($store->store_id);
+        $recentOrders = $this->orderRepo->getRecentOrdersByStore($store->store_id, 5);
 
         return [
             'store_id' => $store->store_id,
@@ -55,6 +56,7 @@ class SellerDashboardService
             'low_stock_products' => $productStats['low_stock_products'],
             'pending_orders' => $pendingOrders,
             'total_revenue' => $totalRevenue,
+            'recent_orders' => $recentOrders
         ];
     }
 }

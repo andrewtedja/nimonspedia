@@ -5,28 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($title ?? 'Dashboard Seller') ?></title>
     <link rel="stylesheet" href="/style/toast.css" />
-    <link rel="stylesheet" href="/style/seller-navbar.css">
+    <link rel="stylesheet" href="/style/navbar.css">
     <link rel="stylesheet" href="/style/seller-dashboard.css">
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
 </head>
 <body>
     <header>
-        <?php include __DIR__ . '/../components/seller-navbar.php'; ?>
+        <?php include __DIR__ . '/../components/navbar.php'; ?>
     </header>
 
     <main class="main-content">
         <section class="store-info-card">
             <div class="store-header">
-                <div class="store-logo">
+              <div class="store-logo">
+                <div class="logo-preview">
                     <?php if (!empty($data['store_logo_path'])): ?>
-                        <img src="<?= htmlspecialchars($data['store_logo_path']) ?>" alt="Store Logo">
+                    <img id="storeLogoPreview" src="<?= htmlspecialchars($data['store_logo_path']) ?>" alt="Store Logo">
                     <?php else: ?>
-                        <!-- 🏪 Store Icon -->
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" fill="#bbb">
-                            <path d="M4 4h16v4H4zm0 6h16v10H4zm2 2v6h12v-6z"/>
-                        </svg>
+                    <svg id="storeLogoPreview" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" fill="#bbb">
+                        <path d="M4 4h16v4H4zm0 6h16v10H4zm2 2v6h12v-6z"/>
+                    </svg>
                     <?php endif; ?>
                 </div>
+
+                <input type="file" id="storeLogoInput" accept="image/png, image/jpeg, image/webp" class="hidden" />
+                <button id="btnChangeLogo" class="btn-edit-logo hidden" onclick="triggerLogoInput()">Change Logo</button>
+            </div>
 
                 <div class="store-details">
                     <h1 id="storeNameDisplay"><?= htmlspecialchars($data['store_name']) ?></h1>
@@ -182,7 +186,8 @@
                                     <td>Rp <?= number_format($order->total_price, 0, ',', '.') ?></td>
                                     <td>
                                         <?php
-                                        $statusClass = match($order->status) {
+                                        $statusValue = $order->order_status ?? $order->status ?? null;
+                                        $statusClass = match($statusValue) {
                                             'waiting_approval' => 'badge-pending',
                                             'approved' => 'badge-processing',
                                             'on_delivery' => 'badge-shipped',
@@ -191,13 +196,13 @@
                                             default => 'badge-pending'
                                         };
 
-                                        $statusText = match($order->status) {
-                                            'waiting_approval' => 'Menunggu Persetujuan',
-                                            'approved' => 'Diproses',
-                                            'on_delivery' => 'Dikirim',
-                                            'received' => 'Selesai',
-                                            'rejected' => 'Ditolak',
-                                            default => ucfirst($order->status)
+                                        $statusText = match($statusValue) {
+                                            'waiting_approval' => 'Waiting Approval',
+                                            'approved'         => 'Approved',
+                                            'on_delivery'      => 'On Delivery',
+                                            'received'         => 'Received',
+                                            'rejected'         => 'Rejected',
+                                            default            => ($statusValue !== null ? ucfirst((string)$statusValue) : 'Unknown')
                                         };
                                         ?>
                                         <span class="badge <?= $statusClass ?>">

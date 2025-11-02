@@ -220,7 +220,7 @@ class OrderRepository
     // GET recent orders dari store (order by last created order)
     public function getRecentOrdersByStore(int $storeId, int $limit = 5): array
     {
-        $sql = "SELECT o.*, u.username as buyer_name
+        $sql = "SELECT o.*, o.status AS order_status, u.name as buyer_name
                 FROM {$this->tableName} o
                 JOIN user_ u ON o.buyer_id = u.user_id
                 WHERE o.store_id = :store_id
@@ -237,4 +237,77 @@ class OrderRepository
         return array_map(fn($row) => new Order($row), $results);
     }
 
+    // GET orders count by store with filters
+    public function countByStoreWithFilters(int $storeId, ?string $status = null, ?string $search = null): int
+    {
+        $conditions = ["o.store_id = :store_id"];
+        $params = [':store_id' => $storeId];
+
+        if ($status && $status !== 'all') {
+            $conditions[] = "o.status = :status";
+            $params[':status'] = $status;
+        }
+
+        if ($search) {
+            $conditions[] = "(CAST(o.order_id AS TEXT) LIKE :search OR u.name ILIKE :search)";
+            $params[':search'] = '%' . $search . '%';
+        }
+
+        $whereClause = 'WHERE ' . implode(' AND ', $conditions);
+
+        $sql = "SELECT COUNT(*) 
+                FROM {$this->tableName} o
+                JOIN user_ u ON o.buyer_id = u.user_id
+                {$whereClause}";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        return (int)$stmt->fetchColumn();
+    }
+
+    // GET orders by store with filters and pagination
+    public function findByStoreWithFilters(
+        int $storeId, 
+        int $limit, 
+        int $offset, 
+        ?string $status = null,
+        ?string $search = null
+    ): array {
+        $conditions = ["o.store_id = :store_id"];
+        $params = [':store_id' => $storeId];
+
+        if ($status && $status !== 'all') {
+            $conditions[] = "o.status = :status";
+            $params[':status'] = $status;
+        }
+
+        if ($search) {
+            $conditions[] = "(CAST(o.order_id AS TEXT) LIKE :search OR u.name ILIKE :search)";
+            $params[':search'] = '%' . $search . '%';
+        }
+
+        $whereClause = 'WHERE ' . implode(' AND ', $conditions);
+
+        $sql = "SELECT o.*, u.name as buyer_name
+                FROM {$this->tableName} o
+                JOIN user_ u ON o.buyer_id = u.user_id
+                {$whereClause}
+                ORDER BY o.created_at DESC
+                LIMIT :limit OFFSET :offset";
+
+        $stmt = $this->db->prepare($sql);
+        $params[':limit'] = $limit;
+        $params[':offset'] = $offset;
+        $stmt->execute($params);
+
+        $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $orders = [];
+        
+        foreach ($results as $row) {
+            $orders[] = new Order($row);
+        }
+
+        return $orders;
+    }
 }

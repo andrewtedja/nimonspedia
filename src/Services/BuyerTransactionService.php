@@ -26,7 +26,7 @@ class BuyerTransactionService
         private OrderItemsRepository $orderItemsRepository,
         private TransactionControlInterface $tx
     ) {}
-
+        
     public function getOrderHistory(int $userId): array
     {
         $orders = $this->orderRepository->findAllByBuyerId($userId);
