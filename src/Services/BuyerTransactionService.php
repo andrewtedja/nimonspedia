@@ -90,17 +90,31 @@ class BuyerTransactionService
 
     public function receiveOrder(int $orderId): bool
     {
-        $order = $this->orderRepository->findById($orderId);
+        $this->tx->begin();
+        try {
+            $order = $this->orderRepository->findById($orderId);
 
-        if (!$order) {
-            return false;
+            if (!$order) {
+                $this->tx->rollback();
+                return false;
+            }
+
+            $order->order_status = OrderStatus::RECEIVED->value;
+
+            $this->orderRepository->update($order);
+
+            $store = $this->storeRepository->findById($order->store_id);
+
+            $store->balance += $order->total_price;
+
+            $this->storeRepository->update($store);
+            $this->tx->commit();
+            return true;
+        } catch (\Exception $e) {
+            $this->tx->rollback();
         }
 
-        $order->order_status = OrderStatus::RECEIVED->value;
-
-        $this->orderRepository->update($order);
-
-        return true;
+        return false;
     }
 
     public function checkout(int $userId, string $shippingAddress, int $grandTotal): array

@@ -46,14 +46,7 @@ class AuthService
         $user->user_id = $userId;
 
         if ($role === 'SELLER') {
-            $store = [
-                'user_id' => $userId,
-                'store_name' => $data['store-name'],
-                'store_description' => $data['store-description'] ?? null,
-                'store_logo_path' => $user->logo ?? null,
-                'balance' => 0,
-            ];
-            $this->storeRepository->create($userId, $data['store-name'], $data['store-description']);
+            $this->storeRepository->create($userId, $data['store-name'], $data['store-description'] ?? null, $data['store-logo'] ?? null);
         }
 
         return $user;

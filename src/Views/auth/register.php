@@ -24,7 +24,7 @@
             <p>Sudah punya akun Nimonspedia? <a href="login">Masuk</a></p>
           </div>
         </div>
-        <form id="registerForm" action="api/auth/register" method="POST">
+        <form id="registerForm" action="api/auth/register" method="POST" enctype="multipart/form-data">
           <div class="info-input">
             <div class="text-input username">
               <input type="text" name="username" placeholder="Nama">
@@ -60,7 +60,7 @@
             </div>
             <div class="radio-container penjual">
               <input type="radio" id="penjual" value="SELLER" name="role" onclick="showSellerForm();">
-              <label for="pembeli">Penjual</label>
+              <label for="penjual">Penjual</label>
             </div>
             </div>
               <div class="text-input hidden">
@@ -94,16 +94,6 @@
       </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
-    <script>
-      const quill = new Quill('#editor', {
-        theme: 'snow'
-      });
-    </script>
     <script src="script/auth.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        registerValidation();
-      });
-    </script>
   </body>
 </html>
