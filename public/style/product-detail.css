@@ -41,7 +41,6 @@
 
 .product-summary .price {
     font-size: 1.8em;
-    color: #cc0000;
     font-weight: bold;
     margin-bottom: 15px;
 }
@@ -65,6 +64,11 @@
     margin-top: 0;
 }
 
+.store-info > * > a {
+    text-decoration-thickness: 0.2px;
+    color: black;
+}
+
 /* --- cart form --- */
 .cart-form {
     margin-top: 25px;
@@ -72,27 +76,66 @@
     border-top: 1px solid #eee;
 }
 
+.btn-primary {
+  margin-top: 0.5rem;
+  width: auto;
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  border-radius: 15px;
+  color: white;
+  background-color: #00aa5b;
+  border: 0px;
+  font-weight: 600;
+  font-size: 14px;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #019b53;
+  color: white;
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
 .quantity-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; 
 }
 
 .quantity-controls button {
-    width: 30px;
-    height: 30px;
-    font-size: 1.2em;
-    border: 1px solid #ccc;
-    background: #f0f0f0;
-    cursor: pointer;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  font-weight: bold;
+  border: 1px solid #ccc;
+  background-color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
 }
 
-.quantity-controls input {
-    width: 50px;
-    text-align: center;
-    padding: 5px;
-    border: 1px solid #ccc;
+.quantity-controls button:hover {
+  background-color: #f0f0f0;
+}
+
+.quantity-controls input[type="number"] {
+  width: 50px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  height: 28px;
+}
+
+.quantity-controls input::-webkit-inner-spin-button,
+.quantity-controls input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 /* --- Description --- */
