@@ -47,7 +47,7 @@
                         <p class="error-text" id="error-address"></p>
                     </div>
 
-                    <button type="button" id="save-info-btn" class="btn btn-primary" onclick="openConfirmationModal('info')">
+                    <button class="submit-button" type="button" id="save-info-btn" class="btn btn-primary" onclick="openConfirmationModal('info')">
                         Simpan Perubahan Info
                     </button>
                 </form>
@@ -62,7 +62,9 @@
                         <label for="old_password">Password Lama</label>
                         <div class="password-input-group">
                             <input type="password" id="old_password" name="old_password" required>
-                            <span class="password-toggle" onclick="togglePasswordVisibility('old_password')">^</span>
+                            <span class="password-toggle" onclick="togglePasswordVisibility('old_password')">
+                                <img class="eye-icon" src="assets/eye-password-show-svgrepo-com.svg" alt="Show Password" />
+                            </span>
                         </div>
                         <p class="error-text" id="error-old_password"></p>
                     </div>
@@ -71,7 +73,9 @@
                         <label for="new_password">Password Baru</label>
                         <div class="password-input-group">
                             <input type="password" id="new_password" name="new_password" required>
-                            <span class="password-toggle" onclick="togglePasswordVisibility('new_password')">^</span>
+                            <span class="password-toggle" onclick="togglePasswordVisibility('new_password')">
+                                <img class="eye-icon" src="assets/eye-password-show-svgrepo-com.svg" alt="Show Password" />
+                            </span>
                         </div>
                         <p class="error-text" id="error-new_password"></p>
                     </div>
@@ -80,12 +84,14 @@
                         <label for="confirm_password">Konfirmasi Password Baru</label>
                         <div class="password-input-group">
                             <input type="password" id="confirm_password" name="confirm_password" required>
-                            <span class="password-toggle" onclick="togglePasswordVisibility('confirm_password')">^</span>
+                            <span class="password-toggle" onclick="togglePasswordVisibility('confirm_password')">
+                                <img class="eye-icon" src="assets/eye-password-show-svgrepo-com.svg" alt="Show Password" />
+                            </span>
                         </div>
                         <p class="error-text" id="error-confirm_password"></p>
                     </div>
 
-                    <button type="button" id="save-password-btn" class="btn btn-warning" onclick="openConfirmationModal('password')">
+                    <button class="submit-button" type="button" id="save-password-btn" class="btn btn-warning" onclick="openConfirmationModal('password')">
                         Ubah Password
                     </button>
                 </form>

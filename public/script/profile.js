@@ -13,12 +13,16 @@ function formatRupiah(number) {
 
 // --- Toggle Password Visibility ---
 window.togglePasswordVisibility = function(fieldId) {
-    const input = document.getElementById(fieldId);
-    if (input.type === "password") {
-        input.type = "text";
-    } else {
-        input.type = "password";
-    }
+  const input = document.getElementById(fieldId);
+  const eyeIcon = event.currentTarget.querySelector(".eye-icon");
+
+  if (input.type === "password") {
+    input.type = "text";
+    eyeIcon.src = "assets/eye-password-hide-svgrepo-com.svg";
+  } else {
+    input.type = "password";
+    eyeIcon.src = "assets/eye-password-show-svgrepo-com.svg";
+  }
 };
 
 // --- Modal Functions ---
