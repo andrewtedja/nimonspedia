@@ -18,34 +18,6 @@ class UserService
      * @param array $data Data input dari Request.
      * @return User Entity User yang baru dibuat.
      */
-    public function registerUser(array $data): User
-    {
-        // 1. Validasi
-        if (empty($data['email']) || empty($data['password']) || empty($data['name'])) {
-            throw new \InvalidArgumentException("Email, password, dan nama wajib diisi.");
-        }
-        if ($this->userRepository->findByEmail($data['email'])) {
-            throw new \Exception("Email sudah terdaftar. Gunakan email lain.");
-        }
-
-        // HASH PASSWORD
-        $hashedPassword = password_hash($data['password'], PASSWORD_DEFAULT);
-
-        $user = new User([
-            'email' => $data['email'],
-            'password' => $hashedPassword,
-            'role' => $data['role'] ?? 'BUYER',
-            'name' => $data['name'],
-            'address' => $data['address'] ?? null,
-            'balance' => 0,
-        ]);
-
-        $userId = $this->userRepository->save($user);
-        $user->user_id = $userId;
-
-        return $user;
-    }
-
     public function getAllUsers(): array
     {
         return $this->userRepository->getAllUsers();

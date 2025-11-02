@@ -68,6 +68,7 @@ a {
 }
 
 .text-input {
+  position: relative;
   width: 100%;
 }
 
@@ -89,7 +90,7 @@ input::placeholder {
 }
 
 .password {
-  margin-top: 0.75rem;
+  margin-top: 0.4rem;
 }
 
 .help {
@@ -104,8 +105,8 @@ input::placeholder {
 
 .btn-submit {
   margin-top: 0.5rem;
-  color: #aab4c8;
-  background-color: #e4ebf5;
+  color: white;
+  background-color: #00aa5b;
   border: 0px;
   font-weight: 800;
   font-size: 14px;
@@ -114,7 +115,7 @@ input::placeholder {
 }
 
 .btn-submit:hover {
-  background-color: #00aa5b;
+  background-color: #019b53;
   color: white;
   cursor: pointer;
   transition-property: color, background-color;
@@ -124,6 +125,133 @@ input::placeholder {
 .deskripsi {
   margin-top: 0.55rem;
   text-align: center;
+}
+
+.username {
+  margin-bottom: 0.55rem;
+}
+
+.address {
+  margin-top: 0.75rem;
+}
+
+.user-type {
+  width: 100%;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.user-type > .radio-container {
+  width: 100%;
+  border: 10px solid #00aa5b;
+  border-radius: 15px;
+  display: flex;
+  background-color: #00aa5b;
+  align-content: center;
+  justify-items: center;
+  margin-top: -0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.user-type > * > label {
+  margin-left: 0.3rem;
+  margin-right: 0.3rem;
+  align-content: center;
+  color: white;
+  justify-content: center;
+}
+
+.penjual {
+  margin-left: 1rem;
+}
+
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+}
+
+.mt055 {
+  margin-top: 0.55rem;
+}
+
+.penjual-info {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #07140e;
+}
+
+.hidden {
+  display: none;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 6px; 
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-btn img {
+  opacity: 0.8;
+  width: 20px;
+  height: 20px;
+  transition: opacity 0.2s ease;
+}
+
+.eye-btn:hover img {
+  opacity: 0.6;
+}
+
+input[type="radio"] {
+  accent-color: #00aa5b;
+}
+
+input[type="file"] {
+  width: 100%;
+  font-size: 14px;
+  border: 2px solid #808080;
+  border-radius: 8px;
+  padding: 8px;
+  background-color: white;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  background-color: #00aa5b;
+  color: white;
+  border: none;
+  border-radius: 1rem;
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background-color 0.2s ease;
+  align-content: center;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #009650;
+}
+
+input[type="file"]:focus {
+  outline: 3px solid #019b53;
+  outline-offset: 3px;
+}
+
+.error-text {
+  color: #fa3131;
+  margin-left: 0.85rem;
+  font-size: 12px;
 }
 
 @media (min-width: 401px) {
@@ -142,7 +270,7 @@ input::placeholder {
   }
 
   .form-header {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
   }
 
   .page-title > h1 {
@@ -154,11 +282,13 @@ input::placeholder {
     background-color: #ffffff;
     border-radius: 0.9rem;
     box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.1);
-    width: 20rem;
-    padding: 0.75rem 1.5rem 1rem 1.5rem;
+    width: 25rem;
+    padding: 0.75rem 1rem 1rem 1rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    margin-bottom: 2rem;
+    margin-top: -1rem;
   }
 
   .form-header {
