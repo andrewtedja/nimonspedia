@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars($title ?? 'Buyer - Checkout') ?></title>
+    <link rel="stylesheet" href="/style/toast.css">
     <link rel="stylesheet" href="/style/product-detail.css">
     <link rel="stylesheet" href="/style/checkout.css">
 </head>
@@ -97,12 +98,12 @@
         </div>
     </div>
 
-    <div id="toast-container"></div>
 
     <script>
         let balance = <?= $userBalance ?>;
         let address = "<?= $userAddress ?>";
     </script>
+    <script src="/script/toast.js"></script>
     <script src="/script/checkout.js"></script>
 </body>
 
