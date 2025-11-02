@@ -63,7 +63,10 @@
               </div>
               <div class="hidden mt055">
                 <label class="penjual-info" for="editor">Deskripsi Toko</label>
-                <div id="editor"> 
+                <div id="editor">
+                <p>Hello World!</p>
+  <p>Some initial <strong>bold</strong> text</p>
+  <p><br /></p>
                 </div>
               </div>
             </div>

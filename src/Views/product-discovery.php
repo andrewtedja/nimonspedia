@@ -17,19 +17,20 @@
     <div class="discovery-layout">
         <aside class="sidebar-filter">
             <h3>Filter</h3>
-            <button id="toggle-filter-btn" class="filter-toggle-mobile">Tampilkan Filter</button>
+            <button id="toggle-filter-btn" class="btn filter-toggle-mobile">Tampilkan Filter</button>
             <div id="filter-content" class="filter-content">
 
                 <div class="filter-group">
                     <h4>Kategori</h4>
                     <div id="category-filter-list">
-                        <label>
-                            <?php if ($category): ?>
-                                <?php foreach ($category as $k => $v): ?>
-                                    <input type="checkbox" name="category" value="<?= htmlspecialchars($v->name, ENT_QUOTES, 'UTF-8') ?>"> <?= htmlspecialchars($v->name) ?>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
-                        </label>
+                        <?php if ($category): ?>
+                            <?php foreach ($category as $k => $v): ?>
+                                <div class="checkbox-wrapper-13">
+                                <input id="<?= $k?>" type="checkbox" name="category" value="<?= htmlspecialchars($v->name, ENT_QUOTES, 'UTF-8') ?>"/>
+                                <label for="<?= $k ?>"><?= htmlspecialchars($v->name) ?></label>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
                     </div>
                 </div>
 
@@ -39,8 +40,10 @@
                     <input type="number" id="max-price" placeholder="Harga Maksimum" value="" min="0" onchange="debounceFetch()">
                 </div>
 
-                <button id="apply-filter-btn" class="btn btn-primary" onclick="fetchProducts()">Terapkan Filter</button>
-                <button id="reset-filter-btn" class="btn btn-secondary" onclick="resetFilters()">Reset Filter</button>
+                <div class="filter-button-group">
+                    <button id="reset-filter-btn" class="btn btn-secondary" onclick="resetFilters()">Reset</button>
+                    <button id="apply-filter-btn" class="btn btn-primary" onclick="fetchProducts()">Terapkan</button>
+                </div>
             </div>
         </aside>
 

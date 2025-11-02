@@ -112,7 +112,7 @@ function fetchProducts(page = currentState.page) {
     if (urlParams.has('page')) currentState.page = parseInt(urlParams.get('page'));
     if (urlParams.has('limit')) currentState.limit = parseInt(urlParams.get('limit'));
     if (urlParams.has('search')) currentState.search = urlParams.get('search');
-    if (urlParams.has('category')) currentState.categories = urlParams.get('category').split(' ');
+    if (urlParams.has('category')) currentState.categories = urlParams.get('category').split('+');
     if (urlParams.has('min_price')) currentState.min_price = urlParams.get('min_price');
     if (urlParams.has('max_price')) currentState.max_price = urlParams.get('max_price');
 
@@ -191,8 +191,27 @@ function renderProductGrid(products) {
         const cardClass = isOutOfStock ? 'product-card out-of-stock' : 'product-card';
         const stockLabel = isOutOfStock ? '<span class="stock-label">Habis</span>' : '';
         const addToCartButton = IS_LOGGED_IN ?
-            `<button class="btn btn-sm" onclick="addToCart(${product.product_id})" ${isOutOfStock ? 'disabled' : ''}>+ Keranjang</button>` :
-            `<button class="btn btn-sm" onclick="handleToLogin()" ${isOutOfStock ? 'disabled' : ''}>+ Keranjang</button>`;
+            `<button class="btn cart" onclick="addToCart(${product.product_id})" ${isOutOfStock ? 'disabled' : ''}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
+                                0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16
+                                14l.84-2h8.59c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0
+                                0 0 20.99 3H5.21l-.94-2H1v2h2l3.6 7.59L5.25
+                                13c-.1.33-.15.67-.15 1 0 1.1.9 2 2 2h12v-2H7.42c-.14
+                                0-.25-.11-.26-.25z" />
+                            </svg>
+            </button>`
+            :
+            `<button class="btn cart" onclick="handleToLogin()" ${isOutOfStock ? 'disabled' : ''}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
+                                0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16
+                                14l.84-2h8.59c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0
+                                0 0 20.99 3H5.21l-.94-2H1v2h2l3.6 7.59L5.25
+                                13c-.1.33-.15.67-.15 1 0 1.1.9 2 2 2h12v-2H7.42c-.14
+                                0-.25-.11-.26-.25z" />
+                            </svg>
+            </button>`;
 
         grid.innerHTML += `
             <div onclick='handleProductClick(${product.product_id})' class="${cardClass}">
@@ -202,9 +221,11 @@ function renderProductGrid(products) {
                 </div>
                 <div class="product-info">
                     <h4 class="product-name">${product.product_name}</h4>
+                    <div class="product-price-container">
                     <p class="product-price">Rp ${new Intl.NumberFormat('id-ID').format(product.price)}</p>
-                    <p class="store-name">Dari: <a href="/store/${product.store_id}">${product.store.store_name}</a></p>
                     ${addToCartButton}
+                    </div>
+                    <p class="store-name"><a href="/store/${product.store_id}">${product.store.store_name}</a></p>
                 </div>
             </div>
         `;
@@ -248,7 +269,7 @@ function addToCart(productId) {
 
             if (xhr.status >= 200 && xhr.status < 300) {
                 // success
-                showToast(`Berhasil menambahkan 1 item ke keranjang!`);
+                showToast(`Berhasil menambahkan 1 item ke keranjang!`, 'success');
                 fetchCart();
             } else {
                 // error response

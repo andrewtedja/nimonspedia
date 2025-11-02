@@ -4,12 +4,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style/navbar.css" />
+    <link rel="stylesheet" href="/style/toast.css" />
     <link rel="stylesheet" href="/style/product-discovery.css" />
     <link rel="stylesheet" href="/style/store-detail.css" />
     <title><?= htmlspecialchars($title ?? 'Store Detail') ?></title>
 </head>
 
 <body>
+    <header>
+        <?php include __DIR__ . '/components/navbar.php'; ?>
+    </header>
+
     <div class="store-detail-page">
         <header class="store-profile">
             <img src="<?= $store_logo_path ?? '/public/images/default_store_logo.png' ?>" alt="<?= htmlspecialchars($store_name) ?> Logo" class="store-logo">
@@ -43,7 +49,7 @@
             </div>
 
             <div id="store-empty-state" class="empty-state" style="display:none;">
-                <h2>Toko ini belum memiliki produk</h2>
+                <h2>Produk tidak ditemukan</h2>
             </div>
 
             <div id="store-pagination-controls" class="pagination-controls">
@@ -57,6 +63,7 @@
     </script>
 
     <script src="/script/store_detail.js"></script>
+    <script src="/script/toast.js"></script>
 </body>
 
 </html>
