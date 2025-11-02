@@ -122,13 +122,115 @@ function validatePassword() {
   return true;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function validateName() {
+  const nameInput = document.querySelector('input[name="username"]');
+  const errorText = document.getElementById("error-name");
+
+  errorText.textContent = "";
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    errorText.textContent = "Nama wajib diisi.";
+    return false;
+  }
+
+  return true;
+}
+
+function validateConfirmPassword() {
+  const passInput = document.querySelector('input[name="password"]');
+  const confirmInput = document.querySelector('input[name="password-confirm"]');
+  const errorText = document.getElementById("error-password-confirm");
+
+  if (!confirmInput || !errorText) return true;
+
+  errorText.textContent = "";
+  const pass = passInput.value.trim();
+  const confirmPass = confirmInput.value.trim();
+
+  if (!confirmPass) {
+    errorText.textContent = "Konfirmasi password wajib diisi.";
+    return false;
+  }
+
+  if (pass !== confirmPass) {
+    errorText.textContent = "Password dan konfirmasi tidak cocok.";
+    return false;
+  }
+
+  return true;
+}
+
+function validateAddress() {
+  const addressInput = document.querySelector('input[name="username"]');
+  const errorText = document.getElementById("error-address");
+
+  if (!addressInput || !errorText) return true;
+
+  errorText.textContent = "";
+  const address = addressInput.value.trim();
+
+  if (!address) {
+    errorText.textContent = "Alamat wajib diisi.";
+    return false;
+  }
+
+  return true;
+}
+
+function validateStoreName() {
+  const storeInput = document.querySelector('input[name="store-name"]');
+  const errorText = document.getElementById("error-store-name");
+
+  if (!storeInput || !errorText) return true;
+
+  errorText.textContent = "";
+  const storeName = storeInput.value.trim();
+
+  if (!storeName) {
+    errorText.textContent = "Nama toko wajib diisi.";
+    return false;
+  }
+  return true;
+}
+
+function validateStoreDescription() {
+  const editor = document.querySelector("#editor .ql-editor");
+  const errorText = document.getElementById("error-store-desc");
+
+  if (!editor || !errorText) return true;
+
+  errorText.textContent = "";
+  const desc = editor.innerText.trim();
+
+  if (!desc) {
+    errorText.textContent = "Deskripsi toko wajib diisi.";
+    return false;
+  }
+  return true;
+}
+
+function validateLogo() {
+  const logoInput = document.querySelector('input[name="logo"]');
+  const errorText = document.getElementById("error-logo");
+
+  if (!logoInput || !errorText) return true;
+
+  errorText.textContent = "";
+  if (!logoInput.files || logoInput.files.length === 0) {
+    errorText.textContent = "Logo wajib ada.";
+    return false;
+  }
+  return true;
+}
+
+function loginValidation() {
   showPassword();
 
-  const form = document.getElementById("loginForm");
+  const loginForm = document.getElementById("loginForm");
   let submitting = false;
 
-  form.addEventListener("submit", function (e) {
+  loginForm.addEventListener("submit", function (e) {
     if (submitting) return;
 
     e.preventDefault();
@@ -142,4 +244,50 @@ document.addEventListener("DOMContentLoaded", () => {
     if (submitting) return;
     submitting = true;
   });
-});
+}
+
+function registerValidation() {
+  showPassword();
+
+  const registerForm = document.getElementById("registerForm");
+  let submitting = false;
+
+  registerForm.addEventListener("submit", function (e) {
+    if (submitting) return;
+    e.preventDefault();
+
+    const roleSelect = document.querySelector('input[name="role"]:checked').value;
+
+    const nameValid = validateName();
+    const emailValid = validateEmail();
+    const passwordValid = validatePassword();
+    const confirmValid = validateConfirmPassword();
+    const addressValid = validateAddress();
+
+    if (roleSelect === "BUYER") {
+      if (!nameValid || !emailValid || !passwordValid || !confirmValid || !addressValid) {
+        return;
+      }
+    }
+
+    if (roleSelect === "SELLER") {
+      const storeValid = validateStoreName();
+      const descValid = validateStoreDescription();
+      const logoValid = validateLogo();
+      if (
+        !nameValid ||
+        !emailValid ||
+        !passwordValid ||
+        !confirmValid ||
+        !addressValid ||
+        !storeValid ||
+        !descValid ||
+        !logoValid
+      ) {
+        return;
+      }
+    }
+
+    submitting = true;
+  });
+}

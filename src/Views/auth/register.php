@@ -24,29 +24,34 @@
             <p>Sudah punya akun Nimonspedia? <a href="login">Masuk</a></p>
           </div>
         </div>
-        <form action="api/auth/register" method="POST">
+        <form id="registerForm" action="api/auth/register" method="POST">
           <div class="info-input">
             <div class="text-input username">
               <input type="text" name="username" placeholder="Nama">
+              <span class="error-text" id="error-name"></span>
             </div>
             <div class="text-input">
               <input type="text" name="email" placeholder="Email" />
               <p>Contoh: user@gmail.com</p>
+              <span class="error-text" id="error-email"></span>
             </div>
             <div class="text-input password">
               <input type="password" name="password" placeholder="Password" />
               <button type="button" class="eye-btn toggle-password">
                 <img src="assets/eye-password-show-svgrepo-com.svg" alt="Show Password" />
               </button>
+              <span class="error-text" id="error-password"></span>
             </div>
             <div class="text-input password">
               <input type="password" name="password-confirm" placeholder="Konfirmasi Password" />
               <button type="button" class="eye-btn toggle-password">
                 <img src="assets/eye-password-show-svgrepo-com.svg" alt="Show Password" />
               </button>
+              <span class="error-text" id="error-password-confirm"></span>
             </div>
             <div class="text-input address">
               <input type="text" name="address" placeholder="Alamat">
+              <span class="error-text" id="error-address"></span>
             </div>
             <div class="user-type">
             <div class="radio-container">
@@ -60,16 +65,19 @@
             </div>
               <div class="text-input hidden">
                 <input type="text" name="store-name" placeholder="Nama Toko">
+                <span class="error-text" id="error-store-name"></span>
               </div>
               <div class="hidden mt055">
                 <label class="penjual-info" for="editor">Deskripsi Toko</label>
                 <div id="editor"> 
                 </div>
+                <span class="error-text" id="error-store-desc"></span>
               </div>
             </div>
           <div class="hidden mt055">
             <label class="penjual-info" for="logo">Logo</label>
             <input type="file" id="logo" name="logo" accept="image/png, image/jpeg" />
+            <span class="error-text" id="error-logo"></span>
           </div>
           <div class="help">
             <p><a href="#">Butuh Bantuan?</a></p>
@@ -92,5 +100,10 @@
       });
     </script>
     <script src="script/auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        registerValidation();
+      });
+    </script>
   </body>
 </html>
