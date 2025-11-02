@@ -66,7 +66,7 @@
                     </div>
 
                     <!-- Tombol Konfirmasi -->
-                    <button id="confirm-checkout-btn" class="btn btn-primary btn-lg" disabled onclick="openConfirmationModal()">
+                    <button id="confirm-checkout-btn" class="btn btn-primary btn-lg btn-sm" disabled onclick="openConfirmationModal()">
                         Bayar Sekarang
                     </button>
                 </aside>

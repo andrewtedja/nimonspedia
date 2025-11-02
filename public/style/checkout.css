@@ -48,9 +48,11 @@
 }
 
 .store-header-checkout {
-    background-color: #f5f5f5;
-    padding: 8px 15px;
-    font-weight: bold;
+  background-color: #20d983;
+  padding: 10px 15px;
+  font-weight: bold;
+  border-bottom: 1px solid #e0e0e0;
+  color: white;
 }
 
 .checkout-item-row {
@@ -94,6 +96,29 @@
 #confirm-checkout-btn {
     width: 100%;
     margin-top: 20px;
+}
+
+.btn-sm {
+  margin-top: 0.3rem;
+  padding-bottom: 0.1rem;
+  padding-top: 0.1rem;
+  width: 7rem;
+  border-radius: 10px;
+  color: white;
+  background-color: #00aa5b;
+  border: 0px;
+  font-weight: 600;
+  font-size: 13px;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.btn-sm:hover {
+  background-color: #019b53;
+  color: white;
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
 }
 
 /* --- Modal Styling --- */
