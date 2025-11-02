@@ -5,11 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars($title ?? 'Buyer - Shopping Cart') ?></title>
+    <link rel="stylesheet" href="/style/toast.css">
+    <link rel="stylesheet" href="/style/navbar.css">
     <link rel="stylesheet" href="/style/product-detail.css">
     <link rel="stylesheet" href="/style/shopping-cart.css">
 </head>
 
 <body>
+    <header>
+        <?php include __DIR__ . '/../components/navbar.php'; ?>
+    </header>
     <div class="shopping-cart-page">
         <h2>Keranjang Belanja</h2>
 
@@ -48,8 +53,7 @@
         </div>
     </div>
 
-    <div id="toast-container"></div>
-
+    <script src="/script/toast.js"></script>
     <script src="/script/shopping_cart.js"></script>
 </body>
 

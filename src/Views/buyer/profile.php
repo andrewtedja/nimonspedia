@@ -5,12 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars($title ?? 'Buyer - Profile') ?></title>
+    <link rel="stylesheet" href="/style/toast.css">
+    <link rel="stylesheet" href="/style/navbar.css">
     <link rel="stylesheet" href="/style/product-detail.css">
     <link rel="stylesheet" href="/style/checkout.css">
     <link rel="stylesheet" href="/style/profile.css">
 </head>
 
 <body>
+    <header>
+        <?php include __DIR__ . '/../components/navbar.php'; ?>
+    </header>
 
     <div class="profile-page">
         <h2>Manajemen Profil</h2>
@@ -99,8 +104,7 @@
         </div>
     </div>
 
-    <div id="toast-container"></div>
-
+    <script src="/script/toast.js"></script>
     <script src="/script/profile.js"></script>
 </body>
 

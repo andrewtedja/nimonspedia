@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><?= htmlspecialchars($title ?? 'Buyer - Order History') ?></title>
     <link rel="stylesheet" href="/style/navbar.css">
+    <link rel="stylesheet" href="/style/toast.css">
     <link rel="stylesheet" href="/style/checkout.css">
     <link rel="stylesheet" href="/style/order-history.css">
 </head>
@@ -67,13 +68,12 @@
             <div class="modal-content">
             </div>
         </div>
-
-        <div id="toast-container"></div>
     </div>
 
     <div id="pagination-controls" class="pagination-controls">
     </div>
 
+    <script src="/script/toast.js"></script>
     <script src="/script/order_history.js"></script>
 </body>
 

@@ -3,23 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchProductDetail(PRODUCT_ID);
 });
 
-function showToast(message, type = 'success') {
-    const container = document.getElementById('toast-container');
-    const toast = document.createElement('div');
-    toast.className = `toast ${type}`;
-    toast.textContent = message;
-
-    container.appendChild(toast);
-
-    setTimeout(() => {
-        toast.classList.add('show');
-    }, 10); // delay untuk transisi
-
-    setTimeout(() => {
-        toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 300); // Hapus dari DOM
-    }, 4000);
-}
 
 function formatRupiah(number) {
     return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
@@ -103,15 +86,6 @@ function renderStoreInfo(store) {
 }
 
 function renderAddToCartForm(productId, maxStock, isOutOfStock) {
-    if (!IS_LOGGED_IN) {
-        return `
-            <div class="cart-form">
-                <div class="alert warning">
-                    Anda perlu <a href="/login" class="link-primary">Login</a> untuk menambahkan produk ke keranjang.
-                </div>
-            </div>
-        `;
-    }
 
     const disabledAttr = isOutOfStock ? 'disabled' : '';
 
@@ -174,6 +148,8 @@ contentDiv.addEventListener('input', (e) => {
 contentDiv.addEventListener('submit', function (e) {
     if (e.target.id === 'add-to-cart-form') {
         e.preventDefault();
+
+        if (!IS_LOGGED_IN) window.location.href = '/login';
 
         const form = e.target;
         const productId = form.querySelector('input[name="product_id"]').value;

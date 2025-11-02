@@ -127,10 +127,6 @@ $balance = 1234001;
     </div>
 </nav>
 
-
-<script>
-    let balance = <?= $balance ?>;
-</script>
 <script src="/script/navbar.js"></script>
 </body>
 

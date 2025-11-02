@@ -53,7 +53,7 @@
 
     <script>
         const STORE_ID = <?= $store_id ?>;
-        const IS_LOGGED_IN = true;
+        const IS_LOGGED_IN = <?= json_encode(!empty($_SESSION['login'])) ?>;
     </script>
 
     <script src="/script/store_detail.js"></script>
