@@ -182,9 +182,7 @@ class SellerOrderService
         }
     }
 
-    /**
-     * Set delivery time and change status to on_delivery
-     */
+    //Set delivery time and change status to on_delivery
     public function setDelivery(int $orderId, int $storeId, \DateTime $deliveryTime): bool
     {
         $order = $this->orderRepository->findById($orderId);

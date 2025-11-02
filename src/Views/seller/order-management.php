@@ -16,7 +16,6 @@
             <p>Lihat dan kelola pesanan dari store Anda</p>
         </div>
 
-        <!-- Filters Section -->
         <div class="filters-section">
             <div class="status-tabs">
                 <button class="tab-btn active" data-status="all">All Orders</button>
@@ -32,14 +31,13 @@
             </div>
         </div>
 
-        <!-- Orders Table -->
         <div class="orders-container">
             <div id="loadingState" class="loading-state">
                 <div class="spinner"></div>
                 <p>Loading orders...</p>
             </div>
 
-            <div id="emptyState" class="empty-state" style="display: none;">
+            <div id="emptyState" class="empty-state hidden" >
                 <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
                     <circle cx="60" cy="60" r="50" fill="#f3f4f6"/>
                     <path d="M60 35v30M60 75h.01" stroke="#9ca3af" stroke-width="4" stroke-linecap="round"/>
@@ -48,7 +46,7 @@
                 <p id="emptyStateMessage">No orders match your current filters</p>
             </div>
 
-            <div id="ordersTable" style="display: none;">
+            <div id="ordersTable" class="hidden">
                 <table class="orders-table">
                     <thead>
                         <tr>
@@ -62,7 +60,7 @@
                         </tr>
                     </thead>
                     <tbody id="ordersTableBody">
-                        <!-- Orders will be inserted here -->
+                        <!--CONTAINER BUAT ORDER -->
                     </tbody>
                 </table>
 
@@ -91,20 +89,20 @@
     </div>
 
     <!-- Order Detail Modal -->
-    <div id="orderDetailModal" class="modal">
+    <div id="orderDetailModal" class="modal hidden">
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Order Details</h2>
                 <span class="close-btn">&times;</span>
             </div>
             <div class="modal-body" id="orderDetailContent">
-                <!-- Order details will be loaded here -->
+                <!-- CONTAINER BUAT ORDER DETAILS -->
             </div>
         </div>
     </div>
 
     <!-- Reject Modal -->
-    <div id="rejectModal" class="modal">
+    <div id="rejectModal" class="modal hidden">
         <div class="modal-content modal-small">
             <div class="modal-header">
                 <h2>Reject Order</h2>
@@ -113,7 +111,7 @@
             <div class="modal-body">
                 <p>Please provide a reason for rejecting this order:</p>
                 <textarea id="rejectReason" rows="4" placeholder="Enter rejection reason..." required></textarea>
-                <div class="error-message" id="rejectError" style="display: none;"></div>
+                <div class="error-message hidden" id="rejectError" ></div>
             </div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" id="cancelReject">Cancel</button>
@@ -122,8 +120,26 @@
         </div>
     </div>
 
+    <!-- Approve Modal -->
+    <div id="approveModal" class="modal hidden">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+            <h2>Approve Order</h2>
+            <span class="close-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+            <p>Are you sure you want to approve this order?</p>
+            </div>
+            <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelApprove">Cancel</button>
+            <button class="btn btn-primary" id="confirmApprove">Approve Order</button>
+            </div>
+        </div>
+    </div>
+
+
     <!-- Delivery Modal -->
-    <div id="deliveryModal" class="modal">
+    <div id="deliveryModal" class="modal hidden">
         <div class="modal-content modal-small">
             <div class="modal-header">
                 <h2>Set Delivery Time</h2>
@@ -132,7 +148,7 @@
             <div class="modal-body">
                 <p>Select estimated delivery date and time:</p>
                 <input type="datetime-local" id="deliveryTime" required>
-                <div class="error-message" id="deliveryError" style="display: none;"></div>
+                <div class="error-message hidden" id="deliveryError" ></div>
             </div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" id="cancelDelivery">Cancel</button>
@@ -142,7 +158,7 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="toast"></div>
+    <div id="toast" class="toast hidden"></div>
 
     <script src="/script/seller_order.js"></script>
 </body>

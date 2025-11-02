@@ -5,6 +5,17 @@ let currentSearch = "";
 let currentOrderId = null;
 let debounceTimer = null;
 
+// Reusable toggle
+function toggleModal(id, show = true) {
+	const modal = document.getElementById(id);
+	if (!modal) {
+		console.warn(`Modal with id "${id}" not found`);
+		return;
+	}
+
+	modal.classList.toggle("hidden", !show);
+}
+
 // Init
 document.addEventListener("DOMContentLoaded", () => {
 	initializeEventListeners();
@@ -55,28 +66,44 @@ function initializeEventListeners() {
 		loadOrders();
 	});
 
-	// Modal close
+	// Modal close buttons
 	document.querySelectorAll(".close-btn").forEach((btn) => {
 		btn.addEventListener("click", () => {
 			closeAllModals();
 		});
 	});
 
-	// Cancel
-	document
-		.getElementById("cancelReject")
-		.addEventListener("click", closeAllModals);
-	document
-		.getElementById("cancelDelivery")
-		.addEventListener("click", closeAllModals);
+	// Cancel buttons
+	const cancelReject = document.getElementById("cancelReject");
+	if (cancelReject) {
+		cancelReject.addEventListener("click", closeAllModals);
+	}
 
-	// Confirm
-	document
-		.getElementById("confirmReject")
-		.addEventListener("click", handleRejectConfirm);
-	document
-		.getElementById("confirmDelivery")
-		.addEventListener("click", handleDeliveryConfirm);
+	const cancelApprove = document.getElementById("cancelApprove");
+	if (cancelApprove) {
+		cancelApprove.addEventListener("click", closeAllModals);
+	}
+
+	const cancelDelivery = document.getElementById("cancelDelivery");
+	if (cancelDelivery) {
+		cancelDelivery.addEventListener("click", closeAllModals);
+	}
+
+	// Confirm buttons
+	const confirmReject = document.getElementById("confirmReject");
+	if (confirmReject) {
+		confirmReject.addEventListener("click", handleRejectConfirm);
+	}
+
+	const confirmApprove = document.getElementById("confirmApprove");
+	if (confirmApprove) {
+		confirmApprove.addEventListener("click", handleApproveConfirm);
+	}
+
+	const confirmDelivery = document.getElementById("confirmDelivery");
+	if (confirmDelivery) {
+		confirmDelivery.addEventListener("click", handleDeliveryConfirm);
+	}
 
 	// Close modal on outside click
 	window.addEventListener("click", (e) => {
@@ -87,7 +114,7 @@ function initializeEventListeners() {
 }
 
 // Load orders dr API
-async function loadOrders() {
+function loadOrders() {
 	showLoading();
 
 	const params = new URLSearchParams({
@@ -100,29 +127,34 @@ async function loadOrders() {
 		params.append("search", currentSearch);
 	}
 
-	try {
-		const response = await fetch(`/api/seller/orders?${params.toString()}`);
-		const text = await response.text();
-		let data;
-		try {
-			data = JSON.parse(text);
-		} catch {
-			console.error("Invalid JSON:", text);
-			return;
-		}
+	const xhr = new XMLHttpRequest();
+	xhr.open("GET", `/api/seller/orders?${params.toString()}`, true);
 
-		if (data.success) {
-			displayOrders(data.data.orders);
-			if (data.pagination) {
-				displayPagination(data.pagination);
+	xhr.onreadystatechange = function () {
+		if (xhr.readyState === 4) {
+			if (xhr.status === 200) {
+				let data;
+				try {
+					data = JSON.parse(xhr.responseText);
+				} catch (e) {
+					console.error("Invalid JSON:", xhr.responseText);
+					showError("Invalid server response");
+					return;
+				}
+
+				if (data.success) {
+					displayOrders(data.data.orders);
+					if (data.pagination) displayPagination(data.pagination);
+				} else {
+					showError("Failed to load orders");
+				}
+			} else {
+				showError("Failed to connect to server");
 			}
-		} else {
-			showError("Failed to load orders");
 		}
-	} catch (error) {
-		console.error("Error loading orders:", error);
-		showError("Failed to load orders");
-	}
+	};
+
+	xhr.send();
 }
 
 // Display orders in table
@@ -132,17 +164,18 @@ function displayOrders(orders) {
 	const emptyState = document.getElementById("emptyState");
 	const ordersTable = document.getElementById("ordersTable");
 
-	loadingState.style.display = "none";
+	// Hide loading
+	if (loadingState) loadingState.classList.add("hidden");
 
 	if (orders.length === 0) {
-		emptyState.style.display = "block";
-		ordersTable.style.display = "none";
+		if (emptyState) emptyState.classList.remove("hidden");
+		if (ordersTable) ordersTable.classList.add("hidden");
 		updateEmptyStateMessage();
 		return;
 	}
 
-	emptyState.style.display = "none";
-	ordersTable.style.display = "block";
+	if (emptyState) emptyState.classList.add("hidden");
+	if (ordersTable) ordersTable.classList.remove("hidden");
 
 	tbody.innerHTML = orders
 		.map(
@@ -200,7 +233,7 @@ function getActionButtons(order) {
 	switch (order.status) {
 		case "waiting_approval":
 			return `
-                <button class="btn btn-primary btn-sm" onclick="approveOrder(${order.order_id})">Approve</button>
+                <button class="btn btn-primary btn-sm" onclick="openApproveModal(${order.order_id})">Approve</button>
                 <button class="btn btn-danger btn-sm" onclick="openRejectModal(${order.order_id})">Reject</button>
             `;
 		case "approved":
@@ -215,9 +248,21 @@ function displayPagination(pagination) {
 	const prevBtn = document.getElementById("prevPage");
 	const nextBtn = document.getElementById("nextPage");
 	const pageNumbers = document.getElementById("pageNumbers");
+	const paginationInfo = document.getElementById("paginationInfo");
 
-	prevBtn.disabled = pagination.current_page === 1;
-	nextBtn.disabled = pagination.current_page === pagination.total_pages;
+	if (prevBtn) prevBtn.disabled = pagination.current_page === 1;
+	if (nextBtn)
+		nextBtn.disabled = pagination.current_page === pagination.total_pages;
+
+	// Update pagination info
+	if (paginationInfo) {
+		const start = (pagination.current_page - 1) * pagination.per_page + 1;
+		const end = Math.min(
+			pagination.current_page * pagination.per_page,
+			pagination.total
+		);
+		paginationInfo.textContent = `Showing ${start}-${end} of ${pagination.total} orders`;
+	}
 
 	// Generate page numbers
 	const pages = [];
@@ -233,47 +278,50 @@ function displayPagination(pagination) {
 		pages.push(i);
 	}
 
-	pageNumbers.innerHTML = pages
-		.map(
-			(page) => `
-        <button class="page-number ${
-			page === pagination.current_page ? "active" : ""
-		}" 
-                onclick="goToPage(${page})">${page}</button>
-    `
-		)
-		.join("");
-}
-
-// View order detail
-async function viewOrderDetail(orderId) {
-	try {
-		const response = await fetch(`/api/seller/orders/${orderId}`);
-		const text = await response.text();
-
-		let data;
-		try {
-			data = JSON.parse(text);
-			console.log("Order detail loaded:", data);
-		} catch (e) {
-			console.error("Invalid JSON response:", text);
-			showError("Server returned invalid JSON.");
-			return;
-		}
-
-		if (data.success) {
-			displayOrderDetail(data.data);
-			document.getElementById("orderDetailModal").style.display = "block";
-		} else {
-			showError(data.message || "Failed to load order details");
-		}
-	} catch (error) {
-		console.error("Error loading order detail:", error);
-		showError("Failed to load order details");
+	if (pageNumbers) {
+		pageNumbers.innerHTML = pages
+			.map(
+				(page) => `
+			<button class="page-number ${page === pagination.current_page ? "active" : ""}" 
+					onclick="goToPage(${page})">${page}</button>
+		`
+			)
+			.join("");
 	}
 }
 
-// Display order detail in modal
+// View order detail
+function viewOrderDetail(orderId) {
+	const xhr = new XMLHttpRequest();
+	xhr.open("GET", `/api/seller/orders/${orderId}`, true);
+
+	xhr.onreadystatechange = function () {
+		if (xhr.readyState === 4) {
+			if (xhr.status === 200) {
+				try {
+					const data = JSON.parse(xhr.responseText);
+					if (data.success) {
+						displayOrderDetail(data.data);
+						toggleModal("orderDetailModal", true);
+					} else {
+						showError(
+							data.message || "Failed to load order details"
+						);
+					}
+				} catch (e) {
+					console.error("Invalid JSON:", xhr.responseText);
+					showError("Invalid JSON response");
+				}
+			} else {
+				showError("Failed to load order details");
+			}
+		}
+	};
+
+	xhr.send();
+}
+
+// Display UI
 function displayOrderDetail(order) {
 	const content = document.getElementById("orderDetailContent");
 
@@ -291,6 +339,7 @@ function displayOrderDetail(order) {
 						order.status
 					}">${formatStatus(order.status)}</span></span>
                 </div>
+
                 <div class="detail-item">
                     <span class="detail-label">Order Date</span>
                     <span class="detail-value">${formatDate(
@@ -329,35 +378,53 @@ function displayOrderDetail(order) {
                 </div>
             </div>
         </div>
-
-        ${
-			order.delivery_time
+		${
+			order.confirmed_at || order.delivery_time || order.received_at
 				? `
-            <div class="order-detail-section">
-                <h3>Delivery Information</h3>
-                <div class="detail-item">
-                    <span class="detail-label">Estimated Delivery</span>
-                    <span class="detail-value">${formatDate(
-						order.delivery_time
-					)}</span>
-                </div>
-            </div>
-        `
+		<div class="order-detail-section">
+			<h3>Order Progress</h3>
+			${
+				order.confirmed_at
+					? `
+				<div class="detail-item">
+					<span class="detail-label">Confirmed At</span>
+					<span class="detail-value">${formatDate(order.confirmed_at)}</span>
+				</div>`
+					: ""
+			}
+			${
+				order.delivery_time
+					? `
+				<div class="detail-item">
+					<span class="detail-label">Estimated Delivery</span>
+					<span class="detail-value">${formatDate(order.delivery_time)}</span>
+				</div>`
+					: ""
+			}
+			${
+				order.received_at
+					? `
+				<div class="detail-item">
+					<span class="detail-label">Received At</span>
+					<span class="detail-value">${formatDate(order.received_at)}</span>
+				</div>`
+					: ""
+			}
+		</div>`
 				: ""
 		}
-
         ${
 			order.reject_reason
 				? `
-            <div class="order-detail-section">
-                <div class="detail-item">
-                    <span class="detail-label">Rejection Reason</span>
-                    <span class="detail-value" style="color: #dc2626;">${escapeHtml(
-						order.reject_reason
-					)}</span>
-                </div>
-            </div>
-        `
+		<div class="order-detail-section">
+			<h3>Rejection Information</h3>
+			<div class="detail-item">
+				<span class="detail-label">Reason</span>
+				<span class="detail-value" style="color: #dc2626;">
+					${escapeHtml(order.reject_reason)}
+				</span>
+			</div>
+		</div>`
 				: ""
 		}
 
@@ -377,7 +444,7 @@ function displayOrderDetail(order) {
 							)}</div>
                             <div class="product-detail-meta">Quantity: ${
 								item.quantity
-							} × Rp ${formatPrice(item.price_at_order)}</div>
+							} x Rp ${formatPrice(item.price_at_order)}</div>
                         </div>
                         <div class="product-detail-price">
                             Rp ${formatPrice(item.subtotal)}
@@ -391,166 +458,226 @@ function displayOrderDetail(order) {
     `;
 }
 
-// Approve order
-async function approveOrder(orderId) {
-	if (!confirm("Are you sure you want to approve this order?")) {
-		return;
-	}
-
-	try {
-		const response = await fetch(`/api/seller/orders/${orderId}/approve`, {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-			},
-		});
-
-		const data = await response.json();
-
-		if (data.success) {
-			showToast("Order approved successfully", "success");
-			loadOrders();
-		} else {
-			showError(data.error || "Failed to approve order");
-		}
-	} catch (error) {
-		console.error("Error approving order:", error);
-		showError("Failed to approve order");
-	}
+// Approve
+function openApproveModal(orderId) {
+	currentOrderId = orderId;
+	toggleModal("approveModal", true);
 }
 
-// Open reject modal
+function handleApproveConfirm() {
+	const btn = document.getElementById("confirmApprove");
+	if (!btn) return;
+
+	btn.disabled = true;
+	btn.textContent = "Approving...";
+
+	const xhr = new XMLHttpRequest();
+	xhr.open("POST", `/api/seller/orders/${currentOrderId}/approve`, true);
+	xhr.setRequestHeader("Content-Type", "application/json");
+
+	xhr.onreadystatechange = function () {
+		if (xhr.readyState === 4) {
+			btn.disabled = false;
+			btn.textContent = "Approve Order";
+
+			if (xhr.status === 200) {
+				try {
+					const data = JSON.parse(xhr.responseText);
+					if (data.success) {
+						showToast("Order approved successfully", "success");
+						closeAllModals();
+						loadOrders();
+					} else {
+						showToast(
+							data.error || "Failed to approve order",
+							"error"
+						);
+					}
+				} catch (e) {
+					showToast("Invalid JSON from server", "error");
+				}
+			} else {
+				showToast("Failed to connect to server", "error");
+			}
+		}
+	};
+
+	xhr.send();
+}
+
+// Reject
 function openRejectModal(orderId) {
 	currentOrderId = orderId;
-	document.getElementById("rejectReason").value = "";
-	document.getElementById("rejectError").style.display = "none";
-	document.getElementById("rejectModal").style.display = "block";
+	const rejectReason = document.getElementById("rejectReason");
+	const rejectError = document.getElementById("rejectError");
+
+	if (rejectReason) rejectReason.value = "";
+	if (rejectError) rejectError.classList.add("hidden");
+
+	toggleModal("rejectModal", true);
 }
 
-// Handle reject confirmation
-async function handleRejectConfirm() {
+function handleRejectConfirm() {
 	const reason = document.getElementById("rejectReason").value.trim();
 	const errorEl = document.getElementById("rejectError");
 
 	if (!reason) {
-		errorEl.textContent = "Please provide a reason for rejection";
-		errorEl.style.display = "block";
+		if (errorEl) {
+			errorEl.textContent = "Please provide a reason for rejection";
+			errorEl.classList.remove("hidden");
+		}
 		return;
 	}
 
 	const btn = document.getElementById("confirmReject");
+	if (!btn) return;
+
 	btn.disabled = true;
 	btn.textContent = "Rejecting...";
 
-	try {
-		const response = await fetch(
-			`/api/seller/orders/${currentOrderId}/reject`,
-			{
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({ reject_reason: reason }),
+	const xhr = new XMLHttpRequest();
+	xhr.open("POST", `/api/seller/orders/${currentOrderId}/reject`, true);
+	xhr.setRequestHeader("Content-Type", "application/json");
+
+	xhr.onreadystatechange = function () {
+		if (xhr.readyState === 4) {
+			btn.disabled = false;
+			btn.textContent = "Reject Order";
+
+			if (xhr.status === 200) {
+				try {
+					const data = JSON.parse(xhr.responseText);
+					if (data.success) {
+						showToast(
+							"Order rejected and buyer refunded",
+							"success"
+						);
+						closeAllModals();
+						loadOrders();
+					} else {
+						if (errorEl) {
+							errorEl.textContent =
+								data.error || "Failed to reject order";
+							errorEl.classList.remove("hidden");
+						}
+					}
+				} catch (e) {
+					if (errorEl) {
+						errorEl.textContent = "Invalid JSON response";
+						errorEl.classList.remove("hidden");
+					}
+				}
+			} else {
+				if (errorEl) {
+					errorEl.textContent = "Failed to connect to server";
+					errorEl.classList.remove("hidden");
+				}
 			}
-		);
-
-		const data = await response.json();
-
-		if (data.success) {
-			showToast("Order rejected and buyer refunded", "success");
-			closeAllModals();
-			loadOrders();
-		} else {
-			errorEl.textContent = data.error || "Failed to reject order";
-			errorEl.style.display = "block";
 		}
-	} catch (error) {
-		console.error("Error rejecting order:", error);
-		errorEl.textContent = "Failed to reject order";
-		errorEl.style.display = "block";
-	} finally {
-		btn.disabled = false;
-		btn.textContent = "Reject Order";
-	}
+	};
+
+	xhr.send(JSON.stringify({ reject_reason: reason }));
 }
 
-// Open delivery modal
+// Delivery
 function openDeliveryModal(orderId) {
 	currentOrderId = orderId;
 
-	// Set minimum date to today
+	const deliveryTimeInput = document.getElementById("deliveryTime");
+	const deliveryError = document.getElementById("deliveryError");
+
+	// Validation: can't choose before today
 	const now = new Date();
 	now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-	document.getElementById("deliveryTime").min = now
-		.toISOString()
-		.slice(0, 16);
-	document.getElementById("deliveryTime").value = "";
 
-	document.getElementById("deliveryError").style.display = "none";
-	document.getElementById("deliveryModal").style.display = "block";
+	if (deliveryTimeInput) {
+		deliveryTimeInput.min = now.toISOString().slice(0, 16);
+		deliveryTimeInput.value = "";
+	}
+
+	if (deliveryError) deliveryError.classList.add("hidden");
+
+	toggleModal("deliveryModal", true);
 }
 
-// Handle delivery confirmation
-async function handleDeliveryConfirm() {
+function handleDeliveryConfirm() {
 	const deliveryTime = document.getElementById("deliveryTime").value;
 	const errorEl = document.getElementById("deliveryError");
 
 	if (!deliveryTime) {
-		errorEl.textContent = "Please select a delivery time";
-		errorEl.style.display = "block";
+		if (errorEl) {
+			errorEl.textContent = "Please select a delivery time";
+			errorEl.classList.remove("hidden");
+		}
 		return;
 	}
 
 	const btn = document.getElementById("confirmDelivery");
+	if (!btn) return;
+
 	btn.disabled = true;
 	btn.textContent = "Setting...";
 
-	try {
-		const response = await fetch(
-			`/api/seller/orders/${currentOrderId}/delivery`,
-			{
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({ delivery_time: deliveryTime }),
+	const xhr = new XMLHttpRequest();
+	xhr.open("POST", `/api/seller/orders/${currentOrderId}/delivery`, true);
+	xhr.setRequestHeader("Content-Type", "application/json");
+
+	xhr.onreadystatechange = function () {
+		if (xhr.readyState === 4) {
+			btn.disabled = false;
+			btn.textContent = "Set Delivery";
+
+			if (xhr.status === 200) {
+				try {
+					const data = JSON.parse(xhr.responseText);
+					if (data.success) {
+						showToast("Order is now on delivery", "success");
+						closeAllModals();
+						loadOrders();
+					} else {
+						if (errorEl) {
+							errorEl.textContent =
+								data.error || "Failed to set delivery";
+							errorEl.classList.remove("hidden");
+						}
+					}
+				} catch (e) {
+					if (errorEl) {
+						errorEl.textContent = "Invalid JSON";
+						errorEl.classList.remove("hidden");
+					}
+				}
+			} else {
+				if (errorEl) {
+					errorEl.textContent = "Failed to connect to server";
+					errorEl.classList.remove("hidden");
+				}
 			}
-		);
-
-		const data = await response.json();
-
-		if (data.success) {
-			showToast("Order is now on delivery", "success");
-			closeAllModals();
-			loadOrders();
-		} else {
-			errorEl.textContent = data.error || "Failed to set delivery";
-			errorEl.style.display = "block";
 		}
-	} catch (error) {
-		console.error("Error setting delivery:", error);
-		errorEl.textContent = "Failed to set delivery";
-		errorEl.style.display = "block";
-	} finally {
-		btn.disabled = false;
-		btn.textContent = "Set Delivery";
-	}
+	};
+
+	xhr.send(JSON.stringify({ delivery_time: deliveryTime }));
 }
 
-// Utility functions
+// Utility buat pagin
 function goToPage(page) {
 	currentPage = page;
 	loadOrders();
 }
 
 function showLoading() {
-	document.getElementById("loadingState").style.display = "block";
-	document.getElementById("emptyState").style.display = "none";
-	document.getElementById("ordersTable").style.display = "none";
+	const loadingState = document.getElementById("loadingState");
+	const emptyState = document.getElementById("emptyState");
+	const ordersTable = document.getElementById("ordersTable");
+
+	if (loadingState) loadingState.classList.remove("hidden");
+	if (emptyState) emptyState.classList.add("hidden");
+	if (ordersTable) ordersTable.classList.add("hidden");
 }
 
 function updateEmptyStateMessage() {
 	const messageEl = document.getElementById("emptyStateMessage");
+	if (!messageEl) return;
 
 	if (currentSearch) {
 		messageEl.textContent = `No orders found for "${currentSearch}"`;
@@ -565,19 +692,22 @@ function updateEmptyStateMessage() {
 
 function closeAllModals() {
 	document.querySelectorAll(".modal").forEach((modal) => {
-		modal.style.display = "none";
+		modal.classList.add("hidden");
 	});
 	currentOrderId = null;
 }
 
 function showToast(message, type = "success") {
 	const toast = document.getElementById("toast");
+	if (!toast) return;
+
 	toast.textContent = message;
 	toast.className = `toast ${type}`;
+	toast.classList.remove("hidden");
 	toast.style.display = "block";
 
 	setTimeout(() => {
-		toast.style.display = "none";
+		toast.classList.add("hidden");
 	}, 3000);
 }
 

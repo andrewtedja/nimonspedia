@@ -83,38 +83,47 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($products as $p): ?>
-                            <tr data-id="<?= htmlspecialchars($p->product_id) ?>">
-                                <td>
-                                    <img 
-                                        src="<?= htmlspecialchars($p->main_image_path) ?>" 
-                                        alt="<?= htmlspecialchars($p->product_name) ?>"
-                                    >
-                                    <?= htmlspecialchars($p->product_name) ?>
-                                </td>
-                                <td><?= htmlspecialchars($p->category ?? '-') ?></td>
-                                <td><?= number_format($p->price) ?></td>
-                                <td><?= htmlspecialchars($p->stock) ?></td>
-                                <td></td> 
-                                <td>
-                                    <a href="/seller/edit?product_id=<?= htmlspecialchars($p->product_id) ?>" class="edit-btn" title="Edit">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M12 20h9" />
-                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
-                                        </svg>
-                                    </a>
+                    <?php foreach ($products as $p): ?>
+                        <tr data-id="<?= htmlspecialchars($p->product_id) ?>">
+                            <td data-label="Produk">
+                                <img 
+                                    src="<?= htmlspecialchars($p->main_image_path) ?>" 
+                                    alt="<?= htmlspecialchars($p->product_name) ?>"
+                                >
+                                <?= htmlspecialchars($p->product_name) ?>
+                            </td>
+                            <td data-label="Kategori"><?= htmlspecialchars($p->category ?? '-') ?></td>
+                            <td data-label="Harga">Rp <?= number_format($p->price, 0, ',', '.') ?></td>
+                            <td data-label="Stok"><?= htmlspecialchars($p->stock) ?></td>
+                            <td data-label="Order Status">
+                                <?php if (!empty($p->order_status)): ?>
+                                    <span class="badge badge-<?= htmlspecialchars($p->order_status) ?>">
+                                        <?= ucfirst(str_replace('_', ' ', htmlspecialchars($p->order_status))) ?>
+                                    </span>
+                                <?php else: ?>
+                                    <span class="badge badge-none">No Orders</span>
+                                <?php endif; ?>
+                            </td>
 
-                                    <button class="delete-btn" title="Delete">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                                            <polyline points="3 6 5 6 21 6" />
-                                            <path d="M19 6l-2 14H7L5 6" />
-                                            <path d="M10 11v6M14 11v6M9 6V4h6v2" />
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
+                            <td data-label="Actions">
+                                <a href="/seller/edit?product_id=<?= htmlspecialchars($p->product_id) ?>" class="edit-btn" title="Edit">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 20h9" />
+                                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                                    </svg>
+                                </a>
+
+                                <button class="delete-btn" title="Delete">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6" />
+                                        <path d="M19 6l-2 14H7L5 6" />
+                                        <path d="M10 11v6M14 11v6M9 6V4h6v2" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
                 </table>
             <?php endif; ?>
         </section>

@@ -18,6 +18,7 @@ class Order
     public ?\DateTime $created_at = null;
 
     public ?string $buyer_name = null;
+    public ?string $buyer_email = null;
     public ?string $status = null;
     public ?array $orderItems;
 
