@@ -33,7 +33,24 @@ class CartService
         return $count;
     }
 
-    public function patchCartQuantity(int $cartId, int $quantity) {
+    public function addCartToUserID(int $userId, int $productId, int $quantity): int
+    {
+            $exisitingCartItem = $this->cartItemRepository->findByProductAndBuyerID($productId, $userId);
+            if($exisitingCartItem) {
+                $this->patchCartQuantity($exisitingCartItem->cart_item_id, $exisitingCartItem->quantity + $quantity);
+                return $exisitingCartItem->cart_item_id;
+            }
+
+            $cartItem = new CartItem();
+            $cartItem->buyer_id = $userId;
+            $cartItem->product_id = $productId;
+            $cartItem->quantity = $quantity;
+
+            return $this->cartItemRepository->save($cartItem);
+    }
+
+    public function patchCartQuantity(int $cartId, int $quantity): bool
+    {
             $cartItem = $this->getCartByID($cartId);
             $cartItem->quantity = $quantity;
 

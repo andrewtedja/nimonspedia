@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/style/product-discovery.css" />
     <link rel="stylesheet" href="/style/navbar.css" />
+    <link rel="stylesheet" href="/style/toast.css" />
     <title><?= htmlspecialchars($title ?? 'Product Discovery') ?></title>
 </head>
 
@@ -73,6 +74,7 @@
         const IS_LOGGED_IN = <?= json_encode(!empty($_SESSION['login'])) ?>;
     </script>
 
+    <script src="script/toast.js"></script>
     <script src="script/discovery.js"></script>
 </body>
 

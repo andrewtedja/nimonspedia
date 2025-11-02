@@ -48,6 +48,19 @@ class CartItemRepository
         return $data ? new CartItem($data) : null;
     }
 
+    public function findByProductAndBuyerID(int $productId, int $buyerId): ?CartItem
+    {
+        $sql = "SELECT * FROM {$this->tableName} WHERE product_id = :productId AND buyer_id = :buyerId";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            ':productId' => $productId,
+            ':buyerId' => $buyerId
+        ]);
+        $data = $stmt->fetch();
+
+        return $data ? new CartItem($data) : null;
+    }
+
 
     public function findAll(): array
     {

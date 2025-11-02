@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
     loadInitialState();
-    fetchCategories();
     fetchProducts();
 
     document.getElementById('toggle-filter-btn').addEventListener('click', () => {
@@ -29,6 +28,7 @@ function debounceSearch() {
         if (currentState.search !== searchInput) {
             currentState.search = searchInput;
             currentState.page = 1;
+            updateURL({current_page: -1});
             fetchProducts();
         }
     }, 500);
@@ -104,33 +104,21 @@ function handleToLogin() {
     window.location.href = '/login';
 }
 
-
-async function fetchCategories() {
-    // // Asumsi ada endpoint untuk mengambil daftar kategori
-    // try {
-    //     const response = await fetch('/api/products');
-    //     const data = await response.json();
-
-    //     const container = document.getElementById('category-filter-list');
-    //     // Kosongkan dan tambahkan 'Semua Kategori' lagi jika sudah ada
-    //     container.innerHTML = '<label><input type="checkbox" name="category" value="all" checked onchange="fetchProducts()"> Semua Kategori</label>';
-
-    //     data.categories.forEach(cat => {
-    //         const label = document.createElement('label');
-    //         label.innerHTML = `<input type="checkbox" name="category" value="${cat.category_id}" onchange="fetchProducts()"> ${cat.name}`;
-    //         container.appendChild(label);
-    //     });
-    // } catch (error) {
-    //     console.error('Failed to load categories:', error);
-    // }
-}
-
-
-async function fetchProducts(page = currentState.page) {
+function fetchProducts(page = currentState.page) {
     renderLoadingSkeleton(currentState.limit);
+    const urlParams = new URLSearchParams(window.location.search);
+
+    // from browser url
+    if (urlParams.has('page')) currentState.page = parseInt(urlParams.get('page'));
+    if (urlParams.has('limit')) currentState.limit = parseInt(urlParams.get('limit'));
+    if (urlParams.has('search')) currentState.search = urlParams.get('search');
+    if (urlParams.has('category')) currentState.categories = urlParams.get('category').split(' ');
+    if (urlParams.has('min_price')) currentState.min_price = urlParams.get('min_price');
+    if (urlParams.has('max_price')) currentState.max_price = urlParams.get('max_price');
+
+    if (page !== null) currentState.page = page;
 
     updateFilterState();
-    currentState.page = page;
 
     const params = new URLSearchParams();
     params.set('page', currentState.page);
@@ -140,21 +128,36 @@ async function fetchProducts(page = currentState.page) {
     if (currentState.min_price) params.set('min_price', currentState.min_price);
     if (currentState.max_price) params.set('max_price', currentState.max_price);
 
-    try {
-        const url = `/api/products?${params.toString()}`;
-        const response = await fetch(url);
-        const data = await response.json();
+    const url = `/api/products?${params.toString()}`;
 
-        // update DOM
-        renderProductGrid(data.data || []);
-        renderPagination(data.pagination);
-        updateURL(data.pagination);
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
 
-    } catch (error) {
-        console.error('Error fetching products:', error);
-        document.getElementById('product-grid').innerHTML = '<div class="alert error">Gagal memuat produk. Coba lagi.</div>';
-    }
+    xhr.onload = function () {
+        try {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                const data = JSON.parse(xhr.responseText);
+
+                renderProductGrid(data.data || []);
+                renderPagination(data.pagination);
+                updateURL(data.pagination);
+            } else {
+                console.error('Failed to fetch products:', xhr.status, xhr.statusText);
+                showToast('Gagal memuat katalog produk.', 'error');
+            }
+        } catch (e) {
+            showToast('Respon server tidak valid.', 'error');
+        }
+    };
+
+    xhr.onerror = function () {
+        console.error('Network error while fetching products');
+        showToast('Terjadi kesalahan koneksi.', 'error');
+    };
+
+    xhr.send();
 }
+
 
 function renderLoadingSkeleton(count) {
     const grid = document.getElementById('product-grid');
@@ -234,4 +237,37 @@ function renderPagination(metadata) {
 function addToCart(productId) {
     event.stopPropagation();
     console.log(`Adding product ${productId} to cart...`);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/cart', true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+
+    xhr.onload = function () {
+        try {
+            const result = JSON.parse(xhr.responseText);
+
+            if (xhr.status >= 200 && xhr.status < 300) {
+                // success
+                showToast(`Berhasil menambahkan 1 item ke keranjang!`);
+                fetchCart();
+            } else {
+                // error response
+                showToast(result.message || 'Gagal menambahkan ke keranjang.', 'error');
+            }
+        } catch (e) {
+            console.error('Invalid JSON response:', e);
+            showToast('Respon server tidak valid.', 'error');
+        }
+    };
+
+    xhr.onerror = function () {
+        console.error('Add to cart failed: network error');
+        showToast('Terjadi kesalahan koneksi.', 'error');
+    };
+
+    const data = JSON.stringify({
+        product_id: productId,
+        quantity: 1
+    });
+    xhr.send(data);
 }

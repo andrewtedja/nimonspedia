@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style/navbar.css" />
+    <link rel="stylesheet" href="/style/toast.css" />
     <link rel="stylesheet" href="/style/product-detail.css" />
     <title><?= htmlspecialchars($title ?? 'Product Detail') ?></title>
 </head>
 <body>
+    <header>
+        <?php include __DIR__ . '/components/navbar.php'; ?>
+    </header>
 <div class="product-detail-page">
     <div id="product-skeleton" class="product-skeleton">
         <div class="skeleton-main-info">
@@ -39,6 +44,8 @@
 </script>
 
 <script src="/script/product_detail.js"></script>
+<script src="/script/navbar.js"></script>
+<script src="/script/toast.js"></script>
 
 </body>
 </html>

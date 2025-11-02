@@ -52,6 +52,7 @@ $router->addRoute(HTTPMethod::GET, '/api/profile/cart', [App\Handlers\API\BuyerP
 $router->addRoute(HTTPMethod::PATCH, '/api/profile/data', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfileData'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::PATCH, '/api/profile/password', [App\Handlers\API\BuyerProfileHandler::class, 'handlePatchBuyerProfilePassword'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetCart'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handleAddCart'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::PATCH, '/api/cart', [App\Handlers\API\BuyerTransactionHandler::class, 'handlePatchCart'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::DELETE, '/api/cart/(id)', [App\Handlers\API\BuyerTransactionHandler::class, 'handleDeleteCartProduct'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST, '/api/checkout', [App\Handlers\API\BuyerTransactionHandler::class, 'handleCheckout'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);

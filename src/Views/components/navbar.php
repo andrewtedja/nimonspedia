@@ -66,7 +66,7 @@ $balance = 1234001;
             <div class="profile-menu">
                 <?php if ($loggedIn): ?>
                     <?php if ($role === "BUYER"): ?>
-                        <a href="/orders" class="nav-link <?= str_starts_with($currentPath, '/orders') ? 'active' : '' ?>">
+                        <a href="/cart" class="nav-link <?= str_starts_with($currentPath, '/cart') ? 'active' : '' ?>">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
                                 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16

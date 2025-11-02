@@ -66,6 +66,28 @@ class BuyerTransactionHandler extends AbstractAPIHandler
         }
     }
 
+    public function handleAddCart(Request $request): void
+    {
+
+        try {
+            $buyerId = $_SESSION['user_id'];
+
+            $productId = $request->form("product_id", null);
+            $quantity = $request->form("quantity", 1);
+
+            if(!$productId) {
+                $this->json(HTTPStatusCode::BadRequest, 'Failed. Product ID is required.');
+            }
+
+            $id = $this->cartService->addCartToUserID($buyerId, $productId, $quantity);
+
+            $this->json(HTTPStatusCode::Created, 'Success', $id);
+
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::from(500), $e->getMessage());
+        }
+    }
+
     public function handlePatchCart(Request $request): void
     {
 

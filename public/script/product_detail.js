@@ -25,25 +25,37 @@ function formatRupiah(number) {
     return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
 }
 
-async function fetchProductDetail(id) {
+function fetchProductDetail(id) {
     document.getElementById('product-skeleton').style.display = 'block';
     document.getElementById('product-content').style.display = 'none';
 
-    try {
-        const response = await fetch(`/api/products/${id}`);
-        if (!response.ok) {
-            throw new Error('Gagal memuat data produk.');
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', `/api/products/${id}`, true);
+
+    xhr.onload = function () {
+        try {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                const data = JSON.parse(xhr.responseText);
+                document.getElementById('product-skeleton').style.display = 'none';
+                renderProductContent(data.data);
+                document.getElementById('product-content').style.display = 'block';
+            } else {
+                throw new Error('Gagal memuat data produk.');
+            }
+        } catch (error) {
+            console.error('Fetch Error:', error);
+            document.getElementById('product-skeleton').innerHTML =
+                `<div class="alert error">Error: ${error.message}</div>`;
         }
-        const data = await response.json();
+    };
 
-        document.getElementById('product-skeleton').style.display = 'none';
-        renderProductContent(data.data);
-        document.getElementById('product-content').style.display = 'block';
+    xhr.onerror = function () {
+        console.error('Network error while fetching product detail');
+        document.getElementById('product-skeleton').innerHTML =
+            `<div class="alert error">Terjadi kesalahan koneksi.</div>`;
+    };
 
-    } catch (error) {
-        console.error('Fetch Error:', error);
-        document.getElementById('product-skeleton').innerHTML = `<div class="alert error">Error: ${error.message}</div>`;
-    }
+    xhr.send();
 }
 
 function renderProductContent(product) {
@@ -159,7 +171,7 @@ contentDiv.addEventListener('input', (e) => {
     }
 });
 
-contentDiv.addEventListener('submit', async (e) => {
+contentDiv.addEventListener('submit', function (e) {
     if (e.target.id === 'add-to-cart-form') {
         e.preventDefault();
 
@@ -167,30 +179,34 @@ contentDiv.addEventListener('submit', async (e) => {
         const productId = form.querySelector('input[name="product_id"]').value;
         const quantity = form.querySelector('input[name="quantity"]').value;
 
-        try {
-            const response = await fetch('/api/cart/add', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    product_id: productId,
-                    quantity: parseInt(quantity)
-                })
-            });
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/cart', true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
 
-            const result = await response.json();
-
-            if (response.ok) {
-                showToast(`Berhasil menambahkan ${quantity} item ke keranjang!`);
-                // TODO: update cart badge di navbar
-            } else {
-                showToast(result.message || 'Gagal menambahkan ke keranjang.', 'error');
+        xhr.onload = function () {
+            try {
+                const result = JSON.parse(xhr.responseText);
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    showToast(`Berhasil menambahkan ${quantity} item ke keranjang!`);
+                    fetchCart()
+                } else {
+                    showToast(result.message || 'Gagal menambahkan ke keranjang.', 'error');
+                }
+            } catch (e) {
+                console.error('Invalid JSON:', e);
+                showToast('Respon server tidak valid.', 'error');
             }
+        };
 
-        } catch (error) {
-            console.error('Add to cart failed:', error);
+        xhr.onerror = function () {
+            console.error('Add to cart failed: network error');
             showToast('Terjadi kesalahan koneksi.', 'error');
-        }
+        };
+
+        const payload = JSON.stringify({
+            product_id: productId,
+            quantity: parseInt(quantity)
+        });
+        xhr.send(payload);
     }
 });
