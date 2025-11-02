@@ -17,10 +17,10 @@
 .payment-details-panel {
     flex-basis: 35%;
     padding: 20px;
-    border: 1px solid #007bff;
+    border: 1px solid #ddd;
     border-radius: 8px;
     height: fit-content;
-    background-color: #e6f7ff;
+    background-color: rgb(253, 253, 253);
 }
 
 .order-summary h3,
@@ -84,7 +84,7 @@
 }
 
 .price-total {
-    color: #cc0000;
+    color: #000000;
     font-size: 1.2em;
 }
 
@@ -144,13 +144,53 @@
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
+.modal-content > p {
+    margin-top: 0.5rem;
+    align-items: normal;
+}
+
 .modal-actions {
     margin-top: 20px;
     text-align: right;
 }
 
-.modal-actions button {
-    margin-left: 10px;
+.modal-actions > .btn {
+  margin-top: 0.3rem;
+  padding-bottom: 0.1rem;
+  padding-top: 0.1rem;
+  border-radius: 10px;
+  border: 0px;
+  font-weight: 600;
+  font-size: 13px;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+textarea {
+    margin-top: 0.5rem;
+    width: 100%;
+    padding: 0.3rem;
+    margin-bottom: -0.5rem;
+}
+
+.modal-actions > .btn:hover {
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.modal-actions > .cancel {
+    background-color: red;
+    width: 3rem;
+    color: white;
+}
+
+.modal-actions > .accept {
+    background-color: #00aa5b;
+    width: auto;  
+    padding-right: 0.3rem;
+    padding-left: 0.3rem;
+    color: white;
 }
 
 /* --- Responsive --- */
