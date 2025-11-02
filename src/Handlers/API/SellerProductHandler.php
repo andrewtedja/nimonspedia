@@ -8,6 +8,7 @@ use App\Handlers\AbstractAPIHandler;
 use App\Services\ProductService;
 
 use App\Core\Paginator;
+use App\Core\Validator;
 
 class SellerProductHandler extends AbstractAPIHandler
 {
@@ -35,7 +36,7 @@ class SellerProductHandler extends AbstractAPIHandler
             $file = $_FILES['main_image_path'];
             $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
             $allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
-            
+
             $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
             if (!in_array($file['type'], $allowedTypes) || !in_array($ext, $allowedExts)) {
                 throw new \Exception("Format file tidak didukung");
@@ -55,7 +56,7 @@ class SellerProductHandler extends AbstractAPIHandler
             $slug = preg_replace('/[^a-z0-9]+/i', '-', strtolower($_POST['product_name']));
             $filename = $slug . '-' . uniqid() . '.' . $ext;
             $filePath = '/uploads/products/' . $filename;
-            
+
             if (!move_uploaded_file($file['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . $filePath)) {
                 throw new \Exception("Gagal upload file");
             }
@@ -79,7 +80,7 @@ class SellerProductHandler extends AbstractAPIHandler
             $categoryIds = $categoryId ? [(int)$categoryId] : [];
 
             $productId = $this->productService->createProduct($data, $categoryIds);
-            
+
             $this->json(HTTPStatusCode::from(201), 'Product created successfully', ['product_id' => $productId]);
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::from(400), $e->getMessage());
@@ -129,7 +130,7 @@ class SellerProductHandler extends AbstractAPIHandler
             // Get seller's store ID
             $sellerId = $_SESSION['user_id'];
             $success = $this->productService->deleteProduct($productId, $sellerId);
-            
+
             $this->json(
                 HTTPStatusCode::from($success ? 200 : 400),
                 $success ? 'Product deleted successfully' : 'Failed to delete product'
@@ -154,7 +155,7 @@ class SellerProductHandler extends AbstractAPIHandler
 
             $sellerId = $_SESSION['user_id'];
             $product = $this->productService->getProductByIdAndSeller($productId, $sellerId);
-            
+
             if (!$product) {
                 throw new \Exception("Product not found or unauthorized");
             }
@@ -165,7 +166,7 @@ class SellerProductHandler extends AbstractAPIHandler
                 $file = $_FILES['main_image_path'];
                 $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
                 $allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
-                
+
                 $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
                 if (!in_array($file['type'], $allowedTypes) || !in_array($ext, $allowedExts)) {
                     throw new \Exception("Format file tidak didukung");
@@ -188,7 +189,7 @@ class SellerProductHandler extends AbstractAPIHandler
                 $slug = preg_replace('/[^a-z0-9]+/i', '-', strtolower($_POST['product_name']));
                 $filename = $slug . '-' . uniqid() . '.' . $ext;
                 $filePath = '/uploads/products/' . $filename;
-                
+
                 if (!move_uploaded_file($file['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . $filePath)) {
                     throw new \Exception("Gagal upload file");
                 }
@@ -196,10 +197,10 @@ class SellerProductHandler extends AbstractAPIHandler
 
             $data = [
                 'product_id' => $productId,
-                'product_name' => $_POST['product_name'],
-                'description' => $_POST['description'] ?? '',
-                'price' => (float)$_POST['price'],
-                'stock' => (int)$_POST['stock'],
+                'product_name' => $request->form('product_name', 'New Product'),
+                'description' => Validator::sanitizeRichText($request->form("description", "")),
+                'price' => (float)$request->form("price", 1000),
+                'stock' => (int)$request->form('stock', 0),
                 'main_image_path' => $filePath,
                 'store_id' => $product->store_id
             ];
@@ -208,7 +209,7 @@ class SellerProductHandler extends AbstractAPIHandler
             $categoryIds = $categoryId ? [(int)$categoryId] : [];
 
             $success = $this->productService->updateProduct($data, $categoryIds);
-            
+
             $this->json(
                 HTTPStatusCode::from($success ? 200 : 400),
                 $success ? 'Product updated successfully' : 'Failed to update product'

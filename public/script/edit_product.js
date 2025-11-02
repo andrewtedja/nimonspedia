@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	function submitForm() {
-		document.getElementById("descInput").value = quill.root.innerHTML;
+		// document.getElementById("descInput").value = quill.root.innerHTML;
 
 		const formData = new FormData(form);
 		const productId = formData.get("product_id");
@@ -84,6 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		const xhr = new XMLHttpRequest();
 		xhr.open("POST", `/api/seller/products/${productId}/update`, true);
+		xhr.setRequestHeader('Content-Type', 'application/json');
 
 		xhr.onload = function () {
 			try {
@@ -115,6 +116,11 @@ document.addEventListener("DOMContentLoaded", () => {
 			submitBtn.disabled = false;
 		};
 
-		xhr.send(formData);
+		const plainObject = Object.fromEntries(formData);
+		plainObject.description = quill.root.innerHTML;
+
+		const jsonString = JSON.stringify(plainObject);
+
+		xhr.send(jsonString);
 	}
 });

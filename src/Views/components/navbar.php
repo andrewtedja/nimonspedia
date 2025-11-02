@@ -111,20 +111,22 @@ $balance = 1234001;
             </div>
         </div>
     </div>
-    <div id="topupModal" class="modal">
-        <div class="modal-content">
-            <span id="closeModal" class="close">&times;</span>
-            <h2>Top Up Saldo</h2>
+    <?php if ($loggedIn && $role === 'BUYER'): ?>
+        <div id="topupModal" class="topup-modal">
+            <div class="topup-modal-content">
+                <span id="closeModal" class="close">&times;</span>
+                <h2>Top Up Saldo</h2>
 
-            <label for="amount" class="label">Masukkan nominal top up</label>
-            <div class="input-group">
-                <span class="currency">Rp</span>
-                <input type="number" id="amount" placeholder="0" min="1000" />
+                <label for="amount" class="label">Masukkan nominal top up</label>
+                <div class="input-group">
+                    <span class="currency">Rp</span>
+                    <input type="number" id="amount" placeholder="0" min="1000" />
+                </div>
+
+                <button id="confirmTopup" class="confirm-btn">Konfirmasi</button>
             </div>
-
-            <button id="confirmTopup" class="confirm-btn">Konfirmasi</button>
         </div>
-    </div>
+    <?php endif; ?>
 </nav>
 
 <script src="/script/navbar.js"></script>

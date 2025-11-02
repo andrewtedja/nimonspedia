@@ -292,7 +292,7 @@ a.logout:hover {
     align-items: center;
 }
 
-.open-modal-btn {
+.open-topup-modal-btn {
     background: #00aa5b;
     color: white;
     border: none;
@@ -304,11 +304,11 @@ a.logout:hover {
     transition: background 0.2s ease;
 }
 
-.open-modal-btn:hover {
+.open-topup-modal-btn:hover {
     background: #00914f;
 }
 
-.modal {
+.topup-modal {
     display: none;
     position: fixed;
     z-index: 999;
@@ -319,7 +319,7 @@ a.logout:hover {
     align-items: center;
 }
 
-.modal-content {
+.topup-modal-content {
     background: #fff;
     border-radius: 10px;
     padding: 24px;
