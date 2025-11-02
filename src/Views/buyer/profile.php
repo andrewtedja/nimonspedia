@@ -104,8 +104,8 @@
             <h4>Konfirmasi Perubahan</h4>
             <p id="modal-message">Apakah Anda yakin ingin menyimpan perubahan?</p>
             <div class="modal-actions">
-                <button class="btn btn-secondary" onclick="closeConfirmationModal()">Batal</button>
-                <button id="modal-confirm-btn" class="btn btn-primary">Ya, Simpan</button>
+                <button class="cancel btn btn-secondary" onclick="closeConfirmationModal()">Batal</button>
+                <button id="modal-confirm-btn" class="accept btn btn-primary">Ya, Simpan</button>
             </div>
         </div>
     </div>

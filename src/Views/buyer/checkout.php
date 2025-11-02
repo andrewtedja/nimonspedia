@@ -81,8 +81,8 @@
             <p>Anda akan membayar <strong id="modal-grand-total">Rp 0</strong> dari Balance Anda.</p>
             <p>Setelah ini, pesanan Anda akan menunggu konfirmasi penjual.</p>
             <div class="modal-actions">
-                <button class="btn btn-secondary" onclick="closeConfirmationModal()">Batal</button>
-                <button id="modal-process-btn" class="btn btn-primary">Ya, Proses Pembayaran</button>
+                <button class="cancel btn btn-secondary" onclick="closeConfirmationModal()">Batal</button>
+                <button id="modal-process-btn" class="accept btn btn-primary">Ya, Proses Pembayaran</button>
             </div>
         </div>
     </div>
@@ -92,8 +92,8 @@
             <h4>Ubah Alamat Pengiriman</h4>
             <textarea id="temp-shipping-address" rows="4"><?= htmlspecialchars($userAddress) ?></textarea>
             <div class="modal-actions">
-                <button class="btn btn-secondary" onclick="closeAddressModal()">Batal</button>
-                <button class="btn btn-primary" onclick="saveAddress()">Simpan Alamat</button>
+                <button class="cancel btn btn-secondary" onclick="closeAddressModal()">Batal</button>
+                <button class="accept btn btn-primary" onclick="saveAddress()">Simpan Alamat</button>
             </div>
         </div>
     </div>
