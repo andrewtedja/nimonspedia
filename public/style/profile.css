@@ -120,6 +120,45 @@
   transition-duration: 0.2s;
 }
 
+.modal-actions > .btn {
+  margin-top: 0.3rem;
+  padding-bottom: 0.1rem;
+  padding-top: 0.1rem;
+  border-radius: 10px;
+  border: 0px;
+  font-weight: 600;
+  font-size: 13px;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+textarea {
+    margin-top: 0.5rem;
+    width: 100%;
+    padding: 0.3rem;
+    margin-bottom: -0.5rem;
+}
+
+.modal-actions > .btn:hover {
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.modal-actions > .cancel {
+    background-color: red;
+    width: 3rem;
+    color: white;
+}
+
+.modal-actions > .accept {
+    background-color: #00aa5b;
+    width: auto;  
+    padding-right: 0.3rem;
+    padding-left: 0.3rem;
+    color: white;
+}
+
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
