@@ -99,11 +99,11 @@ INSERT INTO category (name) VALUES
 
 INSERT INTO user_ (email, password, role, name, address, balance)
 VALUES
-('alice.seller@example.com', 'hashedpassword1', 'SELLER', 'Alice Store', 'Jl. Melati No. 12, Jakarta', 0),
-('bob.seller@example.com', 'hashedpassword2', 'SELLER', 'Bob Shop', 'Jl. Mawar No. 45, Bandung', 0),
-('charlie.seller@example.com', 'hashedpassword3', 'SELLER', 'Charlie Mart', 'Jl. Merdeka No. 78, Surabaya', 0),
-('diana.buyer@example.com', 'hashedpassword4', 'BUYER', 'Diana Buyer', 'Jl. Cemara No. 33, Yogyakarta', 500000),
-('eric.buyer@example.com', 'hashedpassword5', 'BUYER', 'Eric Buyer', 'Jl. Kenanga No. 66, Medan', 350000);
+('alice.seller@example.com', '$2y$10$75CfXrfh4PkLnECDP7UqNuB/wC3mSZbBiT7Akx5JZtC2iRKHQVTP6', 'SELLER', 'Alice Store', 'Jl. Melati No. 12, Jakarta', 0),
+('bob.seller@example.com', '$2y$10$75CfXrfh4PkLnECDP7UqNuB/wC3mSZbBiT7Akx5JZtC2iRKHQVTP6', 'SELLER', 'Bob Shop', 'Jl. Mawar No. 45, Bandung', 0),
+('charlie.seller@example.com', '$2y$10$75CfXrfh4PkLnECDP7UqNuB/wC3mSZbBiT7Akx5JZtC2iRKHQVTP6', 'SELLER', 'Charlie Mart', 'Jl. Merdeka No. 78, Surabaya', 0),
+('diana.buyer@example.com', '$2y$10$75CfXrfh4PkLnECDP7UqNuB/wC3mSZbBiT7Akx5JZtC2iRKHQVTP6', 'BUYER', 'Diana Buyer', 'Jl. Cemara No. 33, Yogyakarta', 500000),
+('eric.buyer@example.com', '$2y$10$75CfXrfh4PkLnECDP7UqNuB/wC3mSZbBiT7Akx5JZtC2iRKHQVTP6', 'BUYER', 'Eric Buyer', 'Jl. Kenanga No. 66, Medan', 350000);
 
 INSERT INTO store (user_id, store_name, store_description, store_logo_path, balance)
 VALUES
