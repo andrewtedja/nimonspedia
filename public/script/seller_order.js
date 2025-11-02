@@ -494,9 +494,13 @@ function handleApproveConfirm() {
 						);
 					}
 				} catch (e) {
+					console.error("Parse error:", e);
+					console.error("Response:", xhr.responseText);
 					showToast("Invalid JSON from server", "error");
 				}
 			} else {
+				console.error("HTTP Status:", xhr.status);
+				console.error("Response:", xhr.responseText);
 				showToast("Failed to connect to server", "error");
 			}
 		}

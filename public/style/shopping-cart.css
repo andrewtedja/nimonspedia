@@ -1,8 +1,7 @@
 /* --- Cart Layout --- */
 
 h2 {
-  margin-top: 1rem;
-  margin-left: 1.3rem;
+  margin-left: 0.5rem;
 }
 
 a {
@@ -12,6 +11,11 @@ a {
 
 p {
   margin-left: 1.3rem;
+}
+
+.shopping-cart-page {
+  max-width: 1168px;
+  margin: 40px auto;
 }
 
 .cart-content-wrapper {
@@ -82,7 +86,7 @@ p {
   border-radius: 8px;
   margin-bottom: 20px;
   overflow: hidden;
-  margin-left: 1.3rem;
+  margin-left: 0.5rem;
 }
 
 .store-header {
