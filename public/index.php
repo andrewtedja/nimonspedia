@@ -75,16 +75,12 @@ $router->addRoute(HTTPMethod::POST, '/api/seller/store/update', [App\Handlers\AP
 $router->addRoute(HTTPMethod::GET, '/api/seller/store/balance', [App\Handlers\API\SellerStoreHandler::class, 'handleGetStoreBalance']);
 
 $router->addRoute(HTTPMethod::GET, '/api/seller/orders', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrders']);
-$router->addRoute(HTTPMethod::GET, '/api/seller/orders/(id)', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrderDetail']);
-$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/approve', [App\Handlers\API\SellerOrderHandler::class, 'handleApproveOrder']);
-$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/reject', [App\Handlers\API\SellerOrderHandler::class, 'handleRejectOrder']);
-$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/delivery', [App\Handlers\API\SellerOrderHandler::class, 'handleSetDelivery']);
+$router->addRoute(HTTPMethod::GET, '/api/seller/orders/(order_id)', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrderDetail']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(order_id)/approve', [App\Handlers\API\SellerOrderHandler::class, 'handleApproveOrder']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(order_id)/reject', [App\Handlers\API\SellerOrderHandler::class, 'handleRejectOrder']);
+$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(order_id)/delivery', [App\Handlers\API\SellerOrderHandler::class, 'handleSetDelivery']);
 
-$router->addRoute(HTTPMethod::GET, '/api/seller/orders', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrders']);
-$router->addRoute(HTTPMethod::GET, '/api/seller/orders/(id)', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrderDetail']);
-$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/approve', [App\Handlers\API\SellerOrderHandler::class, 'handleApproveOrder']);
-$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/reject', [App\Handlers\API\SellerOrderHandler::class, 'handleRejectOrder']);
-$router->addRoute(HTTPMethod::POST, '/api/seller/orders/(id)/delivery', [App\Handlers\API\SellerOrderHandler::class, 'handleSetDelivery']);
+
 
 
 // non-API routes

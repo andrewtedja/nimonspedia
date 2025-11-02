@@ -32,6 +32,7 @@ class SellerProductPageHandler extends AbstractPageHandler
             $categoryId = is_numeric($categoryId) ? (int)$categoryId : null;
             $search = trim($request->query('search') ?? '');
             $sort = $request->query('sort') ?? '';
+            $status = $request->query('status') ?? 'all';
 
             $products = $this->productService->getProductsBySeller($sellerId, $categoryId, $search, $sort);
             $categories = $this->categoryService->getAllCategory();
