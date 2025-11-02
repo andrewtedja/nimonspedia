@@ -26,7 +26,7 @@ class BuyerTransactionService
         private OrderItemsRepository $orderItemsRepository,
         private TransactionControlInterface $tx
     ) {}
-        
+
     public function getOrderHistory(int $userId): array
     {
         $orders = $this->orderRepository->findAllByBuyerId($userId);
@@ -103,12 +103,12 @@ class BuyerTransactionService
         return true;
     }
 
-    public function checkout(int $userId, string $shippingAddress, int $grandTotal): bool
+    public function checkout(int $userId, string $shippingAddress, int $grandTotal): array
     {
         $user = $this->userRepository->findById($userId);
 
         if ($user->balance < $grandTotal) {
-            return false;
+            return [false, "Balance tidak cukup"];
         }
 
         $this->tx->begin();
@@ -119,6 +119,21 @@ class BuyerTransactionService
             $storeGroups = [];
             foreach ($cartItems as $cartItem) {
                 $cartItem->product = $this->productRepository->findById($cartItem->product_id);
+
+                if (!is_null($cartItem->product->deleted_at)) {
+                    $this->tx->rollback();
+                    return [false, "Produk {$cartItem->product->product_name} sudah dihapus"];
+                }
+
+                if ($cartItem->product->stock <= 0) {
+                    $this->tx->rollback();
+                    return [false, "Stok produk {$cartItem->product->product_name} habis"];
+                }
+
+                if ($cartItem->product->stock < $cartItem->quantity) {
+                    $this->tx->rollback();
+                    return [false, "Stok produk {$cartItem->product->product_name} ({$cartItem->product->stock}) tidak cukup"];
+                }
                 $storeGroups[$cartItem->product->store_id]["items"][] = $cartItem;
             }
 
@@ -151,6 +166,11 @@ class BuyerTransactionService
                     ]);
 
                     $this->orderItemsRepository->save($orderItems);
+
+                    $prod = $item->product;
+                    $prod->stock -= $item->quantity;
+
+                    $this->productRepository->updateNoTransaction($prod);
                 }
             }
 
@@ -161,14 +181,14 @@ class BuyerTransactionService
                 $this->cartItemRepository->deleteById($cartItem->cart_item_id);
             }
 
-
             $this->tx->commit();
+            return [true, ''];
         } catch (\Exception $e) {
             $this->tx->rollBack();
             throw $e;
         }
+        return [false, 'Gagal checkout'];
 
-        return true;
 
     }
 }

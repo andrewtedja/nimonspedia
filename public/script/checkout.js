@@ -127,7 +127,7 @@ function processCheckout() {
 
         if (xhr.status >= 200 && xhr.status < 300) {
             showToast('Checkout Berhasil! Pesanan Anda sedang diproses.', 'success');
-            setTimeout(() => window.location.href = '/orders?status=success', 2000);
+            setTimeout(() => window.location.href = '/orders', 2000);
         } else {
             const result = JSON.parse(xhr.responseText);
             showToast(result.message || 'Transaksi gagal.', 'error');

@@ -150,11 +150,11 @@ class BuyerTransactionHandler extends AbstractAPIHandler
             $buyerId = $_SESSION['user_id'];
             $address = $request->form("shipping_address");
             $grandTotal = $request->form("grand_total");
-
-            if($this->buyerTransactionService->checkout($buyerId, $address, $grandTotal)) {
-                $this->json(HTTPStatusCode::Accepted, 'Checkout successful');
+            [$success, $errorMsg] = $this->buyerTransactionService->checkout($buyerId, $address, $grandTotal);
+            if($success) {
+                $this->json(HTTPStatusCode::Accepted, 'Checkout berhasil');
             } else {
-                $this->json(HTTPStatusCode::BadRequest, 'Checkout failed: Insufficient user balance');
+                $this->json(HTTPStatusCode::BadRequest, 'Checkout gagal: '. $errorMsg);
             }
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::from(500), $e->getMessage());
