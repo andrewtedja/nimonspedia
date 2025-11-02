@@ -548,6 +548,12 @@ function handleRejectConfirm() {
 			btn.disabled = false;
 			btn.textContent = "Reject Order";
 
+			// LOG SEMUA RESPONSE
+			console.log("=== REJECT ORDER DEBUG ===");
+			console.log("Status:", xhr.status);
+			console.log("Response Text:", xhr.responseText);
+			console.log("=========================");
+
 			if (xhr.status === 200) {
 				try {
 					const data = JSON.parse(xhr.responseText);
@@ -566,14 +572,17 @@ function handleRejectConfirm() {
 						}
 					}
 				} catch (e) {
+					console.error("JSON Parse Error:", e);
 					if (errorEl) {
-						errorEl.textContent = "Invalid JSON response";
+						errorEl.textContent =
+							"Invalid JSON response: " + xhr.responseText;
 						errorEl.classList.remove("hidden");
 					}
 				}
 			} else {
+				// TAMPILKAN ERROR 500
 				if (errorEl) {
-					errorEl.textContent = "Failed to connect to server";
+					errorEl.textContent = `Server Error (${xhr.status}): ${xhr.responseText}`;
 					errorEl.classList.remove("hidden");
 				}
 			}
@@ -582,7 +591,6 @@ function handleRejectConfirm() {
 
 	xhr.send(JSON.stringify({ reject_reason: reason }));
 }
-
 // Delivery
 function openDeliveryModal(orderId) {
 	currentOrderId = orderId;

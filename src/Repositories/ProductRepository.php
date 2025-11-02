@@ -233,7 +233,6 @@ class ProductRepository
      */
     public function update(Product $product, array $categoryIds = []): bool
     {
-        $this->db->beginTransaction();
 
         try {
             $sql = "UPDATE {$this->tableName} SET
@@ -279,10 +278,8 @@ class ProductRepository
                 }
             }
 
-            $this->db->commit();
             return true;
         } catch (\Exception $e) {
-            $this->db->rollBack();
             throw $e;
         }
     }
@@ -292,10 +289,11 @@ class ProductRepository
     // GET PRODUCT BY STORE (category)
     public function findByStore(int $storeId, ?int $categoryId = null, ?string $search = null, ?string $sort = null): array
     {
-        $sql = "SELECT
+        $sql = "
+            SELECT
                 p.*,
                 STRING_AGG(DISTINCT c.name, ', ') AS category,
-                o.status AS order_status
+                COALESCE(MAX(o.status::text), 'No Orders') AS order_status
             FROM product p
             LEFT JOIN category_item ci ON p.product_id = ci.product_id
             LEFT JOIN category c ON ci.category_id = c.category_id
@@ -303,10 +301,9 @@ class ProductRepository
             LEFT JOIN order_ o ON o.order_id = oi.order_id
             WHERE p.store_id = :store_id
             AND p.deleted_at IS NULL
+            AND (o.store_id = :store_id OR o.store_id IS NULL)
         ";
 
-
-        // params ambil storeid dari query, dimasukkin dalam bentuk array
         $params = ['store_id' => $storeId];
 
         if (!is_null($categoryId)) {
@@ -314,16 +311,13 @@ class ProductRepository
             $params['categoryId'] = $categoryId;
         }
 
-        // Substring match + Case insensitive
         if (!empty($search)) {
             $sql .= " AND p.product_name ILIKE :search";
             $params['search'] = '%' . $search . '%';
         }
 
-        $sql .= " GROUP BY p.product_id, o.status";
+        $sql .= " GROUP BY p.product_id";
 
-
-        // Buat sorting
         $orderBy = match($sort) {
             'name_asc' => ' ORDER BY p.product_name ASC',
             'name_desc' => ' ORDER BY p.product_name DESC',
@@ -339,8 +333,13 @@ class ProductRepository
         $stmt->execute($params);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+        // Optional debug
+        error_log("Product rows: " . json_encode($rows));
+
         return array_map(fn($r) => new Product($r), $rows);
     }
+
+
 
 
 

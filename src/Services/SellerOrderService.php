@@ -22,6 +22,8 @@ class SellerOrderService
         private StoreRepository $storeRepository,
         private TransactionControlInterface $tx
     ) {}
+    
+    // MAIN FUNCTION
 
     // GET ORDERS BY STORE (PAGINATED)
     public function getOrdersPaginated(
@@ -110,8 +112,10 @@ class SellerOrderService
      */
     public function approveOrder(int $orderId, int $storeId): bool
     {
+        // error_log("APPROVE ORDER CALLED");
+
         $order = $this->orderRepository->findById($orderId);
-        
+
         if (!$order || $order->store_id !== $storeId) {
             return false;
         }
@@ -120,20 +124,47 @@ class SellerOrderService
             return false;
         }
 
-        $this->tx->begin();
+
         try {
+            $this->tx->begin();
+
+            $orderItems = $this->orderItemsRepository->findAllByOrderId($order->order_id);
+            foreach ($orderItems as $item) {
+                $product = $this->productRepository->findById($item->product_id);
+                if (!$product) throw new \Exception("Product not found: ID {$item->product_id}");
+                if ($product->stock < $item->quantity)
+                    throw new \Exception("Insufficient stock for {$product->product_name}");
+            }
+
+            foreach ($orderItems as $item) {
+                $product = $this->productRepository->findById($item->product_id);
+                $product->stock -= $item->quantity;
+                if (!$this->productRepository->update($product)) {
+                    throw new \Exception("Failed to update stock for product {$product->product_id}");
+                }
+            }
+
             $order->order_status = OrderStatus::APPROVED->value;
             $order->confirmed_at = new \DateTime();
-            
-            $this->orderRepository->update($order);
-            
+
+            if (!$this->orderRepository->update($order)) {
+                throw new \Exception("Failed to update order status");
+            }
+
             $this->tx->commit();
             return true;
-        } catch (\Exception $e) {
+
+        } catch (\Throwable $e) {
             $this->tx->rollBack();
-            throw $e;
+            error_log("Approve order error: " . $e->getMessage());
+            throw $e; 
+        } finally {
+            if (method_exists($this->tx, 'isActive') && $this->tx->isActive()) {
+                $this->tx->rollBack();
+            }
         }
     }
+
 
     /**
      * Reject an order and refund buyer
@@ -150,39 +181,39 @@ class SellerOrderService
             return false;
         }
 
-        $this->tx->begin();
+
         try {
+            $this->tx->begin();
             // Update order status
             $order->order_status = OrderStatus::REJECTED->value;
             $order->reject_reason = $reason;
-            $order->confirmed_at = new \DateTime();
             
-            $this->orderRepository->update($order);
+            if (!$this->orderRepository->update($order)) {
+                throw new \Exception("Failed to update order status");
+            }
 
             // Refund buyer balance
             $buyer = $this->userRepository->findById($order->buyer_id);
-            $buyer->balance += $order->total_price;
-            $this->userRepository->update($buyer);
-
-            // Restore product stock
-            $orderItems = $this->orderItemsRepository->findAllByOrderId($order->order_id);
-            foreach ($orderItems as $item) {
-                $product = $this->productRepository->findById($item->product_id);
-                if ($product) {
-                    $product->stock += $item->quantity;
-                    $this->productRepository->update($product);
-                }
+            if (!$buyer) {
+                throw new \Exception("Buyer not found");
             }
             
+            // Refund buyer balance
+            $buyer->balance += $order->total_price;
+            if (!$this->userRepository->update($buyer)) {
+                throw new \Exception("Failed to update");
+            }
+
             $this->tx->commit();
             return true;
         } catch (\Exception $e) {
+            error_log("Reject order error: " . $e->getMessage());
             $this->tx->rollBack();
             throw $e;
         }
     }
 
-    //Set delivery time and change status to on_delivery
+    // UPDATE order status -> delivery
     public function setDelivery(int $orderId, int $storeId, \DateTime $deliveryTime): bool
     {
         $order = $this->orderRepository->findById($orderId);
@@ -194,17 +225,19 @@ class SellerOrderService
         if ($order->order_status !== OrderStatus::APPROVED->value) {
             return false;
         }
-
-        $this->tx->begin();
         try {
+            $this->tx->begin();
             $order->order_status = OrderStatus::ON_DELIVERY->value;
             $order->delivery_time = $deliveryTime;
             
-            $this->orderRepository->update($order);
+            if (!$this->orderRepository->update($order)) {
+                throw new \Exception("Failed to update order status");
+            }
             
             $this->tx->commit();
             return true;
         } catch (\Exception $e) {
+            error_log("Delivery order error: " . $e->getMessage());
             $this->tx->rollBack();
             throw $e;
         }
