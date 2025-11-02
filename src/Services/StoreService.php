@@ -26,7 +26,7 @@ class StoreService
     }
 
     // for seller dboard
-    
+
     public function updateStore(int $userId, string $name, string $desc, ?array $file = null): void
     {
         $store = $this->storeRepository->findByUserId($userId);
@@ -74,11 +74,17 @@ class StoreService
             $logoPath = $relativeDir . $fileName;
         }
 
-        $this->storeRepository->update($storeId, [
-            'store_name'        => $name,
-            'store_description' => $desc,
-            'store_logo_path'   => $logoPath,
-        ]);
+        $store->store_name = $name;
+        $store->store_description = $desc;
+        $store->store_logo_path = $logoPath;
+
+        // $this->storeRepository->update($storeId, [
+        //     'store_name'        => $name,
+        //     'store_description' => $desc,
+        //     'store_logo_path'   => $logoPath,
+        // ]);
+
+        $this->storeRepository->update($store);
     }
 
 }
