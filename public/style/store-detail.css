@@ -1,26 +1,84 @@
+.store-header {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
 .store-profile {
     display: flex;
     align-items: center;
     gap: 30px;
-    padding: 20px;
-    margin-bottom: 20px;
-    background-color: #f7f7f7;
-    border-radius: 8px;
-    border: 1px solid #eee;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 1px 6px 0px rgba(0, 0, 0, 0.12);
 }
 
 .store-logo {
-    width: 100px;
-    height: 100px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid #007bff;
     flex-shrink: 0;
+    align-self: flex-start;
 }
+
+.store-info-text {
+    min-width: 0;
+    width: 100%;
+}
+
 
 .store-info-text h1 {
     margin-top: 0;
     margin-bottom: 5px;
+}
+
+.store-description-container {
+    position: relative;
+}
+
+.read-more-toggle {
+    display: none;
+}
+
+#store-description-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.3s ease;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+.read-more-toggle:checked ~ #store-description-text {
+    -webkit-line-clamp: unset;
+    overflow: visible;
+}
+
+.read-more-button {
+    display: inline-block;
+    color: #007bff;
+    cursor: pointer;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+.read-more-button::before {
+    content: "Read more";
+}
+
+.read-more-toggle:checked ~ .read-more-button::before {
+    content: "Show less";
 }
 
 .store-catalog {

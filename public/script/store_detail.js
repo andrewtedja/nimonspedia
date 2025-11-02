@@ -1,16 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
-    currentState.limit = parseInt(document.getElementById('limit-select-store').value);
+    currentState.limit = parseInt(document.getElementById('limit-select').value);
 
     fetchStoreProducts();
 });
 
 let currentState = {
     page: 1,
-    limit: 8,
+    limit: parseInt(document.getElementById('limit-select').value),
     search: '',
+    categories: [],
     min_price: null,
     max_price: null
-
 };
 
 let debounceTimeout;
@@ -30,23 +30,74 @@ function debounceSearchStore() {
     }, 500);
 }
 
+function debounceFetch() {
+    debounce(() => {
+        currentState.page = 1;
+        updateFilterState();
+        fetchStoreProducts();
+    }, 500);
+}
+
+function updateFilterState() {
+    const categoryCheckboxes = document.querySelectorAll('input[name="category"]:checked');
+    currentState.categories = Array.from(categoryCheckboxes)
+        .map(cb => cb.value)
+        .filter(val => val !== 'all');
+
+    currentState.min_price = parseInt(document.getElementById('min-price').value) || null;
+    currentState.max_price = parseInt(document.getElementById('max-price').value) || null;
+
+    currentState.limit = parseInt(document.getElementById('limit-select').value);
+}
+
+function resetFilters() {
+    document.getElementById('product-search').value = '';
+    document.getElementById('min-price').value = '';
+    document.getElementById('max-price').value = '';
+
+    currentState.page = 1;
+    currentState.search = '';
+    currentState.min_price = null;
+    currentState.max_price = null;
+
+    document.querySelectorAll('input[name="category"]').forEach(cb => {
+        cb.checked = (cb.value === 'all');
+    });
+
+    fetchStoreProducts();
+}
+
 function fetchStoreProducts(page = currentState.page) {
     renderLoadingSkeleton(currentState.limit);
 
-    currentState.page = page;
-    currentState.limit = parseInt(document.getElementById('limit-select-store').value);
+    const urlParams = new URLSearchParams(window.location.search);
+
+    // from browser url
+    if (urlParams.has('page')) currentState.page = parseInt(urlParams.get('page'));
+    if (urlParams.has('limit')) currentState.limit = parseInt(urlParams.get('limit'));
+    if (urlParams.has('search')) currentState.search = urlParams.get('search');
+    if (urlParams.has('category')) currentState.categories = urlParams.get('category').split('+');
+    if (urlParams.has('min_price')) currentState.min_price = urlParams.get('min_price');
+    if (urlParams.has('max_price')) currentState.max_price = urlParams.get('max_price');
+
+    if (page !== null) currentState.page = page;
+
+    updateFilterState();
 
     const params = new URLSearchParams();
-    params.set('store_id', STORE_ID);
     params.set('page', currentState.page);
     params.set('limit', currentState.limit);
     if (currentState.search) params.set('search', currentState.search);
+    if (currentState.categories.length > 0) params.set('category', currentState.categories.join(' '));
+    if (currentState.min_price) params.set('min_price', currentState.min_price);
+    if (currentState.max_price) params.set('max_price', currentState.max_price);
+
+    params.set('store_id', STORE_ID);
 
     const url = `/api/products?${params.toString()}`;
 
     const xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
-
     xhr.onload = function() {
         if (xhr.status >= 200 && xhr.status < 300) {
             try {
@@ -72,7 +123,7 @@ function fetchStoreProducts(page = currentState.page) {
 
 
 function renderLoadingSkeleton(count) {
-    const grid = document.getElementById('store-product-grid');
+    const grid = document.getElementById('product-grid');
     grid.innerHTML = '';
     for (let i = 0; i < count; i++) {
         grid.innerHTML += `
@@ -84,38 +135,59 @@ function renderLoadingSkeleton(count) {
             </div>
         `;
     }
-    document.getElementById('store-empty-state').style.display = 'none';
+    document.getElementById('empty-state').style.display = 'none';
 }
 
 function renderProductGrid(products) {
-    const grid = document.getElementById('store-product-grid');
+    const grid = document.getElementById('product-grid');
     grid.innerHTML = '';
 
     if (products.length === 0) {
-        document.getElementById('store-empty-state').style.display = 'block';
+        document.getElementById('empty-state').style.display = 'block';
         return;
     }
 
-    document.getElementById('store-empty-state').style.display = 'none';
-
+    document.getElementById('empty-state').style.display = 'none';
     products.forEach(product => {
         const isOutOfStock = product.stock <= 0;
         const cardClass = isOutOfStock ? 'product-card out-of-stock' : 'product-card';
         const stockLabel = isOutOfStock ? '<span class="stock-label">Habis</span>' : '';
         const addToCartButton = IS_LOGGED_IN ?
-            `<button class="btn btn-sm" onclick="addToCart(${product.product_id})" ${isOutOfStock ? 'disabled' : ''}>+ Keranjang</button>` :
-            `<p class="login-prompt"><a href="/login">Login</a></p>`; // Guest user
+            `<button class="btn cart" onclick="addToCart(${product.product_id})" ${isOutOfStock ? 'disabled' : ''}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
+                                0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16
+                                14l.84-2h8.59c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0
+                                0 0 20.99 3H5.21l-.94-2H1v2h2l3.6 7.59L5.25
+                                13c-.1.33-.15.67-.15 1 0 1.1.9 2 2 2h12v-2H7.42c-.14
+                                0-.25-.11-.26-.25z" />
+                            </svg>
+            </button>`
+            :
+            `<button class="btn cart" onclick="handleToLogin()" ${isOutOfStock ? 'disabled' : ''}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
+                                0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16
+                                14l.84-2h8.59c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0
+                                0 0 20.99 3H5.21l-.94-2H1v2h2l3.6 7.59L5.25
+                                13c-.1.33-.15.67-.15 1 0 1.1.9 2 2 2h12v-2H7.42c-.14
+                                0-.25-.11-.26-.25z" />
+                            </svg>
+            </button>`;
 
         grid.innerHTML += `
-            <div class="${cardClass}">
+            <div onclick='handleProductClick(${product.product_id})' class="${cardClass}">
                 ${stockLabel}
                 <div class="product-image-container">
-                    <img src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}">
+                    <img loading="lazy" src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}">
                 </div>
                 <div class="product-info">
-                    <h4 class="product-name"><a href="/product/${product.product_id}">${product.product_name}</a></h4>
+                    <h4 class="product-name">${product.product_name}</h4>
+                    <div class="product-price-container">
                     <p class="product-price">Rp ${new Intl.NumberFormat('id-ID').format(product.price)}</p>
                     ${addToCartButton}
+                    </div>
+                    <p class="store-name"><a href="/store/${product.store_id}">${product.store.store_name}</a></p>
                 </div>
             </div>
         `;
@@ -123,7 +195,7 @@ function renderProductGrid(products) {
 }
 
 function renderPagination(metadata) {
-    const controls = document.getElementById('store-pagination-controls');
+    const controls = document.getElementById('pagination-controls');
     controls.innerHTML = '';
 
     if (metadata.total_pages <= 1) {
@@ -143,9 +215,9 @@ function renderPagination(metadata) {
 }
 
 function displayError(message) {
-    const grid = document.getElementById('store-product-grid');
+    const grid = document.getElementById('product-grid');
     grid.innerHTML = `<div class="alert error">${message}</div>`;
-    document.getElementById('store-empty-state').style.display = 'none';
+    document.getElementById('empty-state').style.display = 'none';
 }
 
 function addToCart(productId) {
