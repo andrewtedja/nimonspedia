@@ -103,31 +103,6 @@
     margin-bottom: 15px;
 }
 
-/* --- Toast Notification --- */
-#toast-container {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1000;
-}
-
-.toast {
-    background-color: #4CAF50; /* Green for success */
-    color: white;
-    padding: 15px;
-    border-radius: 5px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    margin-bottom: 10px;
-    opacity: 0;
-    transition: opacity 0.3s, transform 0.3s;
-    transform: translateX(100%);
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translateX(0);
-}
-
 /* --- Loading Skeleton Detail --- */
 .product-skeleton {
     animation: pulse 1.5s infinite ease-in-out;

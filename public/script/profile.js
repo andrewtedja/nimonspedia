@@ -137,6 +137,10 @@ function processInfoUpdate() {
         const result = JSON.parse(xhr.responseText);
 
         if (xhr.status === 200) {
+            const navbarName = document.getElementById('profileName');
+            if(navbarName) {
+                navbarName.innerHTML = name;
+            }
             showToast('Profil berhasil diperbarui!', 'success');
         } else {
             // Tampilkan error validasi dari server

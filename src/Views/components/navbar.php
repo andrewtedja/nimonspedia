@@ -83,7 +83,7 @@ $balance = 1234001;
                     <?php endif; ?>
                     <button class="profile-btn" id="profileBtn" aria-label="Profile menu">
                         <span class="profile-avatar"><?= htmlspecialchars($initial) ?></span>
-                        <span class="profile-name"><?= htmlspecialchars($username) ?></span>
+                        <span id="profileName" class="profile-name"><?= htmlspecialchars($username) ?></span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                             stroke="currentColor" fill="none" width="16" height="16">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

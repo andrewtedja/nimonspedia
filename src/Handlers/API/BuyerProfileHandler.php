@@ -66,6 +66,7 @@ class BuyerProfileHandler extends AbstractAPIHandler
 
         $user = $this->userService->updateProfile($userId, $name, $address);
         if ($user) {
+            $_SESSION['name'] = $name;
             $this->json(HTTPStatusCode::OK, "berhasil mengubah data profil");
         } else {
             $this->json(HTTPStatusCode::BadRequest, "gagal menngubah data profil");
