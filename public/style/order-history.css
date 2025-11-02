@@ -172,7 +172,7 @@ select {
     justify-content: center;
     align-items: center;
     gap: 5px;
-    margin-top: 30px;
+    margin-bottom: 2rem;
 }
 
 .pagination-controls button,
