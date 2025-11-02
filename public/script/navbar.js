@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const amount = document.getElementById('amount').value;
 
         if (!amount || amount < 1000) {
-            alert('Masukkan nominal minimal Rp1.000,00');
+            showToast('Masukkan nominal minimal Rp1.000,00', "error");
             return;
         }
 
@@ -56,17 +56,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         xhr.onload = function() {
             if (xhr.status === 200) {
-                alert('Top up berhasil!');
+                showToast('Top up berhasil!');
                 modal.style.display = 'none';
 
                 fetchUserBalance();
             } else {
-                alert('Gagal melakukan top up.');
+                showToast('Gagal melakukan top up.', "error");
             }
         };
 
         xhr.onerror = function() {
-            alert('Terjadi kesalahan jaringan.');
+            showToast('Terjadi kesalahan jaringan.', "error");
         };
 
         xhr.send(JSON.stringify({ value: parseInt(amount) }));
@@ -197,11 +197,11 @@ function handleLogout() {
             window.location.href = "/";
         } else {
             const errorData = JSON.parse(xhr.responseText);
-            alert(errorData.message);
+            showToast(errorData.message, "error");
         }
     };
     xhr.onerror = function() {
-        alert('Kesalahan koneksi jaringan.');
+        showToast('Kesalahan koneksi jaringan.', "error");
     };
     xhr.send();
 
