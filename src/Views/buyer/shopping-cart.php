@@ -7,6 +7,7 @@
     <title><?= htmlspecialchars($title ?? 'Buyer - Shopping Cart') ?></title>
     <link rel="stylesheet" href="/style/toast.css">
     <link rel="stylesheet" href="/style/navbar.css">
+    <link rel="stylesheet" href="/style/seller-modal.css">
     <link rel="stylesheet" href="/style/product-detail.css">
     <link rel="stylesheet" href="/style/shopping-cart.css">
 </head>
@@ -50,6 +51,15 @@
 
                 <p id="checkout-disabled-reason" class="text-danger" style="display:none;"></p>
             </aside>
+        </div>
+    </div>
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <p>Apakah anda yakin ingin menghapus barang dari cart?</p>
+            <div class="modal-actions">
+                <button id="confirmYes">Ya</button>
+                <button id="confirmNo">Tidak</button>
+            </div>
         </div>
     </div>
 

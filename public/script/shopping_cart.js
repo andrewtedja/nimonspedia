@@ -1,10 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
+	const confirmYes = document.getElementById("confirmYes");
+	const confirmNo = document.getElementById("confirmNo");
+	const modal = document.getElementById("confirmModal");
+
+
+	confirmYes.addEventListener("click", () => {
+		modal.classList.add("hidden");
+		removeItem();
+	});
+
+	confirmNo.addEventListener("click", () => {
+		modal.classList.add("hidden");
+	});
+
     fetchCartItems();
 });
 
 function formatRupiah(number) {
     return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
 }
+
+let cartItemIdToDelete = -1;
 
 
 let debounceTimeout = {};
@@ -92,11 +108,10 @@ function updateItemQuantity(cartItemId, newQuantity) {
     }));
 }
 
-function removeItem(cartItemId) {
-    if (!confirm('Apakah Anda yakin ingin menghapus produk ini dari keranjang?')) {
-        return;
-    }
+function removeItem() {
 
+    let cartItemId = cartItemIdToDelete;
+    if (cartItemId < 0) { return; }
     const xhr = new XMLHttpRequest();
     xhr.open('DELETE', `/api/cart/${cartItemId}`, true);
 
@@ -168,7 +183,7 @@ function renderCartContent(cartGroups) {
                         </div>
 
                         <button type="button" id="remove-btn-${item.cart_item_id}"
-                            class="remove-item-btn" onclick="removeItem(${item.cart_item_id})">
+                            class="remove-item-btn" onclick="confirmDeletion(${item.cart_item_id})">
                             &times;
                         </button>
                     </div>
@@ -198,6 +213,13 @@ function changeQuantity(cartItemId, delta) {
         input.value = newQuantity;
         handleQuantityChange(cartItemId, newQuantity);
     }
+}
+
+function confirmDeletion(cartItemId) {
+    event.stopPropagation();
+	const modal = document.getElementById("confirmModal");
+	modal.classList.remove("hidden");
+    cartItemIdToDelete = cartItemId;
 }
 
 function handleQuantityChange(cartItemId, value) {
