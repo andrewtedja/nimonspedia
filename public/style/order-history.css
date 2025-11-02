@@ -161,9 +161,18 @@ select {
 }
 
 .modal-actions > .btn {
-    background-color: red;
+    background-color:black;
     width: 3rem;
     color: white;
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
+}
+
+.modal-actions > .btn:hover {
+    cursor: pointer;
+    background-color: rgb(37, 37, 37);
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
 }
 
 @media (max-width: 600px) {

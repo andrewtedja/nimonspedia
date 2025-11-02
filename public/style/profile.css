@@ -132,23 +132,19 @@
   transition-duration: 0.2s;
 }
 
-textarea {
-    margin-top: 0.5rem;
-    width: 100%;
-    padding: 0.3rem;
-    margin-bottom: -0.5rem;
-}
-
-.modal-actions > .btn:hover {
-  cursor: pointer;
-  transition-property: color, background-color;
-  transition-duration: 0.2s;
-}
-
 .modal-actions > .cancel {
     background-color: red;
     width: 3rem;
     color: white;
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
+}
+
+.modal-actions > .cancel:hover {
+    cursor: pointer;
+    background-color: rgb(236, 33, 33);
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
 }
 
 .modal-actions > .accept {
@@ -157,6 +153,15 @@ textarea {
     padding-right: 0.3rem;
     padding-left: 0.3rem;
     color: white;
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
+}
+
+.modal-actions > .accept:hover {
+    background-color: #019b53;
+    cursor: pointer;
+    transition-property: color, background-color;
+    transition-duration: 0.2s;
 }
 
 @keyframes spin {
