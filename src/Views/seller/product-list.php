@@ -69,7 +69,7 @@
         <section class="table-container">
             <?php if (empty($products)) : ?>
                 <p>No products yet.</p>
-                <a href="/seller/products/add" class="add-product-btn">Tambah Produk Pertama</a>
+                <a href="/seller/products/new" class="add-product-btn">Tambah Produk Pertama</a>
             <?php else : ?>
                 <table id="product-table">
                     <thead>
