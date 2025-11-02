@@ -29,7 +29,7 @@ class AuthHandler extends AbstractAPIHandler
         }
     }
 
-    public function handleRegister(Request $request): void 
+    public function handleRegister(Request $request): void
     {
         $data = [
             'name' => $request->form('username'),
@@ -41,8 +41,14 @@ class AuthHandler extends AbstractAPIHandler
             'store-description' => $request->form('store-description') ?? null,
             // 'store-logo' => $_FILES['logo']['tmp_name'] ?? null,
         ];
-        
-        $this->json(HTTPStatusCode::Accepted, "berhasil daftar ke nimonspedia", $data);
+
+        $user = $this->authService->registerUser($data);
+
+        if ($user) {
+            $this->json(HTTPStatusCode::Accepted, "berhasil daftar ke nimonspedia");
+        } else {
+            $this->json(HTTPStatusCode::BadRequest, "gagal daftar ke nimonspedia");
+        }
     }
 
     public function logout() : void {
