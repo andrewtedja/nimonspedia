@@ -46,7 +46,6 @@
           </div>
         </form>
       </div>
-
       <div>
         <p class="deskripsi">
           Dengan masuk di sini, kamu menyetujui <a href="#">Syarat & Ketentuan</a> serta
@@ -55,5 +54,10 @@
       </div>
     </div>
     <script src="script/auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        loginValidation();
+      });
+    </script>
   </body>
 </html>
