@@ -125,7 +125,7 @@ function processCheckout() {
         processBtn.disabled = false;
         processBtn.textContent = 'Ya, Proses Pembayaran';
 
-        if (xhr.status === 201) {
+        if (xhr.status >= 200 && xhr.status < 300) {
             showToast('Checkout Berhasil! Pesanan Anda sedang diproses.', 'success');
             setTimeout(() => window.location.href = '/orders?status=success', 2000);
         } else {
