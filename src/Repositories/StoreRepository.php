@@ -38,17 +38,18 @@ class StoreRepository
 
 
     // CREATE STORE
-    public function create(int $userId, string $storeName, ?string $desc = null): Store
+    public function create(int $userId, string $storeName, ?string $desc = null, ?string $logoPath = null): Store
     {
         $stmt = $this->db->prepare("
-            INSERT INTO {$this->table} (user_id, store_name, store_description, balance)
-            VALUES (:user_id, :store_name, :store_description, 0)
+            INSERT INTO {$this->table} (user_id, store_name, store_description, store_logo_path, balance)
+            VALUES (:user_id, :store_name, :store_description, :store_logo_path, 0)
             RETURNING *;
         ");
         $stmt->execute([
             'user_id' => $userId,
             'store_name' => $storeName,
-            'store_description' => $desc
+            'store_description' => $desc,
+            'store_logo_path' => $logoPath
         ]);
 
         $data = $stmt->fetch(PDO::FETCH_ASSOC);
