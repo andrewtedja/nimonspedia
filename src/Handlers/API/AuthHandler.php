@@ -39,17 +39,47 @@ class AuthHandler extends AbstractAPIHandler
             'role' => $request->form('role'),
             'store-name' => $request->form('store-name'),
             'store-description' => $request->form('store-description') ?? null,
-            // 'store-logo' => $_FILES['logo']['tmp_name'] ?? null,
         ];
 
-        $user = $this->authService->registerUser($data);
+     
+        // Logo upload 
+        if (isset($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
+            $file = $_FILES['logo'];
+            $ext = pathinfo($file['name'], PATHINFO_EXTENSION);
 
-        if ($user) {
+            $allowedExts = ['jpg', 'jpeg', 'png', 'webp'];
+            if (!in_array(strtolower($ext), $allowedExts)) {
+                $this->json(HTTPStatusCode::BadRequest, "Hanya boleh upload JPG atau PNG atau WEBP.");
+                return;
+            }
+
+            // Upload folder: /uploads/stores/
+            $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/stores/';
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
+
+            $slug = preg_replace('/[^a-z0-9]+/i', '-', strtolower($data['store-name'] ?? 'store'));
+            $filename = $slug . '-' . uniqid() . '.' . $ext;
+            $filePath = '/uploads/stores/' . $filename;
+
+            // Move uploaded file
+            if (!move_uploaded_file($file['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . $filePath)) {
+                $this->json(HTTPStatusCode::BadRequest, "Gagal upload logo toko.");
+                return;
+            }
+
+            $data['store-logo'] = $filePath;
+        }
+
+        try {
+            $user = $this->authService->registerUser($data);
             $this->json(HTTPStatusCode::Accepted, "berhasil daftar ke nimonspedia");
-        } else {
-            $this->json(HTTPStatusCode::BadRequest, "gagal daftar ke nimonspedia");
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::BadRequest, $e->getMessage());
         }
     }
+
 
     public function logout() : void {
         session_destroy();
