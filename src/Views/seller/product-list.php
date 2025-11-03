@@ -78,7 +78,7 @@
                             <th>Kategori</th>
                             <th>Harga</th>
                             <th>Stok</th>
-                            <th>Status</th>
+                            <!-- <th>Status</th> -->
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -95,15 +95,8 @@
                             <td data-label="Kategori"><?= htmlspecialchars($p->category ?? '-') ?></td>
                             <td data-label="Harga">Rp <?= number_format($p->price, 0, ',', '.') ?></td>
                             <td data-label="Stok"><?= htmlspecialchars($p->stock) ?></td>
-                            <td data-label="Order Status">
-                                <?php if (!empty($p->order_status)): ?>
-                                    <span class="badge badge-<?= htmlspecialchars($p->order_status) ?>">
-                                        <?= ucfirst(str_replace('_', ' ', htmlspecialchars($p->order_status))) ?>
-                                    </span>
-                                <?php else: ?>
-                                    <span class="badge badge-none">No Orders</span>
-                                <?php endif; ?>
-                            </td>
+                            <!-- <td data-label="Order Status">
+                            </td> -->
 
                             <td data-label="Actions">
                                 <a href="/seller/edit?product_id=<?= htmlspecialchars($p->product_id) ?>" class="edit-btn" title="Edit">

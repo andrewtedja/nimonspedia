@@ -348,12 +348,6 @@ td {
 	font-size: 14px;
 }
 
-.ql-toolbar {
-	border-radius: 6px 6px 0 0;
-	border: 1px solid #ddd !important;
-	background: #fafafa;
-}
-
 .ql-editor {
 	min-height: 140px;
 	border: 1px solid #ddd !important;

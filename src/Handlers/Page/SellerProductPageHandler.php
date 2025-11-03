@@ -21,12 +21,6 @@ class SellerProductPageHandler extends AbstractPageHandler
     public function handleSellerProductList(Request $request): void
     {
         try {
-            // temp middleware validation
-            // if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'SELLER') {
-            //     header('Location: /login');
-            //     exit;
-            // }
-
             $sellerId = $_SESSION['user_id'];
             $categoryId = $request->query('category_id') ?? null;
             $categoryId = is_numeric($categoryId) ? (int)$categoryId : null;

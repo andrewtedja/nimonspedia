@@ -64,6 +64,8 @@ function cancelEdit() {
 	document.getElementById("storeNameInput").classList.add("hidden");
 
 	const editor = document.getElementById("editor");
+	const toolbar = document.querySelector(".ql-toolbar");
+	if (toolbar) toolbar.style.display = "none";
 	editor.classList.remove("active");
 	editor.classList.add("hidden");
 

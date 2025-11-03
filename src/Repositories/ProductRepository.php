@@ -245,7 +245,7 @@ class ProductRepository
                     WHERE product_id = :product_id";
 
             $stmt = $this->db->prepare($sql);
-            $success = $stmt->execute([
+            $success = $stmt->execute([ 
                 ':product_id' => $product->product_id,
                 ':product_name' => $product->product_name,
                 ':description' => $product->description,
@@ -342,17 +342,13 @@ class ProductRepository
     {
         $sql = "SELECT
                 p.*,
-                STRING_AGG(DISTINCT c.name, ', ') AS category,
-                o.status AS order_status
+                STRING_AGG(DISTINCT c.name, ', ') AS category
             FROM product p
             LEFT JOIN category_item ci ON p.product_id = ci.product_id
             LEFT JOIN category c ON ci.category_id = c.category_id
-            LEFT JOIN order_items oi ON oi.product_id = p.product_id
-            LEFT JOIN order_ o ON o.order_id = oi.order_id
             WHERE p.store_id = :store_id
             AND p.deleted_at IS NULL
         ";
-
 
         // params ambil storeid dari query, dimasukkin dalam bentuk array
         $params = ['store_id' => $storeId];
@@ -368,7 +364,7 @@ class ProductRepository
             $params['search'] = '%' . $search . '%';
         }
 
-        $sql .= " GROUP BY p.product_id, o.status";
+        $sql .= " GROUP BY p.product_id";
 
 
         // Buat sorting

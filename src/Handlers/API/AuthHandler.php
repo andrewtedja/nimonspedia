@@ -53,15 +53,15 @@ class AuthHandler extends AbstractAPIHandler
                 return;
             }
 
-            // Upload folder: /uploads/stores/
-            $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/stores/';
+            // Upload folder: /uploads/store-logo/
+            $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/store-logo/';
             if (!is_dir($uploadDir)) {
                 mkdir($uploadDir, 0755, true);
             }
 
             $slug = preg_replace('/[^a-z0-9]+/i', '-', strtolower($data['store-name'] ?? 'store'));
             $filename = $slug . '-' . uniqid() . '.' . $ext;
-            $filePath = '/uploads/stores/' . $filename;
+            $filePath = '/uploads/store-logo/' . $filename;
 
             // Move uploaded file
             if (!move_uploaded_file($file['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . $filePath)) {

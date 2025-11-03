@@ -20,6 +20,7 @@ $balance = 1234001;
         href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
         rel="stylesheet" />
 </head>
+<body>
 <nav class="navbar">
     <div class="navbar-inner">
         <div class="navbar-left">
@@ -79,7 +80,8 @@ $balance = 1234001;
                         </a>
                         <button class="profile-balance" id="profileBalance"></button>
                     <?php elseif($role === "SELLER"): ?>
-                        <button class="profile-balance" id="storeBalance"></button>
+                        <button class="profile-balance" id="storeBalance">
+                        </button>
                     <?php endif; ?>
                     <button class="profile-btn" id="profileBtn" aria-label="Profile menu">
                         <span class="profile-avatar"><?= htmlspecialchars($initial) ?></span>
@@ -127,9 +129,9 @@ $balance = 1234001;
             </div>
         </div>
     <?php endif; ?>
+    <script src="/script/navbar.js"></script>
 </nav>
 
-<script src="/script/navbar.js"></script>
 </body>
 
 </html>

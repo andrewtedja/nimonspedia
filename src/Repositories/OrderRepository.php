@@ -293,7 +293,13 @@ class OrderRepository
                 FROM {$this->tableName} o
                 JOIN user_ u ON o.buyer_id = u.user_id
                 {$whereClause}
-                ORDER BY o.created_at DESC
+                ORDER BY
+                    CASE
+                        WHEN o.status = 'rejected' THEN 2
+                        ELSE 1
+                    END,
+                    o.created_at DESC,
+                    o.order_id DESC
                 LIMIT :limit OFFSET :offset";
 
         $stmt = $this->db->prepare($sql);
