@@ -16,12 +16,6 @@ class SellerOrderPageHandler extends AbstractPageHandler
 
     public function handleOrderManagement(Request $request): void
     {
-        // Check if user is seller
-        // if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'SELLER') {
-        //     redirect('Location: /login');
-        //     exit;
-        // }
-
         $store = $this->storeRepository->findByUserId($_SESSION['user_id']);
         if (!$store) {
             redirect('Location: /seller/dashboard');

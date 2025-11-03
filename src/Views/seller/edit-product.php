@@ -17,7 +17,7 @@
     <main class="add-product-container">
         <div class="add-product-inner">
             <div class="add-product-header">
-                <button type="button" class="back-button" onclick="window.location.href='/seller/products'">
+                <button type="button" class="back-button" aria-label="Kembali" onclick="window.location.href='/seller/products'">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
@@ -30,12 +30,12 @@
 
                 <div class="form-card">
                     <div class="form-group">
-                        <label class="form-label">Nama Produk <span class="required">*</span></label>
-                        <input type="text" name="product_name" class="form-input" value="<?= htmlspecialchars($product->product_name) ?>" required />
+                        <label class="form-label" for="product_name">Nama Produk <span class="required">*</span></label>
+                        <input id="product_name" type="text" name="product_name" class="form-input" value="<?= htmlspecialchars($product->product_name) ?>" required />
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Kategori <span class="required">*</span></label>
+                        <label class="form-label" for="category">Kategori <span class="required">*</span></label>
                         <div id="category-filter-list">
                             <?php if ($categories): ?>
                                 <?php foreach ($categories as $k => $v): ?>
@@ -50,18 +50,18 @@
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">Harga (Rp) <span class="required">*</span></label>
-                            <input type="number" name="price" class="form-input" value="<?= htmlspecialchars($product->price) ?>" min="1000" required />
+                            <label class="form-label" for="price">Harga (Rp) <span class="required">*</span></label>
+                            <input id="price" type="number" name="price" class="form-input" value="<?= htmlspecialchars($product->price) ?>" min="1000" required />
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label">Stok <span class="required">*</span></label>
-                            <input type="number" name="stock" class="form-input" value="<?= htmlspecialchars($product->stock) ?>" min="0" required />
+                            <label class="form-label" for="stock">Stok <span class="required">*</span></label>
+                            <input id="stock" type="number" name="stock" class="form-input" value="<?= htmlspecialchars($product->stock) ?>" min="0" required />
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Deskripsi Produk</label>
+                        <label class="form-label" for="descInput">Deskripsi Produk</label>
                         <div id="editor"><?= $product->description ?></div>
                         <input type="hidden" name="description" id="descInput">
                     </div>

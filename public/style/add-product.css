@@ -64,7 +64,7 @@
 .back-button svg {
 	width: 24px;
 	height: 24px;
-	color: #666;
+	color: #444;
 }
 
 .form-grid {
@@ -148,7 +148,7 @@
 
 .preview-text {
 	font-size: 14px;
-	color: #666;
+	color: #444;
 	margin: 0 0 10px;
 	text-align: center;
 	display: block;
@@ -166,8 +166,13 @@
 
 .image-upload-content p {
 	font-size: 14px;
-	color: #666;
+	color: #444;
 	margin: 0;
+}
+
+.btn:focus-visible {
+	outline: 2px solid #1aad57;
+	outline-offset: 2px;
 }
 
 /*  Form Field  */
@@ -248,7 +253,7 @@
 }
 
 #category-filter-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 15px;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+	gap: 15px;
 }

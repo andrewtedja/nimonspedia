@@ -17,7 +17,7 @@
     <main class="add-product-container">
         <div class="add-product-inner">
             <div class="add-product-header">
-                <button type="button" class="back-button" onclick="window.location.href='/seller/products'">
+                <button type="button" class="back-button" aria-label="Kembali" onclick="window.location.href='/seller/products'">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
@@ -28,12 +28,12 @@
             <form id="addProductForm" class="form-grid" enctype="multipart/form-data">
                 <div class="form-card">
                     <div class="form-group">
-                        <label class="form-label">Nama Produk <span class="required" max="200">*</span></label>
-                        <input type="text" name="product_name" class="form-input" placeholder="Contoh: Smartphone Android 5G" required />
+                        <label class="form-label" for="product_name">Nama Produk <span class="required" max="200">*</span></label>
+                        <input id="product_name" type="text" name="product_name" class="form-input" placeholder="Contoh: Smartphone Android 5G" required />
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Kategori <span class="required">*</span></label>
+                        <label class="form-label" for="category">Kategori <span class="required">*</span></label>
                         <div id="category-filter-list">
                             <?php if ($categories): ?>
                                 <?php foreach ($categories as $k => $v): ?>
@@ -48,18 +48,18 @@
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">Harga (Rp) <span class="required">*</span></label>
-                            <input type="number" name="price" class="form-input" min="1000" placeholder="min: 1000" step="1" required  />
+                            <label class="form-label" for="price">Harga (Rp) <span class="required">*</span></label>
+                            <input id="price" type="number" name="price" class="form-input" min="1000" placeholder="min: 1000" step="1" required  />
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label">Stok <span class="required">*</span></label>
-                            <input type="number" name="stock" class="form-input" placeholder="0" min="0" step="1" required />
+                            <label class="form-label" for="stock">Stok <span class="required">*</span></label>
+                            <input id="stock" type="number" name="stock" class="form-input" placeholder="0" min="0" step="1" required />
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Deskripsi Produk</label>
+                        <label class="form-label" for="descInput">Deskripsi Produk</label>
 
                         <!-- Quill Editor -->
                         <div id="editor"></div>
@@ -74,7 +74,7 @@
 
                 <aside class="image-sidebar">
                     <h3>Foto Produk</h3>
-                    <div class="image-upload-area">
+                    <label for="main_image_path" class="image-upload-area" aria-label="Upload foto produk">
                         <input type="file" name="main_image_path" accept="image/*"  style="display: none;" />
                         <div class="image-upload-content">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -83,7 +83,7 @@
                             <p class="upload-text">Klik untuk upload foto</p>
                             <p class="upload-size">Max 2MB</p>
                         </div>
-                    </div>
+                    </label>
                 </aside>
             </form>
 
