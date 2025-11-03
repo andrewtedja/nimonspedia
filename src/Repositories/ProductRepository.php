@@ -233,7 +233,6 @@ class ProductRepository
      */
     public function update(Product $product, array $categoryIds = []): bool
     {
-        $this->db->beginTransaction();
 
         try {
             $sql = "UPDATE {$this->tableName} SET
@@ -279,10 +278,8 @@ class ProductRepository
                 }
             }
 
-            $this->db->commit();
             return true;
         } catch (\Exception $e) {
-            $this->db->rollBack();
             throw $e;
         }
     }
