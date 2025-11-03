@@ -181,7 +181,7 @@ function displayOrders(orders) {
 		.map(
 			(order) => `
         <tr>
-            <td><span class="order-id">#${order.order_id}</span></td>
+            <td><span class="order-id">TKP-${order.order_id}</span></td>
             <td>${formatDate(order.created_at)}</td>
             <td>${escapeHtml(order.buyer_name)}</td>
             <td>
