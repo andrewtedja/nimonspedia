@@ -53,7 +53,7 @@ function renderProductContent(product) {
     const headerHtml = `
         <div class="detail-header">
             <div class="product-gallery">
-                <img src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}">
+                <img src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}" onerror="this.src='/assets/placeholder.jpg'">
             </div>
             <div class="product-summary">
                 <h1>${product.product_name}</h1>

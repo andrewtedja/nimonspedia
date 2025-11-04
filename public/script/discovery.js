@@ -217,7 +217,7 @@ function renderProductGrid(products) {
             <div onclick='handleProductClick(${product.product_id})' class="${cardClass}">
                 ${stockLabel}
                 <div class="product-image-container">
-                    <img loading="lazy" src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}">
+                    <img loading="lazy" src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}" onerror="this.src='/assets/placeholder.jpg'">
                 </div>
                 <div class="product-info">
                     <h4 class="product-name">${product.product_name}</h4>

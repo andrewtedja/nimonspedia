@@ -193,7 +193,9 @@ function displayOrders(orders) {
                         <div class="product-item">
                             <img src="${item.image}" alt="${escapeHtml(
 								item.product_name
-							)}" class="product-thumb">
+							)}" class="product-thumb"
+							onerror="this.src='/assets/placeholder.jpg'"
+							>
                             <span>${escapeHtml(item.product_name)} (${
 								item.quantity
 							}x)</span>
@@ -282,7 +284,7 @@ function displayPagination(pagination) {
 		pageNumbers.innerHTML = pages
 			.map(
 				(page) => `
-			<button class="page-number ${page === pagination.current_page ? "active" : ""}" 
+			<button class="page-number ${page === pagination.current_page ? "active" : ""}"
 					onclick="goToPage(${page})">${page}</button>
 		`
 			)
@@ -437,7 +439,9 @@ function displayOrderDetail(order) {
                     <div class="product-detail-item">
                         <img src="${item.image}" alt="${escapeHtml(
 							item.product_name
-						)}" class="product-detail-img">
+						)}" class="product-detail-img"
+						onerror="this.src='/assets/placeholder.jpg'"
+						>
                         <div class="product-detail-info">
                             <div class="product-detail-name">${escapeHtml(
 								item.product_name

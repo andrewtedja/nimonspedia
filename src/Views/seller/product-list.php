@@ -21,9 +21,9 @@
         </div>
 
         <div class="toolbar">
-            <input 
-                type="text" 
-                id="searchInput" 
+            <input
+                type="text"
+                id="searchInput"
                 placeholder="Cari produk..."
                 value="<?= htmlspecialchars($search ?? '') ?>"
             >
@@ -35,7 +35,7 @@
                 <?php if (!empty($search)): ?>
                     <input type="hidden" name="search" value="<?= htmlspecialchars($search) ?>">
                 <?php endif; ?>
-                
+
                 <select name="category_id" id="category_id" onchange="this.form.submit()">
                     <option value="">Semua Kategori</option>
                     <?php foreach ($categories as $cat): ?>
@@ -53,7 +53,7 @@
                 <?php if (!empty($search)): ?>
                     <input type="hidden" name="search" value="<?= htmlspecialchars($search) ?>">
                 <?php endif; ?>
-                
+
                 <select name="sort" id="sort" onchange="this.form.submit()">
                     <option value="">Urutkan: Nama (A-Z)</option>
                     <option value="name_asc" <?= ($sort ?? '') === 'name_asc' ? 'selected' : '' ?>>Nama (A-Z)</option>
@@ -65,7 +65,7 @@
                 </select>
             </form>
         </div>
-        
+
         <section class="table-container">
             <?php if (empty($products)) : ?>
                 <p>No products yet.</p>
@@ -86,9 +86,10 @@
                     <?php foreach ($products as $p): ?>
                         <tr data-id="<?= htmlspecialchars($p->product_id) ?>">
                             <td data-label="Produk">
-                                <img 
-                                    src="<?= htmlspecialchars($p->main_image_path) ?>" 
+                                <img
+                                    src="<?= htmlspecialchars($p->main_image_path) ?>"
                                     alt="<?= htmlspecialchars($p->product_name) ?>"
+                                    onerror="this.src='/assets/placeholder.jpg'"
                                 >
                                 <?= htmlspecialchars($p->product_name) ?>
                             </td>
@@ -146,7 +147,7 @@
         <?php endif; ?>
 
     </main>
-    
+
     <script src="/script/toast.js"></script>
     <script src="/script/product-management.js"></script>
 </body>
