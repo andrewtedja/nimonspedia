@@ -24,13 +24,10 @@ $balance = 1234001;
 <nav class="navbar">
     <div class="navbar-inner">
         <div class="navbar-left">
-            <!-- <a href="/seller/dashboard" class="navbar-logo">
-                <img src="/assets/logo.png" alt="Logo" />
-            </a> -->
             <a href="/" class="navbar-brand">Nimonspedia</a>
         </div>
 
-        <div class="navbar-center">
+        <div class="navbar-center" id="navbarCenter">
             <?php if ($loggedIn && $role === "SELLER"): ?>
                 <a aria-label="seller dashboard" href="/seller/dashboard" class="nav-link <?= str_starts_with($currentPath, '/seller/dashboard') ? 'active' : '' ?>">
                     <!-- home icon -->
@@ -60,6 +57,7 @@ $balance = 1234001;
                     </svg>
                     Pesanan
                 </a>
+                <a href="#" class="nav-link logout" onclick="return handleLogout()">Logout</a>
             <?php endif; ?>
         </div>
 
@@ -110,7 +108,17 @@ $balance = 1234001;
                     <?php endif; ?>
                     <a href="#" onclick="return handleLogout()" class="logout" aria-label="logout">Logout</a>
                 </div>
+                <?php if ($role === 'SELLER'): ?>
+                    <div class="hamburger-container">
+                        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </button>
+                    </div>  
+                <?php endif; ?>
             </div>
+         
         </div>
     </div>
     <?php if ($loggedIn && $role === 'BUYER'): ?>
