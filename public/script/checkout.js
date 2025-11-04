@@ -1,6 +1,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     fetchCheckoutSummary();
+    document.getElementById('balance-warning').style.display = 'none';
 
     document.getElementById("current-balance").innerText = formatRupiah(balance);
     // Attach event listener for final checkout processing
@@ -96,7 +97,7 @@ function validateTransaction(grandTotal, userBalance) {
     document.getElementById('remaining-balance').className = isBalanceEnough ? 'price-total' : 'price-danger';
 
     if (!isBalanceEnough) {
-        document.getElementById('balance-warning').style.display = 'block';
+        document.getElementById('balance-warning').style.display = 'flex';
         document.getElementById('confirm-checkout-btn').disabled = true;
         showToast('Balance tidak cukup untuk melanjutkan checkout.', 'error');
     } else {
@@ -188,4 +189,9 @@ function displayError(message) {
     document.getElementById('checkout-loading').style.display = 'none';
     const container = document.querySelector('.checkout-page');
     container.innerHTML += `<div class="alert error">${message}</div>`;
+}
+
+function showTopup() {
+	const modal = document.getElementById("topupModal");
+	modal.style.display = "flex";
 }

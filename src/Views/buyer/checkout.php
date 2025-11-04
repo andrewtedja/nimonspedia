@@ -11,9 +11,8 @@
 </head>
 
 <body>
-    <header>
-        <?php include __DIR__ . '/../components/navbar.php'; ?>
-    </header>
+
+    <?php include __DIR__ . '/../components/navbar.php'; ?>
 
     <div class="checkout-page">
         <h2>Konfirmasi Checkout</h2>
@@ -24,28 +23,22 @@
             <p>Memuat ringkasan transaksi...</p>
         </div>
 
-        <!-- Konten Checkout (Akan diisi oleh JS) -->
         <div id="checkout-content" style="display: none;">
 
             <div class="checkout-layout">
 
-                <!-- Kolom Kiri: Ringkasan Order dan Alamat -->
                 <section class="order-summary">
                     <h3>1. Alamat Pengiriman</h3>
                     <div class="shipping-info-card">
                         <p id="shipping-address-text"><?= htmlspecialchars($userAddress) ?></p>
-                        <button id="edit-address-btn" class="btn btn-sm" onclick="openAddressModal()">Ubah Alamat</button>
-                        <!-- Catatan: Alamat ini harus dapat diubah di sini dan data yang diubah
-                         akan dikirim ke API /process, namun tidak mengubah profil user permanen. -->
+                        <button id="edit-address-btn" aria-label="Ubah alamat" class="btn btn-sm" onclick="openAddressModal()">Ubah Alamat</button>
                     </div>
 
                     <h3>2. Item Pesanan</h3>
                     <div id="item-summary-list">
-                        <!-- Ringkasan item per toko akan dirender di sini -->
                     </div>
                 </section>
 
-                <!-- Kolom Kanan: Detail Pembayaran -->
                 <aside class="payment-details-panel">
                     <h3>Detail Pembayaran</h3>
 
@@ -62,12 +55,15 @@
                     </div>
 
                     <!-- Warning/Top-up Link -->
-                    <div id="balance-warning" class="alert warning" style="display:none;">
-                        Balance tidak cukup. <a href="#">Top-up Balance</a>
+                    <div id="balance-warning" class="alert warning">
+                        <p>Balance tidak cukup!</p>
+                        <button id="topup-checkout-btn" aria-label="Topup" class="btn btn-primary btn-lg btn-sm" onclick="showTopup()">
+                            Topup
+                        </button>
                     </div>
 
                     <!-- Tombol Konfirmasi -->
-                    <button id="confirm-checkout-btn" class="btn btn-primary btn-lg btn-sm" disabled onclick="openConfirmationModal()">
+                    <button id="confirm-checkout-btn" aria-label="Konfirmasi pembayaran" class="btn btn-primary btn-lg btn-sm" disabled onclick="openConfirmationModal()">
                         Bayar Sekarang
                     </button>
                 </aside>
@@ -81,8 +77,8 @@
             <p>Anda akan membayar <strong id="modal-grand-total">Rp 0</strong> dari Balance Anda.</p>
             <p>Setelah ini, pesanan Anda akan menunggu konfirmasi penjual.</p>
             <div class="modal-actions">
-                <button class="cancel btn btn-secondary" onclick="closeConfirmationModal()">Batal</button>
-                <button id="modal-process-btn" class="accept btn btn-primary">Ya, Proses Pembayaran</button>
+                <button aria-label="Tutup modal konfirmasi" class="cancel btn btn-secondary" onclick="closeConfirmationModal()">Batal</button>
+                <button aria-label="Proses pemabayaran" id="modal-process-btn" class="accept btn btn-primary">Ya, Proses Pembayaran</button>
             </div>
         </div>
     </div>
@@ -92,8 +88,8 @@
             <h4>Ubah Alamat Pengiriman</h4>
             <textarea id="temp-shipping-address" rows="4"><?= htmlspecialchars($userAddress) ?></textarea>
             <div class="modal-actions">
-                <button class="cancel btn btn-secondary" onclick="closeAddressModal()">Batal</button>
-                <button class="accept btn btn-primary" onclick="saveAddress()">Simpan Alamat</button>
+                <button aria-label="Tutup modal alamat" class="cancel btn btn-secondary" onclick="closeAddressModal()">Batal</button>
+                <button aria-label="Simpan alamat" class="accept btn btn-primary" onclick="saveAddress()">Simpan Alamat</button>
             </div>
         </div>
     </div>
