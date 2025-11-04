@@ -15,7 +15,7 @@
   </head>
   <body>
     <div class="page-title">
-      <h1>nimonspedia</h1>
+      <h1><a href="/?">nimonspedia</a></h1>
     </div>
     <div class="main-content">
       <div class="form-container">

@@ -48,7 +48,7 @@ docker compose up -d
 # Pembagian Tugas Masing-Masing Anggota
 ## Server-Side
 - Login: 13523145
-- Register: 13523145, 13523162
+- Register: 13523145, 13523148
 - Product Discovery: 13523162
 - Detail Produk: 13523162
 - Detail Store: 13523162
@@ -78,3 +78,10 @@ docker compose up -d
 - Add Product: 13523148
 - Edit Product: 13523148
 - Order Management: 13523148
+
+## Bonus
+
+- Lighthouse: 13523145, 13523148, 13523162
+- Data Export: 13523162
+- UI/UX Seperti Tokopedia: 13523145, 13523148, 13523162
+- ALL Responsive Web Design: 13523145, 13523148, 13523162
