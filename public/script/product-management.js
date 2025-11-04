@@ -32,7 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
 						setTimeout(() => window.location.reload(), 1000);
 					} else {
 						showToast("Gagal menghapus produk.", "error");
-						btn.textContent = "Delete";
 						btn.classList.remove("disabled");
 					}
 				};

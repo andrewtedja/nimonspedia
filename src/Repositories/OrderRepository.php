@@ -329,8 +329,7 @@ class OrderRepository
             FROM order_items oi
             JOIN order_ o ON oi.order_id = o.order_id
             WHERE oi.product_id = :pid
-            AND o.status IN ('waiting_approval')
-            AND o.deleted_at IS NULL
+            AND o.status = 'waiting_approval'
         ";
         $stmt = $this->db->prepare($sql);
         $stmt->execute(['pid' => $productId]);
