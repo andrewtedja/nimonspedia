@@ -132,8 +132,6 @@ class SellerOrderService
             foreach ($orderItems as $item) {
                 $product = $this->productRepository->findById($item->product_id);
                 if (!$product) throw new \Exception("Product not found: ID {$item->product_id}");
-                if ($product->stock < $item->quantity)
-                    throw new \Exception("Insufficient stock for {$product->product_name}");
             }
 
             $order->order_status = OrderStatus::APPROVED->value;
