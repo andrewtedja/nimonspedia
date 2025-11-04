@@ -157,6 +157,80 @@ docker compose down
 
 ---
 
+## Tangkapan Layar Tampilan Aplikasi
+<table>
+  <tr>
+    <td align="center">
+      <img src="./assets/pages/login.png" alt="pages report for Login Page" width="700"><br>
+      <sub>Login Page</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/register1.png" alt="pages report for Register Page" width="700"><br>
+      <sub>Register Page</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/register2.png" alt="pages report for Register Page" width="700"><br>
+      <sub>Register Page</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./assets/pages/product-discovery.png" alt="pages report for Product Discovery page" width="700"><br>
+      <sub>Product Discovery</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/product-detail.png" alt="pages report for Product Detail page" width="700"><br>
+      <sub>Product Detail</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/shopping-cart.png" alt="pages report for Shopping Cart page" width="700"><br>
+      <sub>Shopping Cart</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./assets/pages/checkout.png" alt="pages report for Checkout page" width="700"><br>
+      <sub>Checkout</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/order-history.png" alt="pages report for Order History page" width="700"><br>
+      <sub>Order History</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/profile.png" alt="pages report for Profile page" width="700"><br>
+      <sub>Profile</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./assets/pages/seller-dashboard.png" alt="pages report for Seller Dashboard page" width="700"><br>
+      <sub>Seller Dashboard</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/product-management.png" alt="pages report for Product Management page" width="700"><br>
+      <sub>Product Management</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/add-product.png" alt="pages report for Add Product page" width="700"><br>
+      <sub>Add Product</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./assets/pages/edit-product.png" alt="pages report for Edit Product page" width="700"><br>
+      <sub>Edit Product</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/order-management.png" alt="pages report for Order Management page" width="700"><br>
+      <sub>Order Management</sub>
+    </td>
+    <td align="center">
+      <img src="./assets/pages/store-detail.png" alt="pages report for Store Detail page" width="700"><br>
+      <sub>Store Detail</sub>
+    </td>
+  </tr>
+</table>
+
 ## Pembagian Tugas Team
 
 ### Developers
