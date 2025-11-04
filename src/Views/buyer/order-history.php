@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Halaman order history buyer Nimonspedia">
     <title><?= htmlspecialchars($title ?? 'Buyer - Order History') ?></title>
     <link rel="stylesheet" href="/style/navbar.css">
     <link rel="stylesheet" href="/style/toast.css">
@@ -12,9 +13,9 @@
 </head>
 
 <body>
-    <header>
-        <?php include __DIR__ . '/../components/navbar.php'; ?>
-    </header>
+
+    <?php include __DIR__ . '/../components/navbar.php'; ?>
+
     <div class="order-history-page">
         <h2>Riwayat Pembelian</h2>
 
@@ -48,23 +49,19 @@
             </div>
         </div>
 
-        <div id="order-loading" class="loading-state">
-            <div class="loader-spinner"></div>
-            <p>Memuat riwayat pemesanan...</p>
-        </div>
-
-        <div id="order-empty-state" class="empty-state" style="display:none;">
+        <div id="order-empty-state" class="empty-state">
             <h2>Anda belum pernah melakukan pembelian.</h2>
             <a href="/" class="btn btn-primary">Mulai Belanja</a>
         </div>
 
-        <div id="order-list-container" class="order-list-container" style="display:none;">
+
+        <div id="order-list-container" class="order-list-container">
         </div>
 
         <div id="order-pagination-controls" class="pagination-controls">
         </div>
 
-        <div id="detail-modal" class="modal-overlay" style="display:none;">
+        <div id="detail-modal" class="modal-overlay">
             <div class="modal-content">
             </div>
         </div>

@@ -136,14 +136,6 @@ class SellerOrderService
                     throw new \Exception("Insufficient stock for {$product->product_name}");
             }
 
-            foreach ($orderItems as $item) {
-                $product = $this->productRepository->findById($item->product_id);
-                $product->stock -= $item->quantity;
-                if (!$this->productRepository->update($product)) {
-                    throw new \Exception("Failed to update stock for product {$product->product_id}");
-                }
-            }
-
             $order->order_status = OrderStatus::APPROVED->value;
             $order->confirmed_at = new \DateTime();
 
@@ -185,9 +177,13 @@ class SellerOrderService
         try {
             $this->tx->begin();
             // Update order status
+            $orderItems = $this->orderItemsRepository->findAllByOrderId($orderId);
             $order->order_status = OrderStatus::REJECTED->value;
             $order->reject_reason = $reason;
             
+
+
+
             if (!$this->orderRepository->update($order)) {
                 throw new \Exception("Failed to update order status");
             }
@@ -202,6 +198,16 @@ class SellerOrderService
             $buyer->balance += $order->total_price;
             if (!$this->userRepository->update($buyer)) {
                 throw new \Exception("Failed to update");
+            }
+
+            foreach ($orderItems as $item) {
+                $product = $this->productRepository->findById($item->product_id);
+                if ($product) {
+                    $product->stock += $item->quantity;
+                    if (!$this->productRepository->update($product)) {
+                        throw new \Exception("Failed to restore stock for product {$product->product_id}");
+                    }
+                }
             }
 
             $this->tx->commit();

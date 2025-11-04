@@ -24,15 +24,12 @@ $balance = 1234001;
 <nav class="navbar">
     <div class="navbar-inner">
         <div class="navbar-left">
-            <!-- <a href="/seller/dashboard" class="navbar-logo">
-                <img src="/assets/logo.png" alt="Logo" />
-            </a> -->
-            <a href="/" class="navbar-brand">Nimonspedia</a>
+            <a href="/" class="navbar-brand" id="navbarBrand">Nimonspedia</a>
         </div>
 
-        <div class="navbar-center">
+        <div class="navbar-center" id="navbarCenter">
             <?php if ($loggedIn && $role === "SELLER"): ?>
-                <a href="/seller/dashboard" class="nav-link <?= str_starts_with($currentPath, '/seller/dashboard') ? 'active' : '' ?>">
+                <a aria-label="seller dashboard" href="/seller/dashboard" class="nav-link <?= str_starts_with($currentPath, '/seller/dashboard') ? 'active' : '' ?>">
                     <!-- home icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                         <path d="M12 3l9 8h-3v10H6V11H3z" />
@@ -40,7 +37,7 @@ $balance = 1234001;
                     Dashboard
                 </a>
 
-                <a href="/seller/products" class="nav-link <?= str_starts_with($currentPath, '/seller/products') ? 'active' : '' ?>">
+                <a aria-label="seller products" href="/seller/products" class="nav-link <?= str_starts_with($currentPath, '/seller/products') ? 'active' : '' ?>">
                     <!-- box icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                         <path d="M3 7l9-4 9 4v10l-9 4-9-4V7zm9 2.18L5.24 7 12 4.82 18.76 7 12 9.18zm0 9.64l6-2.67V9.64l-6 2.67v6.51z" />
@@ -48,7 +45,7 @@ $balance = 1234001;
                     Produk
                 </a>
 
-                <a href="/seller/orders" class="nav-link <?= str_starts_with($currentPath, '/seller/orders') ? 'active' : '' ?>">
+                <a aria-label="seller orders" href="/seller/orders" class="nav-link <?= str_starts_with($currentPath, '/seller/orders') ? 'active' : '' ?>">
                     <!-- cart icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                         <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
@@ -60,6 +57,7 @@ $balance = 1234001;
                     </svg>
                     Pesanan
                 </a>
+                <a href="#" class="nav-link logout" onclick="return handleLogout()">Logout</a>
             <?php endif; ?>
         </div>
 
@@ -67,7 +65,7 @@ $balance = 1234001;
             <div class="profile-menu">
                 <?php if ($loggedIn): ?>
                     <?php if ($role === "BUYER"): ?>
-                        <a href="/cart" class="nav-link <?= str_starts_with($currentPath, '/cart') ? 'active' : '' ?>">
+                        <a aria-label="cart" href="/cart" class="nav-link <?= str_starts_with($currentPath, '/cart') ? 'active' : '' ?>">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
                                 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16
@@ -104,13 +102,23 @@ $balance = 1234001;
 
                 <div class="dropdown hidden" id="profileDropdown">
                     <?php if ($loggedIn && $role === 'BUYER'): ?>
-                        <a href="/profile" class="profile">Profile</a>
-                        <a href="/orders" class="profile">Pembelian</a>
+                        <a href="/profile" class="profile" aria-label="profile">Profile</a>
+                        <a href="/orders" class="profile" aria-label="orders">Pembelian</a>
                     <?php else: ?>
                     <?php endif; ?>
-                    <a href="#" onclick="return handleLogout()" class="logout">Logout</a>
+                    <a href="#" onclick="return handleLogout()" class="logout" aria-label="logout">Logout</a>
                 </div>
+                <?php if ($role === 'SELLER'): ?>
+                    <div class="hamburger-container">
+                        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </button>
+                    </div>  
+                <?php endif; ?>
             </div>
+         
         </div>
     </div>
     <?php if ($loggedIn && $role === 'BUYER'): ?>

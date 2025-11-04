@@ -146,12 +146,23 @@ document.addEventListener("DOMContentLoaded", () => {
 			submitBtn.disabled = false;
 		};
 
-		const categoryCheckboxes = Array.from(document.querySelectorAll('input[name="category"]:checked'))
-		.map(cb => cb.value)
-		.filter(val => val !== 'all');
-		categoryCheckboxes.forEach((val) => {
-			formData.append("categories[]", val);
-		  });
+		const categoryCheckboxes = Array.from(
+			document.querySelectorAll('input[name="category"]:checked')
+		);
+		console.log("Detected categories:", categoryCheckboxes);
+		if (categoryCheckboxes.length === 0) {
+			showToast("Pilih minimal satu kategori!", "error");
+			submitBtn.textContent = "Simpan Produk";
+			submitBtn.disabled = false;
+			return;
+		}
+
+		categoryCheckboxes
+			.map((cb) => cb.value)
+			.filter((val) => val !== "all")
+			.forEach((val) => {
+				formData.append("categories[]", val);
+			});
 
 		xhr.send(formData);
 	});

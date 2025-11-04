@@ -5,6 +5,26 @@ document.addEventListener("DOMContentLoaded", () => {
 	const closeModal = document.getElementById("closeModal");
 	const modal = document.getElementById("topupModal");
 	const confirmBtn = document.getElementById("confirmTopup");
+	const navbarBrand = document.getElementById("navbarBrand");
+
+	// Handle
+
+	// Handle nav links/profile btn
+	const navbarCenter = document.getElementById("navbarCenter");
+	const navLinks = navbarCenter
+		? navbarCenter.querySelectorAll(".nav-link")
+		: [];
+	const isSeller = navLinks.length > 0;
+
+	if (isSeller && profileBtn) {
+		profileBtn.classList.add("seller");
+	} else {
+		profileBtn.classList.remove("seller");
+	}
+
+	if (isSeller) {
+		navbarBrand.innerText = "Nimonspedia Seller";
+	}
 
 	if (!profileBtn || !dropdown) return;
 
@@ -89,7 +109,7 @@ function fetchUserBalance() {
 
 	if (storeBalance) {
 		xhr.open("GET", "/api/seller/store/balance", true);
-		storeBalance.innerText = "Store Balance: Rp -";
+		storeBalance.innerText = "Balance: Rp -";
 		console.log("ahahah");
 
 		xhr.onload = function () {
@@ -98,7 +118,7 @@ function fetchUserBalance() {
 					const data = JSON.parse(xhr.responseText);
 					if (data.data) {
 						storeBalance.innerText =
-							"Store Balance: " + formatRupiah(data.data.balance);
+							"Balance: " + formatRupiah(data.data.balance);
 					} else {
 					}
 				} catch (e) {
@@ -210,3 +230,53 @@ function handleLogout() {
 
 	return false;
 }
+
+// ================== For Hamburger Menu Nav ===================
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const navbarCenter = document.getElementById("navbarCenter");
+
+const overlay = document.createElement("div");
+overlay.className = "navbar-overlay";
+document.querySelector(".navbar").appendChild(overlay);
+
+function toggleMenu() {
+	hamburgerBtn.classList.toggle("active");
+	navbarCenter.classList.toggle("active");
+	overlay.classList.toggle("active");
+
+	// Prevent body scroll when menu is open
+	if (navbarCenter.classList.contains("active")) {
+		document.body.style.overflow = "hidden";
+	} else {
+		document.body.style.overflow = "";
+	}
+}
+
+if (hamburgerBtn) {
+	hamburgerBtn.addEventListener("click", toggleMenu);
+}
+
+overlay.addEventListener("click", toggleMenu);
+
+const navLinks = navbarCenter.querySelectorAll(".nav-link");
+navLinks.forEach((link) => {
+	link.addEventListener("click", () => {
+		if (navbarCenter.classList.contains("active")) {
+			toggleMenu();
+		}
+	});
+});
+
+// Close menu on window resize if screen becomes larger
+window.addEventListener("resize", () => {
+	if (window.innerWidth > 768 && navbarCenter.classList.contains("active")) {
+		toggleMenu();
+	}
+});
+
+// Close menu on ESC key press
+document.addEventListener("keydown", (e) => {
+	if (e.key === "Escape" && navbarCenter.classList.contains("active")) {
+		toggleMenu();
+	}
+});

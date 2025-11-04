@@ -126,12 +126,21 @@ class SellerProductHandler extends AbstractAPIHandler
 
             // Get seller's store ID
             $sellerId = $_SESSION['user_id'];
-            $success = $this->productService->deleteProduct($productId, $sellerId);
-
-            $this->json(
-                HTTPStatusCode::from($success ? 200 : 400),
-                $success ? 'Product deleted successfully' : 'Failed to delete product'
-            );
+            try {
+                $success = $this->productService->deleteProduct($productId, $sellerId);
+                
+                if ($success) {
+                    $this->json(HTTPStatusCode::from(200), 'Product deleted successfully');
+                } else {
+                    $this->json(HTTPStatusCode::from(500), 'Failed to delete product');
+                }
+            } catch (\Exception $serviceException) {
+                // Error dari service (misal: unauthorized, pending orders, dll)
+                $this->json(
+                    HTTPStatusCode::from(400), 
+                    $serviceException->getMessage()
+                );
+            }
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::from(500), $e->getMessage());
         }

@@ -119,6 +119,7 @@ body {
 
 /* Empty State */
 .empty-state {
+	display: none;
 	text-align: center;
 	padding: 60px 20px;
 	background: white;
@@ -213,8 +214,8 @@ body {
 }
 
 .status-on_delivery {
-	background: #e0e7ff;
-	color: #4338ca;
+	background: #f2e0ff;
+	color: #6938ca;
 }
 
 .status-received {

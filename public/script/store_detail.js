@@ -159,7 +159,7 @@ function renderProductGrid(products) {
         const cardClass = isOutOfStock ? 'product-card out-of-stock' : 'product-card';
         const stockLabel = isOutOfStock ? '<span class="stock-label">Habis</span>' : '';
         const addToCartButton = IS_LOGGED_IN ?
-            `<button class="btn cart" onclick="addToCart(${product.product_id})" ${isOutOfStock ? 'disabled' : ''}>
+            `<button aria-label="tambah ke keranjang" class="btn cart" onclick="addToCart(${product.product_id})" ${isOutOfStock ? 'disabled' : ''}>
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
                                 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16
@@ -170,7 +170,7 @@ function renderProductGrid(products) {
                             </svg>
             </button>`
             :
-            `<button class="btn cart" onclick="handleToLogin()" ${isOutOfStock ? 'disabled' : ''}>
+            `<button aria-label="login" class="btn cart" onclick="handleToLogin()" ${isOutOfStock ? 'disabled' : ''}>
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
                                 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16
@@ -185,7 +185,7 @@ function renderProductGrid(products) {
             <div onclick='handleProductClick(${product.product_id})' class="${cardClass}">
                 ${stockLabel}
                 <div class="product-image-container">
-                    <img loading="lazy" src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}">
+                    <img loading="lazy" src="${product.main_image_path || '/public/images/default.jpg'}" alt="${product.product_name}" onerror="this.src='/assets/placeholder.jpg'">
                 </div>
                 <div class="product-info">
                     <h4 class="product-name">${product.product_name}</h4>
@@ -209,14 +209,14 @@ function renderPagination(metadata) {
 
     const { current_page, total_pages } = metadata;
 
-    controls.innerHTML += `<button onclick="fetchStoreProducts(${current_page - 1})" ${current_page === 1 ? 'disabled' : ''}>&laquo; Sebelumnya</button>`;
+    controls.innerHTML += `<button aria-label="halaman sebelumnya" onclick="fetchStoreProducts(${current_page - 1})" ${current_page === 1 ? 'disabled' : ''}>&laquo; Sebelumnya</button>`;
 
     for (let i = 1; i <= total_pages; i++) {
         const activeClass = i === current_page ? 'active' : '';
         controls.innerHTML += `<a href="#" onclick="event.preventDefault(); fetchStoreProducts(${i})" class="${activeClass}">${i}</a>`;
     }
 
-    controls.innerHTML += `<button onclick="fetchStoreProducts(${current_page + 1})" ${current_page === total_pages ? 'disabled' : ''}>Berikutnya &raquo;</button>`;
+    controls.innerHTML += `<button aria-label="halaman selanjutnya" onclick="fetchStoreProducts(${current_page + 1})" ${current_page === total_pages ? 'disabled' : ''}>Berikutnya &raquo;</button>`;
 }
 
 

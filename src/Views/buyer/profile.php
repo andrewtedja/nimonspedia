@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Halaman profile management buyer Nimonspedia">
     <title><?= htmlspecialchars($title ?? 'Buyer - Profile') ?></title>
     <link rel="stylesheet" href="/style/toast.css">
     <link rel="stylesheet" href="/style/navbar.css">
@@ -13,9 +14,7 @@
 </head>
 
 <body>
-    <header>
-        <?php include __DIR__ . '/../components/navbar.php'; ?>
-    </header>
+    <?php include __DIR__ . '/../components/navbar.php'; ?>
 
     <div class="profile-page">
         <h2>Manajemen Profil</h2>
@@ -25,7 +24,7 @@
             <p>Memuat data profil...</p>
         </div>
 
-        <div id="profile-content" class="profile-content" style="display:none;">
+        <div id="profile-content" class="profile-content">
 
             <section class="profile-section" id="info-section">
                 <h3>Informasi Dasar</h3>
@@ -47,7 +46,7 @@
                         <p class="error-text" id="error-address"></p>
                     </div>
 
-                    <button class="submit-button" type="button" id="save-info-btn" class="btn btn-primary" onclick="openConfirmationModal('info')">
+                    <button aria-label="Simpan perubahan info" class="submit-button" type="button" id="save-info-btn" class="btn btn-primary" onclick="openConfirmationModal('info')">
                         Simpan Perubahan Info
                     </button>
                 </form>
@@ -91,7 +90,7 @@
                         <p class="error-text" id="error-confirm_password"></p>
                     </div>
 
-                    <button class="submit-button" type="button" id="save-password-btn" class="btn btn-warning" onclick="openConfirmationModal('password')">
+                    <button aria-label="Ubah password" class="submit-button" type="button" id="save-password-btn" class="btn btn-warning" onclick="openConfirmationModal('password')">
                         Ubah Password
                     </button>
                 </form>
@@ -99,13 +98,13 @@
         </div>
     </div>
 
-    <div id="confirmation-modal" class="modal-overlay" style="display:none;">
+    <div id="confirmation-modal" class="modal-overlay">
         <div class="modal-content">
             <h4>Konfirmasi Perubahan</h4>
             <p id="modal-message">Apakah Anda yakin ingin menyimpan perubahan?</p>
             <div class="modal-actions">
-                <button class="cancel btn btn-secondary" onclick="closeConfirmationModal()">Batal</button>
-                <button id="modal-confirm-btn" class="accept btn btn-primary">Ya, Simpan</button>
+                <button aria-label="Modal batal" class="cancel btn btn-secondary" onclick="closeConfirmationModal()">Batal</button>
+                <button aria-label="Modal ya" id="modal-confirm-btn" class="accept btn btn-primary">Ya, Simpan</button>
             </div>
         </div>
     </div>

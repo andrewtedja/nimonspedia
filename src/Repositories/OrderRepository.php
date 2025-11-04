@@ -66,6 +66,8 @@ class OrderRepository
         $stmt->execute([':id' => $id]);
         $data = $stmt->fetchAll();
 
+        $orders = [];
+
         foreach($data as $order) {
             $orders[] = new Order($order);
         }
@@ -129,6 +131,8 @@ class OrderRepository
         $params[":offset"] = $offset;
         $stmt->execute($params);
         $data = $stmt->fetchAll();
+
+        $orders = [];
 
         foreach($data as $order) {
             $orders[] = new Order($order);
@@ -255,7 +259,7 @@ class OrderRepository
 
         $whereClause = 'WHERE ' . implode(' AND ', $conditions);
 
-        $sql = "SELECT COUNT(*) 
+        $sql = "SELECT COUNT(*)
                 FROM {$this->tableName} o
                 JOIN user_ u ON o.buyer_id = u.user_id
                 {$whereClause}";
@@ -268,9 +272,9 @@ class OrderRepository
 
     // GET orders by store with filters and pagination
     public function findByStoreWithFilters(
-        int $storeId, 
-        int $limit, 
-        int $offset, 
+        int $storeId,
+        int $limit,
+        int $offset,
         ?string $status = null,
         ?string $search = null
     ): array {
@@ -309,11 +313,27 @@ class OrderRepository
 
         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $orders = [];
-        
+
         foreach ($results as $row) {
             $orders[] = new Order($row);
         }
 
         return $orders;
+    }
+
+    // CHECKER for delete product cascade validation (cek pending)
+    public function hasPendingOrderWithProduct(int $productId): bool
+    {
+        $sql = "
+            SELECT COUNT(*) 
+            FROM order_items oi
+            JOIN order_ o ON oi.order_id = o.order_id
+            WHERE oi.product_id = :pid
+            AND o.status IN ('waiting_approval')
+            AND o.deleted_at IS NULL
+        ";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['pid' => $productId]);
+        return (int) $stmt->fetchColumn() > 0;
     }
 }

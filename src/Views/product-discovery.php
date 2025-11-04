@@ -64,7 +64,7 @@
             <div id="product-grid" class="product-grid">
             </div>
 
-            <div id="empty-state" class="empty-state" style="display:none;">
+            <div id="empty-state" class="empty-state">
                 <h2>Barang tidak ditemukan</h2>
                 <p>Coba ubah kata kunci pencarian atau hapus filter Anda.</p>
             </div>

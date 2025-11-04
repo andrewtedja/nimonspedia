@@ -103,7 +103,7 @@ body {
 }
 
 .stock-available { color: green; }
-.stock-sold-out { color: red; }
+.stock-sold-out { color: #FF4D4F; }
 
 .store-info {
     margin-top: 20px;

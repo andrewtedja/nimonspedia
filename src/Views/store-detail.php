@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Halaman produk toko Nimonspedia">
     <link rel="stylesheet" href="/style/navbar.css" />
     <link rel="stylesheet" href="/style/toast.css" />
     <link rel="stylesheet" href="/style/product-discovery.css" />
@@ -12,13 +13,11 @@
 </head>
 
 <body>
-    <header>
-        <?php include __DIR__ . '/components/navbar.php'; ?>
-    </header>
+    <?php include __DIR__ . '/components/navbar.php'; ?>
 
     <header class="store-header">
         <div class="store-profile">
-            <img src="<?= $store_logo_path ?? '/public/images/default_store_logo.png' ?>" alt="<?= htmlspecialchars($store_name) ?> logo" class="store-logo">
+            <img src="<?= $store_logo_path ?? '/public/images/default_store_logo.png' ?>" alt="<?= htmlspecialchars($store_name) ?> logo" class="store-logo" onerror="this.src='/assets/placeholder.jpg'">
             <div class="store-info-text">
                 <h1 id="store-name-header"><?= htmlspecialchars($store_name) ?></h1>
                 <div class="store-description-container">
@@ -32,8 +31,8 @@
 
     <div class="discovery-layout">
         <aside class="sidebar-filter">
-            <h3>Filter</h3>
-            <button id="toggle-filter-btn" class="btn filter-toggle-mobile">Tampilkan Filter</button>
+            <h2>Filter</h2>
+            <button aria-label="Tampilkan filter" id="toggle-filter-btn" class="btn filter-toggle-mobile">Tampilkan Filter</button>
             <div id="filter-content" class="filter-content">
 
                 <div class="filter-group">
@@ -57,8 +56,8 @@
                 </div>
 
                 <div class="filter-button-group">
-                    <button id="reset-filter-btn" class="btn btn-secondary" onclick="resetFilters()">Reset</button>
-                    <button id="apply-filter-btn" class="btn btn-primary" onclick="fetchStoreProducts()">Terapkan</button>
+                    <button aria-label="reset filter" id="reset-filter-btn" class="btn btn-secondary" onclick="resetFilters()">Reset</button>
+                    <button aria-label="terapkan filter" id="apply-filter-btn" class="btn btn-primary" onclick="fetchStoreProducts()">Terapkan</button>
                 </div>
             </div>
         </aside>

@@ -1,3 +1,7 @@
+body {
+    background-color: #fafafa;
+}
+
 /* --- Order History Layout & Controls --- */
 .order-history-page {
     max-width: 1168px;
@@ -57,6 +61,8 @@
     font-size: 0.8em;
     font-weight: bold;
     color: white;
+    text-align: center;
+    width: 130px;
 }
 
 .status-waiting-approval { background-color: #ffc107; color: #333; }
@@ -134,9 +140,9 @@
 
 select {
     border-radius: 10px;
-    background-color: #00aa5b;
-    border-color: #00aa5b;
-    color: white;
+    /* background-color: #00aa5b; */
+    border-color: #ddd;
+    color: black;
 }
 
 .btn-sm {
@@ -175,10 +181,27 @@ select {
     transition-duration: 0.2s ease;
 }
 
+.order-history-page {
+    padding: 20px;
+}
+
 @media (max-width: 600px) {
     .controls-and-filters {
         flex-direction: column;
         align-items: stretch;
+    }
+
+
+    .filter-group-inline {
+        flex-direction: column;
+    }
+
+    .filter-group-inline label {
+        align-self: flex-start;
+    }
+
+    select {
+        width: 100%;
     }
 }
 
@@ -211,4 +234,24 @@ select {
     background-color: #00aa5b;
     color: white;
     border-color: #00aa5b;
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 50px 20px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  color: #888;
+  margin-top: 40px;
+}
+
+.empty-state a {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    background-color: #fff;
+    cursor: pointer;
 }
