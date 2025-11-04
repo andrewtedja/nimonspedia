@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	const closeModal = document.getElementById("closeModal");
 	const modal = document.getElementById("topupModal");
 	const confirmBtn = document.getElementById("confirmTopup");
+	const navbarBrand = document.getElementById("navbarBrand");
 
 	// Handle
 
@@ -19,6 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
 		profileBtn.classList.add("seller");
 	} else {
 		profileBtn.classList.remove("seller");
+	}
+
+	if (isSeller) {
+		navbarBrand.innerText = "Nimonspedia Seller";
 	}
 
 	if (!profileBtn || !dropdown) return;
