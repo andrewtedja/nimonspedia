@@ -10,9 +10,7 @@
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <?php include __DIR__ . '/../components/navbar.php'; ?>
-    </header>
+    <?php include __DIR__ . '/../components/navbar.php'; ?>
 
     <main class="main-content">
         <section class="store-info-card">

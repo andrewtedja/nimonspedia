@@ -11,9 +11,8 @@
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
 </head>
 <body>
-    <header>
-        <?php include __DIR__ . '/../components/navbar.php'; ?>
-    </header>
+    <?php include __DIR__ . '/../components/navbar.php'; ?>
+
     <main class="add-product-container">
         <div class="add-product-inner">
             <div class="add-product-header">
