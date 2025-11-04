@@ -73,6 +73,10 @@ body {
 
 .item-name {
     flex-basis: 70%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100px;
 }
 
 /* --- Balance Info --- */
