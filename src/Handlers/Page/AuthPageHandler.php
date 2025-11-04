@@ -10,8 +10,13 @@ class AuthPageHandler extends AbstractPageHandler
     public function handleLogin(Request $request): void
     {
         try {
-            $this->view('auth/login', [
-            ]);
+            if (isset($_SESSION['user_id']) && isset($_SESSION['role']) && $_SESSION['role'] === 'BUYER') {
+                header('Location: /?');
+            } else if (isset($_SESSION['user_id']) && isset($_SESSION['role']) && $_SESSION['role'] === 'SELLER') {
+                header('Location: /seller/dashboard');;
+            } else {
+                $this->view('auth/login', []);
+            }
         } catch (\Exception $e) {
             echo "Error: " . $e->getMessage();
         }
@@ -20,8 +25,13 @@ class AuthPageHandler extends AbstractPageHandler
     public function handleRegister(Request $request): void
     {
         try {
-            $this->view('auth/register', [
-            ]);
+            if (isset($_SESSION['user_id']) && isset($_SESSION['role']) && $_SESSION['role'] === 'BUYER') {
+                header('Location: /?');
+            } else if (isset($_SESSION['user_id']) && isset($_SESSION['role']) && $_SESSION['role'] === 'SELLER') {
+                header('Location: /seller/dashboard');;
+            } else {
+                $this->view('auth/register', []);
+            }
         } catch (\Exception $e) {
             echo "Error: " . $e->getMessage();
         }

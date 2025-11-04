@@ -255,8 +255,10 @@ function redirectLogin() {
 		if (xhr.readyState === XMLHttpRequest.DONE) {
 		if (xhr.status === 202) {
 			const response = JSON.parse(xhr.responseText);
-			if (response.message === "berhasil masuk ke nimonspedia") {
-			window.location.href = '/';
+			if (response.message === "berhasil masuk ke nimonspedia" && response.data === "SELLER") {
+				window.location.href = '/seller/dashboard';
+			} else {
+				window.location.href = '/';
 			}
 		} else {
 			showToast('Login gagal! Periksa email atau password.', "error");
@@ -282,8 +284,10 @@ function redirectregister() {
 		if (xhr.readyState === XMLHttpRequest.DONE) {
 		if (xhr.status === 202) {
 			const response = JSON.parse(xhr.responseText);
-			if (response.message === "berhasil daftar ke nimonspedia") {
-			window.location.href = '/';
+			if (response.message === "berhasil daftar ke nimonspedia" && response.data.role === 'SELLER') {
+				window.location.href = '/seller/dashboard';
+			} else {
+				window.location.href = '/';
 			}
 		} else {
 			showToast('Daftar gagal!', "error");
