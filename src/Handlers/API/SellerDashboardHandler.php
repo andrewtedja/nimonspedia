@@ -6,6 +6,7 @@ use App\Handlers\AbstractAPIHandler;
 use App\Core\Response;
 use App\Core\HTTPStatusCode;
 use App\Core\Request;
+use App\Core\Validator;
 use App\Services\ProductService;
 use App\Services\SellerDashboardService;
 use App\Services\SellerOrderService;
@@ -36,6 +37,7 @@ class SellerDashboardHandler extends AbstractAPIHandler
         try {
             $sellerId = $_SESSION['user_id'];
             $data = $this->dashboardService->getDashboardData($sellerId);
+            $data['store_description'] = Validator::sanitizeRichText($data['store_description']);
             $this->json(HTTPStatusCode::from(200), 'success', $data);
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::from(500), $e->getMessage());

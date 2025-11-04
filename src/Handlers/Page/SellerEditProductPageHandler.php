@@ -4,6 +4,7 @@ namespace App\Handlers\Page;
 
 use App\Core\Request;
 use App\Core\Response;
+use App\Core\Validator;
 use App\Handlers\AbstractPageHandler;
 use App\Services\CategoryService;
 use App\Services\ProductService;
@@ -28,6 +29,7 @@ class SellerEditProductPageHandler extends AbstractPageHandler
         try {
             $sellerId = $_SESSION['user_id'];
             $product = $this->productService->getProductByIdAndSeller($productId, $sellerId);
+            $product->description = Validator::sanitizeRichText($product->description);
 
             if (!$product) {
                 Response::redirect('/seller/products');

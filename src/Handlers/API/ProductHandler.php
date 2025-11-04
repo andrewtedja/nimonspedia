@@ -8,6 +8,7 @@ use App\Handlers\AbstractAPIHandler;
 use App\Services\ProductService;
 
 use App\Core\Paginator;
+use App\Core\Validator;
 
 class ProductHandler extends AbstractAPIHandler
 {
@@ -74,6 +75,8 @@ class ProductHandler extends AbstractAPIHandler
             }
 
             $product = $this->productService->getProductByID($product_id);
+            $product->description = Validator::sanitizeRichText($product->description);
+            $product->store->store_description = Validator::sanitizeRichText($product->store->store_description);
 
             // response pakai json: status 200 (OK), message sukses, data array users
             if ($product) {

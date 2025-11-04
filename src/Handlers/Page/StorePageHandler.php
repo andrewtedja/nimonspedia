@@ -3,6 +3,7 @@
 namespace App\Handlers\Page;
 
 use App\Core\Request;
+use App\Core\Validator;
 use App\Handlers\AbstractPageHandler;
 use App\Services\CategoryService;
 use App\Services\ProductService;
@@ -37,7 +38,7 @@ class StorePageHandler extends AbstractPageHandler
                 "store_id" => $store_id,
                 "store_logo_path" => $store->store_logo_path,
                 "store_name" => $store->store_name,
-                "store_description" => $store->store_description,
+                "store_description" => Validator::sanitizeRichText($store->store_description),
                 "category" => $categories
             ]);
         } else {
