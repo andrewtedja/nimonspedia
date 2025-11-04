@@ -17,6 +17,10 @@ a {
   color: #00aa5b;
 }
 
+.green {
+  color: #00aa5b;
+}
+
 .page-title {
   margin-top: 0.75rem;
   margin-bottom: 2.5rem;
@@ -53,7 +57,7 @@ a {
   margin-bottom: 1rem;
 }
 
-.form-header > * > h4 {
+.form-header > * > h2 {
   font-weight: 800;
   font-size: 1.125rem;
 }
@@ -209,8 +213,8 @@ input[type="radio"] {
 
 .eye-btn img {
   opacity: 0.8;
-  width: 20px;
-  height: 20px;
+  width: 27px;
+  height: 27px;
   transition: opacity 0.2s ease;
 }
 

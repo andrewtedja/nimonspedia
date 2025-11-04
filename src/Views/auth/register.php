@@ -21,7 +21,7 @@
       <div class="form-container">
         <div class="form-header">
           <div class="register">
-            <h4>Daftar Sekarang</h4>
+            <h2>Daftar Sekarang</h2>
             <p>Sudah punya akun Nimonspedia? <a href="login">Masuk</a></p>
           </div>
         </div>
@@ -80,7 +80,7 @@
             <span class="error-text" id="error-logo"></span>
           </div>
           <div class="help">
-            <p><a href="#">Butuh Bantuan?</a></p>
+            <p><span class="green">Butuh Bantuan?</span></p>
           </div>
           <div>
             <input type="submit" value="Daftar" class="btn-submit" />
@@ -88,7 +88,7 @@
         </form>
         <div>
           <p class="deskripsi">
-            Dengan mendaftar, saya menyetujui <a href="#">Syarat & Ketentuan</a> serta <a href="#">Kebijakan Privasi</a> Nimonspedia
+            Dengan mendaftar, saya menyetujui <span class="green">Syarat & Ketentuan</span> serta <span class="green">Kebijakan Privasi</span> Nimonspedia
           </p>
         </div>
       </div>
