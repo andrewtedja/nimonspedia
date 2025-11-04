@@ -13,6 +13,9 @@ document.addEventListener("DOMContentLoaded", function () {
 			const btnYes = document.getElementById("confirmYes");
 			const btnNo = document.getElementById("confirmNo");
 
+			btnYes.onclick = null;
+			btnNo.onclick = null;
+
 			btnYes.onclick = function () {
 				modal.classList.add("hidden");
 				btn.textContent = "Loading...";
