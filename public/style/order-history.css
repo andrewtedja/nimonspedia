@@ -1,0 +1,257 @@
+body {
+    background-color: #fafafa;
+}
+
+/* --- Order History Layout & Controls --- */
+.order-history-page {
+    max-width: 1168px;
+    margin: 40px auto;
+}
+
+.controls-and-filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.filter-group-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- Order Card (Container untuk setiap order) --- */
+.order-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.order-header-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.order-id-info {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.order-id-info strong {
+    color: #333;
+}
+
+.order-total-price {
+    font-weight: bold;
+}
+
+/* --- Status Badges --- */
+.status-badge {
+    padding: 4px 8px;
+    margin-bottom: 0.7rem;
+    border-radius: 10px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    width: 130px;
+}
+
+.status-waiting-approval { background-color: #ffc107; color: #333; }
+.status-approved { background-color: #007bff; }
+.status-on-delivery { background-color: #17a2b8; }
+.status-received { background-color: #28a745; }
+.status-rejected { background-color: #dc3545; }
+
+/* --- Item List Preview --- */
+.item-preview-list {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.item-preview-list img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.item-text-details {
+    flex-grow: 1;
+}
+
+/* --- Action Button --- */
+.order-actions {
+    text-align: right;
+    padding-top: 10px;
+}
+
+/* --- Modal Detail Content --- */
+#detail-modal .modal-content {
+    max-width: 600px;
+}
+
+.detail-section {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-left: 3px solid #00aa5b;
+    background-color: #f7f7f7;
+}
+
+.refund-info {
+    background-color: #fff0f3;
+    color: #dc3545;
+    padding: 15px;
+    border: 1px solid #dc3545;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+/* --- Loading Skeleton (Order Card) --- */
+.order-skeleton {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    height: 150px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-line {
+    height: 15px;
+    background-color: #e2e2e2;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.skeleton-line.header { width: 70%; height: 20px; }
+.skeleton-line.item { width: 85%; }
+.skeleton-line.button { float: right; width: 100px; height: 30px; }
+
+select {
+    border-radius: 10px;
+    /* background-color: #00aa5b; */
+    border-color: #ddd;
+    color: black;
+}
+
+.btn-sm {
+  margin-top: 0.5rem;
+  width: 4rem;
+  border-radius: 10px;
+  color: white;
+  background-color: #00aa5b;
+  border: 0px;
+  font-weight: 600;
+  font-size: 14px;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.btn-sm:hover {
+  background-color: #019b53;
+  color: white;
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.modal-actions > .btn {
+    background-color:black;
+    width: 3rem;
+    color: white;
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
+}
+
+.modal-actions > .btn:hover {
+    cursor: pointer;
+    background-color: rgb(37, 37, 37);
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
+}
+
+.order-history-page {
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .controls-and-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+
+    .filter-group-inline {
+        flex-direction: column;
+    }
+
+    .filter-group-inline label {
+        align-self: flex-start;
+    }
+
+    select {
+        width: 100%;
+    }
+}
+
+/* --- Pagination Controls --- */
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 2rem;
+}
+
+.pagination-controls button,
+.pagination-controls a {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.pagination-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-controls .active {
+    background-color: #00aa5b;
+    color: white;
+    border-color: #00aa5b;
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 50px 20px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  color: #888;
+  margin-top: 40px;
+}
+
+.empty-state a {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    background-color: #fff;
+    cursor: pointer;
+}

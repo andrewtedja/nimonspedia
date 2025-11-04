@@ -9,12 +9,14 @@ class Request
     protected array $post;
     protected array $files;
     protected string $method;
+    protected array $params;
 
-    public function __construct()
+    public function __construct(array $param = [])
     {
         $this->get = $_GET;
         $this->post = $_POST;
         $this->files = $_FILES;
+        $this->params = $param;
         $this->method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
         // handle JSON body untuk request non GET (AJAX POST/PUT)
@@ -43,6 +45,12 @@ class Request
     public function query(string $key, $default = null)
     {
         return $this->get[$key] ?? $default;
+    }
+
+    // get nilai dari param URI
+    public function params(string $key, $default = null)
+    {
+        return $this->params[$key] ?? $default;
     }
 
     // get informasi file yang diunggah

@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Core\Middleware;
+namespace App\Core\Middlewares;
+
+use App\Core\Request;
 
 interface MiddlewareInterface
 {
-    public function handle(): void;
+    public function handle(Request $request): void;
 }

@@ -83,6 +83,7 @@ class UserRepository
                 name = :name,
                 address = :address,
                 balance = :balance,
+                password = :password,
                 updated_at = NOW()
                 WHERE user_id = :user_id";
 
@@ -92,6 +93,7 @@ class UserRepository
             ':name' => $user->name,
             ':address' => $user->address,
             ':balance' => $user->balance,
+            ':password' => $user->password,
             ':user_id' => $user->user_id
         ]);
     }

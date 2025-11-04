@@ -1,0 +1,262 @@
+body {
+    overflow: auto;
+}
+/* --- Checkout Layout --- */
+.checkout-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.checkout-layout {
+    display: flex;
+    gap: 30px;
+}
+
+.order-summary {
+    flex-basis: 65%;
+}
+
+.payment-details-panel {
+    flex-basis: 35%;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    height: fit-content;
+    background-color: rgb(253, 253, 253);
+}
+
+.order-summary h3,
+.payment-details-panel h3 {
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* --- Shipping Info --- */
+.shipping-info-card {
+    background-color: #fff;
+    border: 1px dashed #ccc;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* --- Item Grouping --- */
+.store-group-checkout {
+    margin-bottom: 15px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.store-header-checkout {
+  background-color: #00AA5B;
+  padding: 10px 15px;
+  font-weight: bold;
+  border-bottom: 1px solid #e0e0e0;
+  color: white;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.checkout-item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background-color: #fff;
+    border-bottom: 1px solid #f9f9f9;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.item-name {
+    flex-basis: 70%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100px;
+}
+
+/* --- Balance Info --- */
+.balance-info-box {
+    padding: 10px 0;
+}
+
+.balance-info-box p {
+    margin: 5px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.balance-info-box hr {
+    margin: 10px 0;
+    border: none;
+    border-top: 1px dashed #b3d9ff;
+}
+
+.price-total {
+    color: #000000;
+    font-size: 1.2em;
+}
+
+.price-warning {
+    color: #ff9900;
+    font-size: 1.1em;
+}
+
+#confirm-checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+
+}
+
+#confirm-checkout-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #e0e0e0;
+    color: #888;
+}
+
+.btn-sm {
+  margin-top: 0.3rem;
+  padding-bottom: 0.1rem;
+  padding-top: 0.1rem;
+  width: 7rem;
+  border-radius: 8px;
+  color: white;
+  background-color: #00aa5b;
+  border: 0px;
+  font-weight: 600;
+  font-size: 13px;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.btn-sm:hover {
+  background-color: #019b53;
+  color: white;
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+/* --- Modal Styling --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content > p {
+    margin-top: 0.5rem;
+    align-items: normal;
+}
+
+.modal-actions {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.modal-actions > .btn {
+  margin-top: 0.3rem;
+  padding-bottom: 0.3rem;
+  padding-top: 0.2rem;
+  border-radius: 13px;
+  border: 0px;
+  font-weight: 600;
+  font-size: 13px;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+textarea {
+    margin-top: 0.5rem;
+    width: 100%;
+    padding: 0.3rem;
+    margin-bottom: -0.5rem;
+}
+
+.modal-actions > .btn:hover {
+  cursor: pointer;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+}
+
+.modal-actions > .cancel {
+	background-color: #FF4D4F;
+    width: 3rem;
+    color: white;
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
+}
+
+.modal-actions > .cancel:hover {
+    cursor: pointer;
+    background-color: rgb(236, 33, 33);
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
+}
+
+.modal-actions > .accept {
+    background-color: #00aa5b;
+    width: auto;
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+    color: white;
+    transition-property: color, background-color;
+    transition-duration: 0.2s ease;
+}
+
+.modal-actions > .accept:hover {
+    background-color: #019b53;
+    cursor: pointer;
+    transition-property: color, background-color;
+    transition-duration: 0.2s;
+}
+
+.alert {
+    flex-direction: column;
+}
+
+.alert > button {
+    background-color: white;
+    color: #000000;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 800px) {
+    .checkout-layout {
+        flex-direction: column;
+    }
+
+    .payment-details-panel {
+        order: -1;
+        margin-bottom: 20px;
+    }
+}

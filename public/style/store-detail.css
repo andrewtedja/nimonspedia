@@ -1,0 +1,71 @@
+.store-header {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.store-profile {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 1px 6px 0px rgba(0, 0, 0, 0.12);
+}
+
+.store-logo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #42B549;
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+.store-info-text {
+    min-width: 0;
+    width: 100%;
+}
+
+
+.store-info-text h1 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.store-description-container {
+    position: relative;
+}
+
+.read-more-toggle {
+    display: none;
+}
+
+#store-description-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.3s ease;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+.store-catalog {
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .store-profile {
+        flex-direction: column;
+        text-align: center;
+    }
+}
