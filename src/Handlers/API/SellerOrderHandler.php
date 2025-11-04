@@ -25,13 +25,13 @@ class SellerOrderHandler extends AbstractAPIHandler
                     HTTPStatusCode::Unauthorized,
                     'Unauthorized or missing user_id',
                     ['error' => 'Missing user_id'],
-                    null  
+                    null
                 );
                 return;
             }
             $store = $this->storeService->getStoreByUserID($user_id);
             if (!$store) {
-                Response::json(HTTPStatusCode::NotFound, 'Store not found');
+                $this->json(HTTPStatusCode::NotFound, 'Store not found');
                 return;
             }
 
@@ -54,18 +54,58 @@ class SellerOrderHandler extends AbstractAPIHandler
                 HTTPStatusCode::OK,
                 'Orders fetched successfully',
                 ['orders' => $orders],
-                $paginator 
+                $paginator
             );
         } catch (\Throwable $e) {
             Response::json(
                 HTTPStatusCode::from(500),
                 'Internal Server Error',
                 ['error' => $e->getMessage()],
-                null 
+                null
             );
         }
     }
 
+    public function handleGetAllOrders(Request $request): void
+    {
+        try {
+            $user_id = $_SESSION['user_id'] ?? null;
+            if (!$user_id) {
+                Response::json(
+                    HTTPStatusCode::Unauthorized,
+                    'Unauthorized or missing user_id',
+                    ['error' => 'Missing user_id'],
+                    null
+                );
+                return;
+            }
+            $store = $this->storeService->getStoreByUserID($user_id);
+            if (!$store) {
+                $this->json(HTTPStatusCode::NotFound, 'Store not found');
+                return;
+            }
+
+            $storeId = $store->store_id;
+
+
+            $orders = $this->sellerOrderService->getAllSellerOrders(
+                $storeId,
+            );
+
+            $this->json(
+                HTTPStatusCode::OK,
+                'Orders fetched successfully',
+                ['orders' => $orders]
+            );
+        } catch (\Throwable $e) {
+            Response::json(
+                HTTPStatusCode::from(500),
+                'Internal Server Error',
+                ['error' => $e->getMessage()],
+                null
+            );
+        }
+    }
     // GET /api/seller/orders/{orderId}
     public function handleGetOrderDetail(Request $request): void
     {

@@ -18,7 +18,7 @@ class SellerOrderPageHandler extends AbstractPageHandler
     {
         $store = $this->storeRepository->findByUserId($_SESSION['user_id']);
         if (!$store) {
-            redirect('Location: /seller/dashboard');
+            $this->redirect('Location: /seller/dashboard');
             exit;
         }
 

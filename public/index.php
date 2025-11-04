@@ -79,6 +79,7 @@ $router->addRoute(HTTPMethod::GET, '/api/seller/orders/(order_id)', [App\Handler
 $router->addRoute(HTTPMethod::POST, '/api/seller/orders/(order_id)/approve', [App\Handlers\API\SellerOrderHandler::class, 'handleApproveOrder'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST, '/api/seller/orders/(order_id)/reject', [App\Handlers\API\SellerOrderHandler::class, 'handleRejectOrder'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST, '/api/seller/orders/(order_id)/delivery', [App\Handlers\API\SellerOrderHandler::class, 'handleSetDelivery'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/api/seller/export', [App\Handlers\API\SellerDashboardHandler::class, 'handleDataExport'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 
 
 
