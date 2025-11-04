@@ -103,6 +103,7 @@ class BuyerProfileHandler extends AbstractAPIHandler
 
         try {
             $this->userService->updatePassword($userId, $old_password, $new_password);
+            session_destroy();
             $this->json(HTTPStatusCode::OK, "Berhasil mengubah data profil");
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::BadRequest, $e->getMessage());
