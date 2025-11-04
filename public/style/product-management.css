@@ -414,7 +414,6 @@ main a {
 	#product-table td:nth-child(3) {
 		font-size: 16px;
 		font-weight: 600;
-		color: #00a63e;
 	}
 
 	/* Stock */
@@ -450,10 +449,12 @@ main a {
 		flex: 1;
 		padding: 10px 16px;
 		margin-right: 0;
+		width: 100%;
 		border: 1px solid currentColor;
 		border-radius: 6px;
 		font-size: 13px;
 		display: flex;
+		margin-bottom: 5px;
 		align-items: center;
 		justify-content: center;
 		gap: 6px;

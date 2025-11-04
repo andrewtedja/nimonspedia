@@ -320,4 +320,20 @@ class OrderRepository
 
         return $orders;
     }
+
+    // CHECKER for delete product cascade validation (cek pending)
+    public function hasPendingOrderWithProduct(int $productId): bool
+    {
+        $sql = "
+            SELECT COUNT(*) 
+            FROM order_items oi
+            JOIN order_ o ON oi.order_id = o.order_id
+            WHERE oi.product_id = :pid
+            AND o.status IN ('waiting_approval')
+            AND o.deleted_at IS NULL
+        ";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['pid' => $productId]);
+        return (int) $stmt->fetchColumn() > 0;
+    }
 }

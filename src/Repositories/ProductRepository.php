@@ -420,12 +420,23 @@ class ProductRepository
     // (SOFT) DELETE PRODUCT
     public function softDelete(Product $product): bool
     {
-        $stmt = $this->db->prepare("
-            UPDATE product
-            SET deleted_at = NOW()
-            WHERE product_id = :id
-        ");
-        return $stmt->execute(['id' => $product->product_id]);
+        try {
+            $sql = "UPDATE product
+                    SET deleted_at = NOW()
+                    WHERE product_id = :id
+                    AND deleted_at IS NULL"; 
+            
+            $stmt = $this->db->prepare($sql);
+            $success = $stmt->execute(['id' => $product->product_id]);
+            
+            $rowCount = $stmt->rowCount();
+            error_log("Soft delete product #{$product->product_id}: affected rows = {$rowCount}");
+            
+            return $success && $rowCount > 0;
+        } catch (\Exception $e) {
+            error_log("Soft delete failed: " . $e->getMessage());
+            throw $e;
+        }
     }
 
     // Find product category

@@ -8,13 +8,14 @@ use App\Core\Paginator;
 use App\Repositories\ProductRepository;
 use App\Repositories\StoreRepository;
 use App\Repositories\CategoryRepository;
-
+use App\Repositories\OrderRepository;
 
 class ProductService
 {
     public function __construct(
         private ProductRepository $productRepository,
-        private StoreRepository $storeRepository
+        private StoreRepository $storeRepository,
+        private ?OrderRepository $orderRepository = null
     ) {}
 
     public function getAllProducts(): array
@@ -109,18 +110,28 @@ class ProductService
     // Delete product (soft delete) + delete local image
     public function deleteProduct(int $productId, int $sellerId): bool
     {
+        // Cek kalo produk ada
         $product = $this->productRepository->findById($productId);
         if (!$product) {
             throw new \Exception("Product not found");
         }
 
+        // Cek kalo store ada 
         $storeId = $this->getStoreIdBySeller($sellerId);
         if ($product->store_id !== $storeId) {
             throw new \Exception("Product does not belong to this seller");
         }
 
-        if (!$this->storeRepository) {
-            throw new \Exception("StoreRepository not available");
+        // Cek pending orders (cascade validation)
+        if ($this->orderRepository !== null) {
+            try {
+                if ($this->orderRepository->hasPendingOrderWithProduct($productId)) {
+                    throw new \Exception("Cannot delete product: it has pending orders");
+                }
+            } catch (\Exception $e) {
+                // Log error tapi lanjutkan jika method tidak ada
+                error_log("Order check failed: " . $e->getMessage());
+            }
         }
 
         // Check if file exists + delete
@@ -135,7 +146,13 @@ class ProductService
             }
         }
 
-        return $this->productRepository->softDelete($product);
+        $result = $this->productRepository->softDelete($product);
+        
+        if (!$result) {
+            throw new \Exception("Failed to delete product from database");
+        }
+        
+        return $result;
     }
 
     // for edit
