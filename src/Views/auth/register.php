@@ -72,7 +72,6 @@
                 <label class="penjual-info" for="editor">Deskripsi Toko</label>
                 <div id="editor">
                 </div>
-                <span class="error-text" id="error-store-desc"></span>
               </div>
             </div>
           <div class="hidden mt055">

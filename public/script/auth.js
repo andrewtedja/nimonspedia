@@ -197,22 +197,6 @@ function validateStoreName() {
 	return true;
 }
 
-function validateStoreDescription() {
-	const editor = document.querySelector("#editor .ql-editor");
-	const errorText = document.getElementById("error-store-desc");
-
-	if (!editor || !errorText) return true;
-
-	errorText.textContent = "";
-	const desc = editor.innerText.trim();
-
-	if (!desc) {
-		errorText.textContent = "Deskripsi toko wajib diisi.";
-		return false;
-	}
-	return true;
-}
-
 function validateLogo() {
 	const logoInput = document.querySelector('input[name="logo"]');
 	const errorText = document.getElementById("error-logo");
@@ -220,10 +204,6 @@ function validateLogo() {
 	if (!logoInput || !errorText) return true;
 
 	errorText.textContent = "";
-	if (!logoInput.files || logoInput.files.length === 0) {
-		errorText.textContent = "Logo wajib ada.";
-		return false;
-	}
 	const file = logoInput.files[0];
 
 	// Validate file type
@@ -355,7 +335,6 @@ function registerValidation() {
 
 		if (roleSelect === "SELLER") {
 			const storeValid = validateStoreName();
-			const descValid = validateStoreDescription();
 			const logoValid = validateLogo();
 			if (
 				!nameValid ||
@@ -364,7 +343,6 @@ function registerValidation() {
 				!confirmValid ||
 				!addressValid ||
 				!storeValid ||
-				!descValid ||
 				!logoValid
 			) {
 				return;

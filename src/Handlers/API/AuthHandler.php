@@ -75,7 +75,11 @@ class AuthHandler extends AbstractAPIHandler
 
         try {
             $user = $this->authService->registerUser($data);
-            $this->json(HTTPStatusCode::Accepted, "berhasil daftar ke nimonspedia");
+            $_SESSION["user_id"] = $user->user_id;
+            $_SESSION["login"] = true;
+            $_SESSION["name"] = $user->name;
+            $_SESSION["role"] = $user->role;
+            $this->json(HTTPStatusCode::Accepted, "berhasil daftar ke nimonspedia", $user->role);
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::BadRequest, $e->getMessage());
         }
