@@ -9,9 +9,7 @@
     <link rel="stylesheet" href="/style/navbar.css" />
 </head>
 <body>
-    <header>
-        <?php include __DIR__ . '/../components/navbar.php'; ?>
-    </header>
+    <?php include __DIR__ . '/../components/navbar.php'; ?>
     <main>
         <div class="header-bar">
             <h1>Kelola Produk</h1>
