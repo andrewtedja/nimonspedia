@@ -20,7 +20,7 @@
       <div class="form-container">
         <div class="form-header">
           <div class="login">
-            <h4>Masuk ke Nimonspedia</h4>
+            <h2>Masuk ke Nimonspedia</h2>
             <p><a href="register">Daftar</a></p>
           </div>
         </div>
@@ -33,14 +33,14 @@
             </div>
             <div class="text-input password">
               <input type="password" name="password" placeholder="Password" />
-              <button type="button" class="eye-btn toggle-password">
+              <button aria-label="toggle password visibility" type="button" class="eye-btn toggle-password">
                 <img src="assets/eye-password-show-svgrepo-com.svg" alt="Show Password" />
               </button>
             </div>
             <span class="error-text" id="error-password"></span>
           </div>
           <div class="help">
-            <p><a href="#">Butuh Bantuan?</a></p>
+            <p class="fake-link">Butuh Bantuan?</p>
           </div>
           <div>
             <input type="submit" value="Masuk" class="btn-submit" />
@@ -49,8 +49,8 @@
       </div>
       <div>
         <p class="deskripsi">
-          Dengan masuk di sini, kamu menyetujui <a href="#">Syarat & Ketentuan</a> serta
-          <a href="#">Kebijakan Privasi</a> Nimonspedia
+          Dengan masuk di sini, kamu menyetujui <span class="fake-link">Syarat & Ketentuan</span> serta
+          <span class="fake-link">Kebijakan Privasi</span> Nimonspedia
         </p>
       </div>
     </div>

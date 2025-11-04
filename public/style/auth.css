@@ -5,8 +5,15 @@
   font-family: "Nunito", sans-serif;
 }
 
+.fake-link {
+  text-decoration: none;
+  cursor: pointer;
+  color: #00aa5b;
+}
+
 a {
   text-decoration: none;
+  cursor: pointer;
   color: #00aa5b;
 }
 
