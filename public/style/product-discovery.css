@@ -1,11 +1,13 @@
 html,
 body {
+	background-color: #fafafa;
   color: #222;
   line-height: 1.6;
   overflow-x: hidden;
   overflow-y: auto;
   height: 100vh;
 }
+
 /* --- Base Layout --- */
 .discovery-layout {
   display: flex;

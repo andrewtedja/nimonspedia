@@ -1,7 +1,9 @@
 const contentDiv = document.getElementById('product-content');
+let price = 0;
 document.addEventListener('DOMContentLoaded', () => {
     fetchProductDetail(PRODUCT_ID);
 });
+
 
 
 function formatRupiah(number) {
@@ -46,6 +48,8 @@ function renderProductContent(product) {
     const stockStatusClass = isOutOfStock ? 'stock-sold-out' : 'stock-available';
     const stockStatusText = isOutOfStock ? 'Habis' : `Tersedia: ${product.stock}`;
 
+    price = product.price
+
     const headerHtml = `
         <div class="detail-header">
             <div class="product-gallery">
@@ -56,51 +60,86 @@ function renderProductContent(product) {
                 <p class="price">${formatRupiah(product.price)}</p>
                 <p class="${stockStatusClass} stock-status">Status Stok: ${stockStatusText}</p>
 
+                <div class="product-description">
+                    <h2>Deskripsi Produk</h2>
+                    <div>${product.description || 'Tidak ada deskripsi tersedia.'}</div>
+                </div>
                 ${renderStoreInfo(product.store)}
-                ${renderAddToCartForm(product.product_id, product.stock, isOutOfStock)}
             </div>
+            ${renderAddToCartForm(product.product_id, product.stock, isOutOfStock, product.price)}
         </div>
     `;
 
     // TODO: ts below
     // <p>Kategori: <strong>${product.categories.map(c => c.name).join(', ') || 'Belum Ada'}</strong></p>
 
-    const descriptionHtml = `
-        <div class="product-description">
-            <h3>Deskripsi Produk</h3>
-            <div>${product.description || 'Tidak ada deskripsi tersedia.'}</div>
-        </div>
-    `;
+    // const descriptionHtml = `
+    //     <div class="product-description">
+    //         <h3>Deskripsi Produk</h3>
+    //         <div>${product.description || 'Tidak ada deskripsi tersedia.'}</div>
+    //     </div>
+    // `;
 
-    contentDiv.innerHTML = headerHtml + descriptionHtml;
+    contentDiv.innerHTML = headerHtml;// + descriptionHtml;
+
+    const gallery = contentDiv.querySelector('.product-gallery');
+    const img = gallery.querySelector('img');
+
+    gallery.addEventListener('mouseenter', () => {
+        img.style.transform = 'scale(2)';
+        gallery.style.cursor = 'zoom-out';
+    });
+
+    gallery.addEventListener('mouseleave', () => {
+        img.style.transform = 'scale(1)';
+        img.style.transformOrigin = 'center center';
+        gallery.style.cursor = 'zoom-in';
+    });
+
+    gallery.addEventListener('mousemove', e => {
+        const rect = gallery.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        img.style.transformOrigin = `${x}% ${y}%`;
+    });
 }
 
 function renderStoreInfo(store) {
     return `
         <div class="store-info">
-            <h4>Informasi Toko</h4>
+            <h3>Informasi Toko</h3>
             <p><strong>Nama Toko:</strong> <a href="/store/${store.store_id}">${store.store_name}</a></p>
-            <p><strong>Deskripsi:</strong> ${store.store_description || 'Tidak ada deskripsi toko.'}</p>
+            <p><strong>Deskripsi:</strong></p>
+            <div class="store-description">
+            <p>${store.store_description || 'Tidak ada deskripsi toko.'}</p>
+            </div>
         </div>
     `;
 }
 
-function renderAddToCartForm(productId, maxStock, isOutOfStock) {
+function renderAddToCartForm(productId, maxStock, isOutOfStock, price) {
 
     const disabledAttr = isOutOfStock ? 'disabled' : '';
 
     return `
         <div class="cart-form">
+            <h4> Atur jumlah pembelian</h4>
             <form id="add-to-cart-form">
                 <div class="quantity-controls">
-                    <label for="quantity">Jumlah:</label>
-                    <button type="button" id="qty-minus" ${disabledAttr}>-</button>
+                    <label for="quantity"></label>
+                    <button type="button" aria-label="qty-add" id="qty-minus" ${disabledAttr}>-</button>
                     <input type="number" id="quantity" name="quantity" value="1" min="1" max="${maxStock}" ${disabledAttr} required>
-                    <button type="button" id="qty-plus" ${disabledAttr}>+</button>
-                    <span id="qty-error" class="text-danger" style="color: red;"></span>
+                    <button type="button" aria-label="qty-minus" id="qty-plus" ${disabledAttr}>+</button>
+                    <span id="qty-error" class="text-danger"></span>
+                    <p>Stok: ${maxStock} </p>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-lg" ${disabledAttr}>
+                <div class="cart-subtotal-container">
+                    <p>Subtotal:</p>
+                    <p id="cartSubtotal" class="cart-subtotal">${formatRupiah(price)}</p>
+                </div>
+
+                <button type="submit" aria-label="submit-cart" class="submit-btn btn btn-primary btn-lg" ${disabledAttr}>
                     ${isOutOfStock ? 'Stok Habis' : 'Tambah ke Keranjang'}
                 </button>
                 <input type="hidden" name="product_id" value="${productId}">
@@ -112,6 +151,7 @@ function renderAddToCartForm(productId, maxStock, isOutOfStock) {
 contentDiv.addEventListener('click', (e) => {
     const qtyInput = document.getElementById('quantity');
     const maxStock = parseInt(qtyInput.getAttribute('max'));
+    const subtotal = document.getElementById('cartSubtotal');
 
     if (e.target.id === 'qty-plus' && !e.target.disabled) {
         let currentVal = parseInt(qtyInput.value);
@@ -124,6 +164,7 @@ contentDiv.addEventListener('click', (e) => {
             qtyInput.value = currentVal - 1;
         }
     }
+    subtotal.innerHTML = formatRupiah(price * qtyInput.value);
 });
 
 contentDiv.addEventListener('input', (e) => {

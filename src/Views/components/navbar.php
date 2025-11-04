@@ -78,9 +78,9 @@ $balance = 1234001;
                             </svg>
                                 <span id='cartBadge' class="cart-badge"></span>
                         </a>
-                        <button class="profile-balance" id="profileBalance"></button>
+                        <button aria-label="profile balance" class="profile-balance" id="profileBalance"></button>
                     <?php elseif($role === "SELLER"): ?>
-                        <button class="profile-balance" id="storeBalance">
+                        <button aria-label="store balance" class="profile-balance" id="storeBalance">
                         </button>
                     <?php endif; ?>
                     <button class="profile-btn" id="profileBtn" aria-label="Profile menu">
@@ -125,7 +125,7 @@ $balance = 1234001;
                     <input type="number" id="amount" placeholder="0" min="1000" />
                 </div>
 
-                <button id="confirmTopup" class="confirm-btn">Konfirmasi</button>
+                <button aria-label="Confirm button" id="confirmTopup" class="confirm-btn">Konfirmasi</button>
             </div>
         </div>
     <?php endif; ?>

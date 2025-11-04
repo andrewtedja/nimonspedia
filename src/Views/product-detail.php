@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Halaman detail produk Nimonspedia">
     <link rel="stylesheet" href="/style/navbar.css" />
     <link rel="stylesheet" href="/style/toast.css" />
     <link rel="stylesheet" href="/style/product-detail.css" />
@@ -11,9 +12,9 @@
 </head>
 
 <body>
-    <header>
-        <?php include __DIR__ . '/components/navbar.php'; ?>
-    </header>
+
+    <?php include __DIR__ . '/components/navbar.php'; ?>
+
     <div class="product-detail-page">
         <div id="product-skeleton" class="product-skeleton">
             <div class="skeleton-main-info">

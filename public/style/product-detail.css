@@ -1,18 +1,31 @@
+body {
+    overflow: hidden;
+    background-color: #fafafa;
+}
+
 .product-detail-page {
-    max-width: 1000px;
-    margin: 40px auto;
+    max-width: 1200px;
+    margin: 0px auto;
+    margin-bottom: 64px;
     padding: 20px;
-    background: #fff;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
     overflow-wrap: break-word;
     word-wrap: break-word;
     overflow: hidden;
-}
+    height: 100vh;
+    overflow-y: auto;
+    &::-webkit-scrollbar {
+        display: none;
+      }
 
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+}
 .detail-header {
-    display: flex;
+    display: grid;
     gap: 30px;
+    column-gap: 40px;
+    grid-template-columns: 1fr 2fr 1fr;
     align-items: flex-start;
     margin-bottom: 30px;
     border-bottom: 1px solid #eee;
@@ -20,22 +33,26 @@
 }
 
 .product-gallery {
+    margin-top: 20px;
+    position: sticky;
+    top: 0px;
     flex-shrink: 0;
-    width: 400px;
     border: 1px solid #eee;
     border-radius: 6px;
     background-color: #eee;
     overflow: hidden;
     aspect-ratio: 1 / 1;
+    cursor: zoom-in;
 }
+
 
 .product-gallery img {
     width: 100%;
-    /* height: 400px; */
     height: 100%;
     object-fit: cover;
+    transition: transform 0.2s ease-out;
+    transform-origin: center center;
 }
-
 .product-summary {
     flex-grow: 1;
 }
@@ -60,13 +77,29 @@
 .product-summary,
 .store-info,
 .product-description {
-    max-width: 100%;           /* ✅ prevents flex children from expanding beyond container */
-    overflow-wrap: break-word; /* ✅ handle long words */
+    max-width: 100%;
+    overflow-wrap: break-word;
     word-break: break-word;
+    padding: 10px;
+}
+
+
+.store-info {
+    background-color: #FFF;
+}
+
+.store-description {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 5px;
+    box-sizing: border-box;
 }
 
 .product-description div {
-    white-space: normal;       /* ✅ ensures text wraps correctly */
+    white-space: normal;
 }
 
 .stock-available { color: green; }
@@ -91,9 +124,48 @@
 /* --- cart form --- */
 .cart-form {
     margin-top: 25px;
-    padding-top: 20px;
+    padding: 0px 12px;
     border-top: 1px solid #eee;
+    position: sticky;
+    top: 0px;
+    border: 1px solid var(--NN300, #B3BBC9);
+    border-radius: 8px;
+    background: #FFF;
 }
+
+#add-to-cart-form  {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.cart-form h4 {
+    margin: 12px 0px 20px;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: left;
+}
+.cart-subtotal-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-subtotal {
+    display: block;
+    position: relative;
+    font-family: "Open Sauce One", "Nunito Sans", -apple-system, sans-serif;
+    letter-spacing: 0px;
+    color: var(--NN950, #080808);
+    text-decoration: initial;
+    margin: 0px;
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 26px;
+}
+
 
 .btn-primary {
   margin-top: 0.5rem;
@@ -102,14 +174,21 @@
   padding-bottom: 0.1rem;
   padding-left: 0.6rem;
   padding-right: 0.6rem;
-  border-radius: 15px;
+  border-radius: 8px;
   color: white;
   background-color: #00aa5b;
   border: 0px;
-  font-weight: 600;
+  font-weight: 800;
   font-size: 14px;
   transition-property: color, background-color;
   transition-duration: 0.2s;
+}
+
+.submit-btn {
+    margin-bottom: 20px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    margin-inline: 20px;
 }
 
 .btn-primary:hover {
@@ -187,6 +266,7 @@
     padding-top: 20px;
 }
 
+
 .skeleton-text.title { height: 35px; width: 80%; margin-bottom: 20px; }
 .skeleton-text.price { height: 25px; width: 40%; margin-bottom: 10px; }
 .skeleton-text.short { height: 15px; width: 60%; margin-bottom: 10px; }
@@ -213,5 +293,21 @@
     .product-gallery, .skeleton-image.large {
         width: 100%;
         height: 300px;
+    }
+
+    .detail-header {
+        display: flex;
+    }
+
+    .product-gallery {
+        position: relative;
+    }
+
+    .product-detail-page {
+        margin-bottom: 0px;
+    }
+
+    .cart-form {
+        width: 100%;
     }
 }
