@@ -71,6 +71,9 @@
                         </svg>
                         Edit Info
                     </button>
+                    <a href="/api/seller/export" class="btn btn-success" id="export-csv-link">
+                        Export Data CSV
+                    </a>
                 </div>
             </div>
         </section>

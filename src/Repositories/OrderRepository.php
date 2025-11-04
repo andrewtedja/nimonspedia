@@ -57,6 +57,24 @@ class OrderRepository
         return $data ? new Order($data) : null;
     }
 
+    public function findAllByStoreId(int $id): array
+    {
+        $sql = "SELECT *
+                FROM {$this->tableName}
+                WHERE store_id = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        $data = $stmt->fetchAll();
+
+        $orders = [];
+
+        foreach($data as $order) {
+            $orders[] = new Order($order);
+        }
+
+        return $orders;
+    }
+
     public function findAllByBuyerId(int $id): array
     {
         $sql = "SELECT *
@@ -325,7 +343,7 @@ class OrderRepository
     public function hasPendingOrderWithProduct(int $productId): bool
     {
         $sql = "
-            SELECT COUNT(*) 
+            SELECT COUNT(*)
             FROM order_items oi
             JOIN order_ o ON oi.order_id = o.order_id
             WHERE oi.product_id = :pid

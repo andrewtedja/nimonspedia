@@ -22,23 +22,33 @@ class SellerOrderService
         private StoreRepository $storeRepository,
         private TransactionControlInterface $tx
     ) {}
-    
+
     // MAIN FUNCTION
+
+    public function getAllSellerOrders(
+        int $storeId,
+    ): array {
+        $orders = $this->orderRepository->findAllByStoreId(
+            $storeId
+        );
+
+        return $orders;
+    }
 
     // GET ORDERS BY STORE (PAGINATED)
     public function getOrdersPaginated(
-        int $storeId, 
-        int $page, 
-        int $limit, 
+        int $storeId,
+        int $page,
+        int $limit,
         ?string $status = null,
         ?string $search = null
     ): array {
         $ordersCount = $this->orderRepository->countByStoreWithFilters($storeId, $status, $search);
         $paginator = new Paginator($ordersCount, $page, $limit);
-        
+
         $orders = $this->orderRepository->findByStoreWithFilters(
-            $storeId, 
-            $paginator->getLimit(), 
+            $storeId,
+            $paginator->getLimit(),
             $paginator->getOffset(),
             $status,
             $search
@@ -51,7 +61,7 @@ class SellerOrderService
         $items = [];
 
         $rawItems = $this->orderItemsRepository->findAllByOrderId((int)$order->order_id) ?? [];
-        
+
         foreach ($rawItems as $it) {
             $product = $this->productRepository->findById((int)$it->product_id);
             $items[] = [
@@ -78,7 +88,7 @@ class SellerOrderService
             'confirmed_at'     => $order->confirmed_at?->format('c'),
             'delivery_time'    => $order->delivery_time?->format('c'),
             'received_at'      => $order->received_at?->format('c'),
-            'items'            => $items, 
+            'items'            => $items,
         ];
     }
 
@@ -89,17 +99,17 @@ class SellerOrderService
     public function getOrderDetail(int $orderId, int $storeId): ?Order
     {
         $order = $this->orderRepository->findById($orderId);
-        
+
         if (!$order || $order->store_id !== $storeId) {
             return null;
         }
 
         $order->orderItems = $this->orderItemsRepository->findAllByOrderId($order->order_id);
-        
+
         foreach ($order->orderItems as $item) {
             $item->product = $this->productRepository->findById($item->product_id);
         }
-        
+
         $buyer = $this->userRepository->findById($order->buyer_id);
         $order->buyer_name = $buyer ? $buyer->name : 'Unknown';
         $order->buyer_email = $buyer ? $buyer->email : '';
@@ -147,7 +157,7 @@ class SellerOrderService
         } catch (\Throwable $e) {
             $this->tx->rollBack();
             error_log("Approve order error: " . $e->getMessage());
-            throw $e; 
+            throw $e;
         } finally {
             if (method_exists($this->tx, 'isActive') && $this->tx->isActive()) {
                 $this->tx->rollBack();
@@ -162,7 +172,7 @@ class SellerOrderService
     public function rejectOrder(int $orderId, int $storeId, string $reason): bool
     {
         $order = $this->orderRepository->findById($orderId);
-        
+
         if (!$order || $order->store_id !== $storeId) {
             return false;
         }
@@ -178,7 +188,7 @@ class SellerOrderService
             $orderItems = $this->orderItemsRepository->findAllByOrderId($orderId);
             $order->order_status = OrderStatus::REJECTED->value;
             $order->reject_reason = $reason;
-            
+
 
 
 
@@ -191,7 +201,7 @@ class SellerOrderService
             if (!$buyer) {
                 throw new \Exception("Buyer not found");
             }
-            
+
             // Refund buyer balance
             $buyer->balance += $order->total_price;
             if (!$this->userRepository->update($buyer)) {
@@ -221,7 +231,7 @@ class SellerOrderService
     public function setDelivery(int $orderId, int $storeId, \DateTime $deliveryTime): bool
     {
         $order = $this->orderRepository->findById($orderId);
-        
+
         if (!$order || $order->store_id !== $storeId) {
             return false;
         }
@@ -233,11 +243,11 @@ class SellerOrderService
             $this->tx->begin();
             $order->order_status = OrderStatus::ON_DELIVERY->value;
             $order->delivery_time = $deliveryTime;
-            
+
             if (!$this->orderRepository->update($order)) {
                 throw new \Exception("Failed to update order status");
             }
-            
+
             $this->tx->commit();
             return true;
         } catch (\Exception $e) {
