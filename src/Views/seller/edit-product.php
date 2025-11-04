@@ -77,7 +77,7 @@
                     <div class="image-upload-area">
                         <input type="file" name="main_image_path" accept="image/*" style="display: none;" />
                         <?php if ($product->main_image_path): ?>
-                            <img src="<?= htmlspecialchars($product->main_image_path) ?>" alt="Current product image" class="preview-image">
+                            <img src="<?= htmlspecialchars($product->main_image_path) ?>" alt="Current product image" class="preview-image" onerror="this.src='/assets/placeholder.jpg'">
                             <p class="preview-text">Klik untuk ganti foto</p>
                         <?php else: ?>
                             <div class="image-upload-content">
