@@ -119,6 +119,7 @@ body {
 
 /* Empty State */
 .empty-state {
+	display: none;
 	text-align: center;
 	padding: 60px 20px;
 	background: white;

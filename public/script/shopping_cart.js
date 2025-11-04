@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
 	const confirmNo = document.getElementById("confirmNo");
 	const modal = document.getElementById("confirmModal");
 
+	document.getElementById("checkout-disabled-reason").style.display = 'none';
+
 	confirmYes.addEventListener("click", () => {
 		modal.classList.add("hidden");
 		removeItem();
@@ -43,7 +45,6 @@ function debounceUpdateQuantity(cartItemId, newQuantity) {
 
 function fetchCartItems() {
 	document.getElementById("cart-loading").style.display = "block";
-	document.getElementById("cart-content-wrapper").style.display = "none";
 	document.getElementById("cart-empty-state").style.display = "none";
 
 	const xhr = new XMLHttpRequest();
@@ -56,7 +57,7 @@ function fetchCartItems() {
 			try {
 				const data = JSON.parse(xhr.responseText);
 
-				if (data.total_unique_items === 0) {
+				if (data.data.length <= 0) {
 					renderEmptyState();
 				} else {
 					renderCartContent(data.data);
@@ -134,8 +135,8 @@ function removeItem() {
 }
 
 function renderEmptyState() {
-	document.getElementById("cart-empty-state").style.display = "block";
-	document.getElementById("cart-content-wrapper").style.display = "none";
+	document.getElementById("cart-empty-state").style.display = "flex";
+	document.getElementById("cart-items-list").style.display = "none";
 	document.getElementById("checkout-button").disabled = true;
 }
 
@@ -164,12 +165,14 @@ function renderCartContent(cartGroups) {
                     <img src="${
 						item.product.main_image_path ||
 						"/public/images/default.jpg"
-					}" alt="${item.product.product_name}" class="item-image">
+					}" alt="${item.product.product_name}" class="item-image"
+					onerror="this.src='/assets/placeholder.jpg'"
+					>
 
                     <div class="item-details">
-                        <h4><a href="/product/${item.product_id}">${
+                        <h3><a href="/product/${item.product_id}">${
 				item.product.product_name
-			}</a></h4>
+			}</a></h3>
                         <p class="item-price-info">Harga Satuan: <strong>${formatRupiah(
 							item.product.price
 						)}</strong></p>
@@ -180,6 +183,7 @@ function renderCartContent(cartGroups) {
                             <button type="button" onclick="changeQuantity(${
 								item.cart_item_id
 							}, -1)">-</button>
+							<label class="qty-label" aria-label="qty">
                             <input type="number" id="qty-input-${
 								item.cart_item_id
 							}"
@@ -189,6 +193,8 @@ function renderCartContent(cartGroups) {
                                 oninput="handleQuantityChange(${
 									item.cart_item_id
 								}, this.value)">
+
+							</label>
                             <button type="button" onclick="changeQuantity(${
 								item.cart_item_id
 							}, 1)">+</button>
@@ -279,10 +285,9 @@ function updateCartBadge(count) {
 }
 
 function displayError(message) {
-	document.getElementById("cart-content-wrapper").style.display = "none";
 	document.getElementById("cart-loading").style.display = "none";
 	document.getElementById(
 		"cart-empty-state"
 	).innerHTML = `<div class="alert error">${message}</div>`;
-	document.getElementById("cart-empty-state").style.display = "block";
+	document.getElementById("cart-empty-state").style.display = "flex";
 }

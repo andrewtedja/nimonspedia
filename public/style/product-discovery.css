@@ -257,6 +257,7 @@ body {
 
 /* --- Empty State --- */
 .empty-state {
+  display: none;
 	text-align: center;
 	padding: 50px 20px;
 	border: 2px dashed #ccc;

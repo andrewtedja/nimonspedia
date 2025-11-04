@@ -21,6 +21,8 @@ p {
 .cart-content-wrapper {
   display: flex;
   gap: 30px;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
 .cart-items-list {
@@ -80,6 +82,13 @@ p {
   transition-duration: 0.2s;
 }
 
+#checkout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #e0e0e0;
+    color: #888;
+}
+
 /* --- Item Grouping (Per Toko) --- */
 .store-group {
   border: 1px solid #e0e0e0;
@@ -90,7 +99,7 @@ p {
 }
 
 .store-header {
-  background-color: #20d983;
+  background-color: #00AA5B;
   padding: 10px 15px;
   font-weight: bold;
   border-bottom: 1px solid #e0e0e0;
@@ -117,6 +126,10 @@ p {
 
 .item-details {
   flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100px;
 }
 
 .item-details h4 {
@@ -214,6 +227,28 @@ p {
   margin: 0;
 }
 
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 50px 20px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  color: #888;
+  flex-grow: 1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-state a {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    background-color: #fff;
+    cursor: pointer;
+}
+
 /* --- Responsive (Mobile) --- */
 @media (max-width: 800px) {
   .cart-content-wrapper {
@@ -249,3 +284,4 @@ p {
     text-align: left;
   }
 }
+
