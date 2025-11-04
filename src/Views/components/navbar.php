@@ -24,7 +24,7 @@ $balance = 1234001;
 <nav class="navbar">
     <div class="navbar-inner">
         <div class="navbar-left">
-            <a href="/" class="navbar-brand">Nimonspedia</a>
+            <a href="/" class="navbar-brand" id="navbarBrand">Nimonspedia</a>
         </div>
 
         <div class="navbar-center" id="navbarCenter">
