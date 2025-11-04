@@ -16,6 +16,7 @@
     border: 1px solid #eee;
     border-radius: 8px;
     margin-top: 20px;
+    background-color: #FFF;
 }
 
 .profile-section h3 {
@@ -53,7 +54,7 @@
 }
 
 .error-text {
-    color: red;
+	color: #FF4D4F;
     font-size: 0.9em;
     margin-top: 5px;
 }
@@ -133,7 +134,7 @@
 }
 
 .modal-actions > .cancel {
-    background-color: red;
+	background: #FF4D4F;
     width: 3rem;
     color: white;
     transition-property: color, background-color;
@@ -149,7 +150,7 @@
 
 .modal-actions > .accept {
     background-color: #00aa5b;
-    width: auto;  
+    width: auto;
     padding-right: 0.3rem;
     padding-left: 0.3rem;
     color: white;

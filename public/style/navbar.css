@@ -520,3 +520,76 @@ input[type="number"] {
 		justify-content: center;
 	}
 }
+
+.label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.currency {
+    background: #f9fafb;
+    padding: 10px 12px;
+    color: #555;
+    border-right: 1px solid #ddd;
+}
+
+input[type="number"] {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.confirm-btn {
+    background: #00aa5b;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 10px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.confirm-btn:hover {
+    background: #00914f;
+}
+
+.loading-state {
+	flex-direction: column;
+	align-items: center;
+}
+
+.loader-spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #ddd;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}

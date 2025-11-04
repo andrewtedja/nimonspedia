@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
     fetchProfileData();
+    document.getElementById("confirmation-modal").style.display = 'none';
 });
 
-let currentFormType = null; // Menentukan form mana yang dikonfirmasi (info/password)
+let currentFormType = null;
 
-// --- Utility Functions (Asumsi formatRupiah, showToast ada) ---
 
 function formatRupiah(number) {
     return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
@@ -90,7 +90,7 @@ function validatePasswordInput(data) {
 function fetchProfileData() {
     const loading = document.getElementById('profile-loading');
     const content = document.getElementById('profile-content');
-    loading.style.display = 'block';
+    loading.style.display = 'flex';
     content.style.display = 'none';
 
     const xhr = new XMLHttpRequest();
@@ -197,7 +197,7 @@ function processPasswordUpdate() {
         if (xhr.status === 200) {
             showToast('Password berhasil diubah. Anda harus login ulang.', 'success');
             // Opsional: Redirect ke halaman login setelah ganti password
-            setTimeout(() => window.location.href = '/logout', 1500);
+            setTimeout(() => window.location.href = '/login', 1500);
         } else {
             showToast(result.message || 'Gagal mengubah password.', 'error');
             // Tampilkan error khusus jika password lama salah
