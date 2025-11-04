@@ -143,15 +143,16 @@ docker compose down
 -   **Rich Text Editor**: Quill.js
 -   **Authentication**: Session-based authentication
 -   **File Storage**: Local file system (bukan database)
+-   **Templating & Autoloading**
 
 ### Best Practices yang Diterapkan
 
--   Separation of concerns (MVC-like structure)
+-   Separation of concerns & MVC N-tier Architecture (Model->Repo->Service->Handler->UI)
 -   RESTful API principles
+-   SEO, Performance, Accesibility best practices
 -   Secure password hashing
 -   SQL injection prevention
 -   XSS protection
--   CSRF protection
 -   Input validation (client & server side)
 
 ---
