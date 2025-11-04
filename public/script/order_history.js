@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('status-filter').addEventListener('change', () => fetchOrders(1));
     document.getElementById('sort-by').addEventListener('change', () => fetchOrders(1));
+    document.getElementById('detail-modal').style.display = 'none';
 });
 
 // --- State Management ---
@@ -36,7 +37,6 @@ function fetchOrders(page = currentState.page) {
 
     // Tampilkan Loading
     renderLoadingSkeleton(5);
-    document.getElementById('order-list-container').style.display = 'none';
     document.getElementById('order-empty-state').style.display = 'none';
 
     const params = new URLSearchParams();
@@ -49,7 +49,6 @@ function fetchOrders(page = currentState.page) {
     xhr.open('GET', `/api/orders?${params.toString()}`, true);
 
     xhr.onload = function() {
-        document.getElementById('order-loading').style.display = 'none';
 
         if (xhr.status === 200) {
             const data = JSON.parse(xhr.responseText);
@@ -148,7 +147,7 @@ function renderOrderList(orders) {
             </div>
 
             <div class="item-preview-list">
-                <img src="${itemPreview.product.image_path || '/public/images/default.jpg'}" alt="${itemPreview.product.product_name}">
+                <img src="${itemPreview.product.image_path || '/public/assets/placeholder.jpg'}" alt="${itemPreview.product.product_name}" onerror="this.src='/assets/placeholder.jpg'">
                 <div class="item-text-details">
                     ${'<p>'+itemPreview.product.product_name + (order.orderItems.length > 1 ? (' dan ' + (order.orderItems.length - 1) + ' produk lainnya') : '')+'</p>'}
                 </div>
@@ -157,10 +156,10 @@ function renderOrderList(orders) {
             <div class="order-actions">
                 <span class="order-total-price">Total: ${formatRupiah(order.total_price)}</span>
 
-                <button class="btn btn-sm btn-secondary" onclick="openDetailModal(${order.order_id})">Detail</button>
+                <button class="btn btn-sm btn-secondary" aria-label="buka detail" onclick="openDetailModal(${order.order_id})">Detail</button>
 
                 ${isReceivable ?
-                    `<button id="receive-btn-${order.order_id}" class="btn btn-sm btn-success"
+                    `<button id="receive-btn-${order.order_id}" aria-label="Konfirmasi diterima" class="btn btn-sm btn-success"
                         onclick="confirmOrderReceived(${order.order_id}, '${order.delivery_time}')">Konfirmasi Diterima</button>`
                     : ''
                 }
@@ -224,7 +223,7 @@ function openDetailModal(orderId) {
         </div>
 
         <div class="modal-actions">
-            <button class="btn btn-secondary" onclick="closeDetailModal()">Tutup</button>
+            <button class="btn btn-secondary" aria-label="Tutup modal" onclick="closeDetailModal()">Tutup</button>
         </div>
     `;
 
@@ -254,7 +253,7 @@ function renderPagination(metadata) {
     // if (metadata.total_pages <= 1) return;
     const { current_page, total_pages } = metadata;
 
-    controls.innerHTML += `<button onclick="fetchOrders(${current_page - 1})" ${current_page === 1 ? 'disabled' : ''}>&laquo; Sebelumnya</button>`;
+    controls.innerHTML += `<button aria-label="Tombol halaman sebelumnya" onclick="fetchOrders(${current_page - 1})" ${current_page === 1 ? 'disabled' : ''}>&laquo; Sebelumnya</button>`;
 
     for (let i = 1; i <= total_pages; i++) {
         const activeClass = i === current_page ? 'active' : '';
@@ -262,6 +261,6 @@ function renderPagination(metadata) {
     }
 
 
-    controls.innerHTML += `<button onclick="fetchOrders(${current_page + 1})" ${current_page === total_pages ? 'disabled' : ''}>Berikutnya &raquo;</button>`;
+    controls.innerHTML += `<button aria-label="Tombol halaman selanjutnya" onclick="fetchOrders(${current_page + 1})" ${current_page === total_pages ? 'disabled' : ''}>Berikutnya &raquo;</button>`;
 
 }

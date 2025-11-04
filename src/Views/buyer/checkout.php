@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Halaman checkout Nimonspedia">
     <title><?= htmlspecialchars($title ?? 'Buyer - Checkout') ?></title>
     <link rel="stylesheet" href="/style/toast.css">
     <link rel="stylesheet" href="/style/product-detail.css">
