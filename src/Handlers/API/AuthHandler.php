@@ -22,8 +22,9 @@ class AuthHandler extends AbstractAPIHandler
         $email = $request->form("email");
         $password = $request->form("password");
         $isLogin = $this->authService->loginUser($email, $password);
+        $role = $_SESSION['role'];
         if ($isLogin) {
-            $this->json(HTTPStatusCode::Accepted, "berhasil masuk ke nimonspedia");
+            $this->json(HTTPStatusCode::Accepted, "berhasil masuk ke nimonspedia", $role);
         } else {
             $this->json(HTTPStatusCode::BadRequest, "gagal masuk ke nimonspedia");
         }
