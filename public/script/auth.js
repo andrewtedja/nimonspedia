@@ -241,6 +241,60 @@ function validateLogo() {
 	return true;
 }
 
+function redirectLogin() {
+	document.getElementById('loginForm').addEventListener('submit', function (e) {
+	e.preventDefault();
+
+	const form = document.getElementById('loginForm');
+	const formData = new FormData(form);
+
+	const xhr = new XMLHttpRequest();
+	xhr.open('POST', '/api/auth/login', true);
+
+	xhr.onload = function () {
+		if (xhr.readyState === XMLHttpRequest.DONE) {
+		if (xhr.status === 202) {
+			const response = JSON.parse(xhr.responseText);
+			if (response.message === "berhasil masuk ke nimonspedia") {
+			window.location.href = '/';
+			}
+		} else {
+			showToast('Login gagal! Periksa email atau password.', "error");
+		}
+		}
+	};
+
+	xhr.send(formData);
+	});
+}
+
+function redirectregister() {
+	document.getElementById('registerForm').addEventListener('submit', function (e) {
+	e.preventDefault();
+
+	const form = document.getElementById('registerForm');
+	const formData = new FormData(form);
+
+	const xhr = new XMLHttpRequest();
+	xhr.open('POST', '/api/auth/register', true);
+
+	xhr.onload = function () {
+		if (xhr.readyState === XMLHttpRequest.DONE) {
+		if (xhr.status === 202) {
+			const response = JSON.parse(xhr.responseText);
+			if (response.message === "berhasil daftar ke nimonspedia") {
+			window.location.href = '/';
+			}
+		} else {
+			showToast('Daftar gagal!', "error");
+		}
+		}
+	};
+
+	xhr.send(formData);
+	});
+}
+
 function loginValidation() {
 	showPassword();
 
@@ -339,6 +393,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	// Init
 	showSellerForm();
 	registerValidation();
+	redirectregister();
 
 	// Optional live logo validation
 	const logoInput = document.querySelector('input[name="logo"]');

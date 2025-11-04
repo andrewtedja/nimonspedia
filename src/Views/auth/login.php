@@ -57,6 +57,7 @@
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         loginValidation();
+        redirectLogin();
       });
     </script>
   </body>
