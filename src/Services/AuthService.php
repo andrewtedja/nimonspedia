@@ -25,6 +25,17 @@ class AuthService
         if (empty($data['email']) || empty($data['password']) || empty($data['name'])) {
             throw new \InvalidArgumentException("Email, password, dan nama wajib diisi.");
         }
+        if (
+            !strpos($data['email'], '@') ||
+            strpos($data['email'], '@') === strlen($data['email']) - 1 ||
+            strlen($data['password']) < 8 ||
+            !preg_match('/[A-Z]/', $data['password']) ||
+            !preg_match('/[a-z]/', $data['password']) ||
+            !preg_match('/[0-9]/', $data['password']) ||
+            !preg_match('/[\W_]/', $data['password'])
+        ) {
+            throw new \InvalidArgumentException("Email atau password tidak valid.");
+        }
         if ($this->userRepository->findByEmail($data['email'])) {
             throw new \Exception("Email sudah terdaftar. Gunakan email lain.");
         }
