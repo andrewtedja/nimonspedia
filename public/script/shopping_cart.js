@@ -47,6 +47,8 @@ function fetchCartItems() {
 	document.getElementById("cart-loading").style.display = "block";
 	document.getElementById("cart-empty-state").style.display = "none";
 
+	fetchCart();
+
 	const xhr = new XMLHttpRequest();
 	xhr.open("GET", "/api/cart", true);
 
