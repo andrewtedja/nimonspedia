@@ -5,7 +5,7 @@ const app = express();
 
 app.get('/', (req, res) => {
   const data = {
-    status: 'success',
+    success: true,
     message: 'Hello from Express!',
     data: null,
   };
@@ -15,7 +15,7 @@ app.get('/', (req, res) => {
 
 app.get('/health', (req, res) => {
   const data = {
-    status: 'success',
+    success: true,
     message: 'node is OK',
     data: null,
   };
