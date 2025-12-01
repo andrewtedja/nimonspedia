@@ -1,16 +1,104 @@
-# React + Vite
+# Nimonspedia - Client (React SPA)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Direktori ini berisi kode sumber frontend modern Nimonspedia yang dibangun menggunakan **React**, **Vite**, dan **Tailwind CSS**. Frontend ini berkomunikasi dengan dua backend sekaligus: **Legacy PHP** (untuk fitur lama) dan **Node.js** (untuk fitur real-time & admin).
 
-Currently, two official plugins are available:
+## Arsitektur & Desain
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Kami menggunakan **Feature-Based Architecture**. Artinya, kode tidak dikelompokkan berdasarkan *jenis file* (components, hooks, api), melainkan berdasarkan **Fitur Bisnis**.
 
-## React Compiler
+### Struktur Folder
+```
+src/
+├── assets/              # Compiled Assets
+├── components/          # Reusable Component
+│   ├── common/          # Komponen UI Shared (Button, Input, Modal)
+│   └── layout/          # Komponen layout (Navbar)
+├── lib/                 # Konfigurasi Library Core
+│   ├── axios.js         # Instance Axios (Node vs PHP)
+│   └── queryClient.js   # Konfigurasi TanStack Query
+├── features/            # Inti Aplikasi (Fitur Bisnis)
+│   ├── auction/         # Fitur Lelang
+│   ├── chat/            # Fitur Chat
+│   └── health/          # Fitur Health Check
+│       ├── api/         # Definisi API call (Axios)
+│       ├── components/  # Komponen spesifik fitur ini
+│       └── hooks/       # Custom Hooks (React Query)
+├── pages/               # Halaman yang menyatukan berbagai fitur
+├── hooks/               # Global Hooks (useSocket, etc)
+├── index.css            # Global CSS (Tailwind import)
+├── App.jsx              # Routing definition
+└── main.jsx             # Entry Point
+```
+### Key Technologies
+* **State Management**: Menggunakan @tanstack/react-query untuk Server State (data dari API) dan useState/useContext untuk UI State lokal.
+* **HTTP Client**: Menggunakan Axios yang sudah dikonfigurasi di lib/axios.js.
+    * **axiosNode**: Request ke Node.js (Admin/Real-time). Otomatis attach JWT token.
+    * **axiosPhp**: Request ke PHP Legacy. Otomatis include credentials (Cookie Session).
+* **Styling**: Tailwind CSS. Dilarang menggunakan UI Framework berat (MUI, AntD, shadcn, dll).
+* **Real-time**: Socket.io-client via useSocket hook.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Development Guide: Membuat Fitur Baru
+Ikuti langkah ini saat membuat fitur baru agar kode tetap rapi.
 
-## Expanding the ESLint configuration
+1. Buat Folder Fitur
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+    Buat folder src/features/test-feature. Di dalamnya buat subfolder: api, components, hooks.
+
+2. Definisikan API (Data Fetching via axiosNode atau axiosPhp)
+
+    Buat file src/features/test-feature/api/index.js. Fokus hanya pada request HTTP.
+    ```js
+    import { axiosNode } from '@/lib/axios';
+
+    export const getTestStuff = async () => {
+        const { data } = await axiosNode.get('/test');
+        return data;
+    };
+    ```
+3. Buat Hook (React Query)
+
+    Buat file src/features/test-feature/hooks/useTestFeature.js. Fokus pada caching dan state loading.
+    ```js
+    import { useQuery } from '@tanstack/react-query';
+    import { getTestStuff } from '../api';
+
+    export const useTestFeature = () => {
+        return useQuery({
+            queryKey: ['test'],
+            queryFn: getWishlist,
+        });
+    };
+    ```
+
+4. Buat UI Component jika perlu
+
+    Buat komponen di src/features/test-feature/components/TestCard.jsx. Bisa gunakan hook yang sudah dibuat.
+
+    ```js
+    import { useTestFeature } from '../hooks/useTestFeature';
+
+    export const TestCard = () => {
+        const { data, isLoading } = useTestFeature();
+        if (isLoading) return <div>Loading...</div>;
+        return <div>{/* Render data */}</div>;
+    };
+    ```
+
+5. Pasang di Halaman (Page)
+
+    Buat halaman baru di src/pages/TestPage.jsx dan panggil komponen fitur tadi.
+
+6. Daftarkan Route
+
+    Tambahkan route baru di src/App.jsx.
+
+## Cara Menjalankan
+Frontend saat ini dijalankan dengan npm via Docker service untuk Hot-Reloading. Untuk production, akan menggunakan static file.
+
+Jalankan Docker. Pastikan ada `--build` untuk pertama kali atau setelah memasang library baru:
+```sh
+docker compose up --build # untuk awal kali, agar semua deps terinstall
+docker compose up
+```
+
+Buka browser di http://localhost:8080 untuk tes integrasi penuh, atau http://localhost:5173 jika hanya styling UI.
