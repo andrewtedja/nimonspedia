@@ -81,7 +81,10 @@ services:
             - "5432:5432"
         volumes:
             - nimonspedia_data:/var/lib/postgresql/data
-            - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+            - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+            - ./docker/postgres/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+            - ./docker/postgres/init_m2.sql:/docker-entrypoint-initdb.d/03-init_m2.sql
+            - ./docker/postgres/seed_m2.sql:/docker-entrypoint-initdb.d/04-seed_m2.sql
         networks:
             - nimonspedia_net
 
