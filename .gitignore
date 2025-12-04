@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 .idea/
 .vscode/
 public/images/
@@ -7,3 +9,17 @@ public/uploads/
 Thumbs.db
 ehthumbs.db
 .sass-cache/
+temp/
+
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+dist/
+build/
+out/
+
+logs/
+*.log
