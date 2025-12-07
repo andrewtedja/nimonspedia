@@ -135,3 +135,20 @@ SELECT user_id, TRUE, TRUE, TRUE
 FROM user_
 WHERE role IN ('BUYER', 'SELLER')
 ON CONFLICT (user_id) DO NOTHING;
+
+-- Initialize global feature flags (all enabled by default)
+INSERT INTO user_feature_access (user_id, feature_name, is_enabled, reason) VALUES
+(NULL, 'checkout_enabled', TRUE, 'System default'),
+(NULL, 'chat_enabled', TRUE, 'System default'),
+(NULL, 'auction_enabled', TRUE, 'System default')
+ON CONFLICT DO NOTHING;
+
+-- Initialize user feature flags for all existing users
+INSERT INTO user_feature_access (user_id, feature_name, is_enabled)
+SELECT u.user_id, f.feature_name, TRUE
+FROM user_ u
+CROSS JOIN (
+    VALUES ('checkout_enabled'), ('chat_enabled'), ('auction_enabled')
+) AS f(feature_name)
+WHERE u.role IN ('BUYER', 'SELLER')
+ON CONFLICT (user_id, feature_name) DO NOTHING;
