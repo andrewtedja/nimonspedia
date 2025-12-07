@@ -13,6 +13,8 @@ export const login = async (email, password) => {
 		throw new Error("Invalid email or password");
 	}
 
+	const isPasswordValid = await bcrypt.compare(password, admin.password);
+
 	if (!isPasswordValid) {
 		throw new Error("Invalid email or password");
 	}
