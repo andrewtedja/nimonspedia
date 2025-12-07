@@ -62,3 +62,34 @@ export const getAdminById = async (userId) => {
 		role: admin.role,
 	};
 };
+
+/**
+ * Get all users with search and pagination
+ */
+export const getAllUsers = async (search = "", page = 1, limit = 10) => {
+	// Validate and sanitize params
+	const validPage = Math.max(1, parseInt(page) || 1);
+	const validLimit = Math.min(100, Math.max(1, parseInt(limit) || 10));
+	const validSearch = search ? search.trim() : "";
+
+	const { users, total } = await adminRepository.getAllUsers(
+		validSearch,
+		validPage,
+		validLimit
+	);
+
+	// Calculate pagination metadata
+	const totalPages = Math.ceil(total / validLimit);
+
+	return {
+		users,
+		pagination: {
+			page: validPage,
+			limit: validLimit,
+			total,
+			totalPages,
+			hasNext: validPage < totalPages,
+			hasPrev: validPage > 1,
+		},
+	};
+};

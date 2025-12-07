@@ -76,3 +76,26 @@ export const logout = async (req, res) => {
 		message: "Logout successful",
 	});
 };
+
+/**
+ * GET /api/node/admin/users
+ * Get all users with search and pagination (protected route)
+ */
+export const getAllUsers = async (req, res) => {
+	try {
+		const { search = "", page = 1, limit = 10 } = req.query;
+
+		const result = await adminService.getAllUsers(search, page, limit);
+
+		return res.status(200).json({
+			success: true,
+			data: result,
+		});
+	} catch (error) {
+		console.error("Get users error:", error);
+		return res.status(500).json({
+			success: false,
+			message: "Internal server error",
+		});
+	}
+};

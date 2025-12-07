@@ -33,3 +33,46 @@ export const findAdminById = async (userId) => {
 		throw new Error(`Database error: ${error.message}`);
 	}
 };
+
+/**
+ * Get all users with search and pagination
+ */
+export const getAllUsers = async (search = "", page = 1, limit = 10) => {
+	try {
+		const offset = (page - 1) * limit;
+
+		// SEARCH
+		const searchCondition = search
+			? `WHERE (name ILIKE $1 OR email ILIKE $1)`
+			: "";
+		const searchParam = search ? `%${search}%` : null;
+
+		// Total Count
+		const countQuery = `
+			SELECT COUNT(*) as total
+			FROM user_
+			${searchCondition}
+		`;
+		const countResult = search
+			? await db.one(countQuery, [searchParam])
+			: await db.one(countQuery);
+		const total = parseInt(countResult.total);
+
+		// GET Paginated Users
+		const usersQuery = `
+			SELECT user_id, email, name, role, balance, created_at
+			FROM user_
+			${searchCondition}
+			ORDER BY created_at DESC
+			LIMIT $${search ? 2 : 1} OFFSET $${search ? 3 : 2}
+		`;
+
+		const users = search
+			? await db.manyOrNone(usersQuery, [searchParam, limit, offset])
+			: await db.manyOrNone(usersQuery, [limit, offset]);
+
+		return { users, total };
+	} catch (error) {
+		throw new Error(`Database error: ${error.message}`);
+	}
+};

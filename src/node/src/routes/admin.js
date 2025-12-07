@@ -10,6 +10,7 @@ router.post("/login", adminController.login);
 //Protected
 // (path, middleware..., handler)
 router.get("/me", authAdmin, adminController.getMe);
+router.get("/users", authAdmin, adminController.getAllUsers);
 router.post("/logout", authAdmin);
 
 export default router;

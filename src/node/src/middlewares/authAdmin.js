@@ -25,7 +25,6 @@ export const authAdmin = async (req, res, next) => {
 			});
 		}
 
-		// Attach admin info to request object for use in route handlers
 		req.admin = {
 			user_id: decoded.user_id,
 			email: decoded.email,
@@ -33,10 +32,9 @@ export const authAdmin = async (req, res, next) => {
 			name: decoded.name,
 		};
 
-		// continue to actual route handler
 		next();
 	} catch (error) {
-		// Token expired, invalid signature, or malformed
+		// Token expired or invalid sign
 		if (error.name === "TokenExpiredError") {
 			return res.status(401).json({
 				success: false,
