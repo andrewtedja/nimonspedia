@@ -28,7 +28,7 @@ export const login = async (req, res) => {
 	} catch (error) {
 		// Check if it's a validation error (wrong credentials)
 		if (error.message === "Invalid email or password") {
-			return res.status(401).json({
+			return res.status(400).json({
 				success: false,
 				message: error.message,
 			});

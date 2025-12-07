@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAdminAuth } from "@/contexts/AdminAuthContext";
+import { axiosNode } from "../../lib/axios";
 
 export default function AdminLoginPage() {
 	const [email, setEmail] = useState("");
@@ -18,24 +19,28 @@ export default function AdminLoginPage() {
 		setLoading(true);
 
 		try {
-			const response = await fetch("/api/node/admin/login", {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({ email, password }),
+			const response = await axiosNode.post("/admin/login", {
+				email,
+				password,
 			});
 
-			const data = await response.json();
+			const data = response.data;
 
-			if (!response.ok) {
-				throw new Error(data.message || "Login failed");
-			}
-
+			// Backend returns {success: true, data: {token, user}}
 			login(data.data.token, data.data.user);
 			navigate("/admin/dashboard");
 		} catch (err) {
-			setError(err.message);
+			setEmail("");
+			setPassword("");
+			if (err.response?.data?.message) {
+				setError(err.response.data.message);
+			} else if (err.response?.status === 502) {
+				setError("Server is currently unavailable. Please try again later.");
+			} else if (err.response?.status === 500) {
+				setError("An error occurred on the server. Please try again.");
+			} else {
+				setError("Unable to connect to server. Please check your connection.");
+			}
 		} finally {
 			setLoading(false);
 		}

@@ -8,14 +8,22 @@ export const AdminAuthProvider = ({ children }) => {
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
-		const storedToken = localStorage.getItem("admin_token");
-		const storedAdmin = localStorage.getItem("admin_user");
+		try {
+			const storedToken = localStorage.getItem("admin_token");
+			const storedAdmin = localStorage.getItem("admin_user");
 
-		if (storedToken && storedAdmin) {
-			setToken(storedToken);
-			setAdmin(JSON.parse(storedAdmin));
+			if (storedToken && storedAdmin) {
+				setToken(storedToken);
+				setAdmin(JSON.parse(storedAdmin));
+			}
+		} catch (error) {
+			console.error("Failed to parse stored admin data:", error);
+			// Clear invalid data
+			localStorage.removeItem("admin_token");
+			localStorage.removeItem("admin_user");
+		} finally {
+			setLoading(false);
 		}
-		setLoading(false);
 	}, []);
 
 	const login = (token, user) => {
