@@ -37,7 +37,12 @@ export const findAdminById = async (userId) => {
 /**
  * Get all users with search and pagination
  */
-export const getAllUsers = async (search = "", role = "", page = 1, limit = 10) => {
+export const getAllUsers = async (
+	search = "",
+	role = "",
+	page = 1,
+	limit = 10
+) => {
 	try {
 		const offset = (page - 1) * limit;
 		const params = [];
@@ -45,7 +50,9 @@ export const getAllUsers = async (search = "", role = "", page = 1, limit = 10) 
 
 		if (search) {
 			params.push(`%${search}%`);
-			conditions.push(`(name ILIKE $${params.length} OR email ILIKE $${params.length})`);
+			conditions.push(
+				`(name ILIKE $${params.length} OR email ILIKE $${params.length})`
+			);
 		}
 
 		if (role) {
@@ -53,7 +60,8 @@ export const getAllUsers = async (search = "", role = "", page = 1, limit = 10) 
 			conditions.push(`role = $${params.length}`);
 		}
 
-		const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+		const whereClause =
+			conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
 
 		const countQuery = `SELECT COUNT(*) as total FROM user_ ${whereClause}`;
 		const countResult = await db.one(countQuery, params);
@@ -119,14 +127,16 @@ export const updateUserFeatureFlags = async (userId, flags) => {
 };
 
 /**
- * Get all global feature flags (user_id IS NULL)
+ * Get global feature flags
  */
 export const getGlobalFeatureFlags = async () => {
 	try {
 		const flags = await db.manyOrNone(
-			`SELECT feature_name, is_enabled, reason, updated_at
+			`SELECT DISTINCT feature_name,
+			        bool_and(is_enabled) as is_enabled,
+			        MAX(updated_at) as updated_at
 			 FROM user_feature_access
-			 WHERE user_id IS NULL
+			 GROUP BY feature_name
 			 ORDER BY feature_name`
 		);
 		return flags;
@@ -136,14 +146,14 @@ export const getGlobalFeatureFlags = async () => {
 };
 
 /**
- * Update global feature flag (user_id IS NULL)
+ * Update global feature flag for all users
  */
 export const updateGlobalFeatureFlag = async (featureName, isEnabled) => {
 	try {
 		const result = await db.result(
 			`UPDATE user_feature_access
 			 SET is_enabled = $2, updated_at = NOW()
-			 WHERE user_id IS NULL AND feature_name = $1`,
+			 WHERE feature_name = $1`,
 			[featureName, isEnabled]
 		);
 

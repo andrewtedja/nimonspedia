@@ -131,7 +131,7 @@ export const getUserFeatureFlags = async (req, res) => {
 };
 
 /**
- * PATCH /api/node/admin/users/:id/flags
+ * PUT /api/node/admin/users/:id/flags
  * Update user feature flags (protected route)
  */
 export const updateUserFeatureFlags = async (req, res) => {

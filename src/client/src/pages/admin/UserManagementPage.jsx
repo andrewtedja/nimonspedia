@@ -12,7 +12,7 @@ export default function UserManagementPage() {
 	const [page, setPage] = useState(1);
 	const [selectedUser, setSelectedUser] = useState(null);
 	const [isModalOpen, setIsModalOpen] = useState(false);
-	const limit = 10;
+	const limit = 8;
 
 	useEffect(() => {
 		const timer = setTimeout(() => {

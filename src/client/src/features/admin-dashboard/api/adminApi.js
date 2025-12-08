@@ -12,7 +12,19 @@ export const adminApi = {
 	},
 
 	updatedUserFlags: async (userId, flags) => {
-		const res = await axiosNode.post(`admin/users/${userId}/flags`, { flags });
+		const res = await axiosNode.put(`admin/users/${userId}/flags`, { flags });
+		return res.data.data;
+	},
+
+	getGlobalFlags: async () => {
+		const res = await axiosNode.get("/admin/global-flags");
+		return res.data.data;
+	},
+
+	updateGlobalFlag: async (featureName, isEnabled) => {
+		const res = await axiosNode.patch(`/admin/global-flags/${featureName}`, {
+			is_enabled: isEnabled,
+		});
 		return res.data.data;
 	},
 };
