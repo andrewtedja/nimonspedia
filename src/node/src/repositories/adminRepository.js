@@ -37,41 +37,119 @@ export const findAdminById = async (userId) => {
 /**
  * Get all users with search and pagination
  */
-export const getAllUsers = async (search = "", page = 1, limit = 10) => {
+export const getAllUsers = async (search = "", role = "", page = 1, limit = 10) => {
 	try {
 		const offset = (page - 1) * limit;
+		const params = [];
+		const conditions = [];
 
-		// SEARCH
-		const searchCondition = search
-			? `WHERE (name ILIKE $1 OR email ILIKE $1)`
-			: "";
-		const searchParam = search ? `%${search}%` : null;
+		if (search) {
+			params.push(`%${search}%`);
+			conditions.push(`(name ILIKE $${params.length} OR email ILIKE $${params.length})`);
+		}
 
-		// Total Count
-		const countQuery = `
-			SELECT COUNT(*) as total
-			FROM user_
-			${searchCondition}
-		`;
-		const countResult = search
-			? await db.one(countQuery, [searchParam])
-			: await db.one(countQuery);
+		if (role) {
+			params.push(role);
+			conditions.push(`role = $${params.length}`);
+		}
+
+		const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
+		const countQuery = `SELECT COUNT(*) as total FROM user_ ${whereClause}`;
+		const countResult = await db.one(countQuery, params);
 		const total = parseInt(countResult.total);
 
-		// GET Paginated Users
+		params.push(limit);
+		params.push(offset);
+
 		const usersQuery = `
 			SELECT user_id, email, name, role, balance, created_at
 			FROM user_
-			${searchCondition}
+			${whereClause}
 			ORDER BY created_at DESC
-			LIMIT $${search ? 2 : 1} OFFSET $${search ? 3 : 2}
+			LIMIT $${params.length - 1} OFFSET $${params.length}
 		`;
 
-		const users = search
-			? await db.manyOrNone(usersQuery, [searchParam, limit, offset])
-			: await db.manyOrNone(usersQuery, [limit, offset]);
+		const users = await db.manyOrNone(usersQuery, params);
 
 		return { users, total };
+	} catch (error) {
+		throw new Error(`Database error: ${error.message}`);
+	}
+};
+
+/**
+ * Get user feature flags by user ID
+ */
+export const getUserFeatureFlags = async (userId) => {
+	try {
+		const flags = await db.manyOrNone(
+			`SELECT feature_name, is_enabled, reason, updated_at
+			 FROM user_feature_access
+			 WHERE user_id = $1
+			 ORDER BY feature_name`,
+			[userId]
+		);
+		return flags;
+	} catch (error) {
+		throw new Error(`Database error: ${error.message}`);
+	}
+};
+
+/**
+ * Update user feature flags
+ */
+export const updateUserFeatureFlags = async (userId, flags) => {
+	try {
+		const updates = [];
+		for (const flag of flags) {
+			const result = await db.none(
+				`INSERT INTO user_feature_access (user_id, feature_name, is_enabled, reason, updated_at)
+				 VALUES ($1, $2, $3, $4, NOW())
+				 ON CONFLICT (user_id, feature_name)
+				 DO UPDATE SET is_enabled = $3, reason = $4, updated_at = NOW()`,
+				[userId, flag.feature_name, flag.is_enabled, flag.reason || null]
+			);
+			updates.push(result);
+		}
+		return updates;
+	} catch (error) {
+		throw new Error(`Database error: ${error.message}`);
+	}
+};
+
+/**
+ * Get all global feature flags (user_id IS NULL)
+ */
+export const getGlobalFeatureFlags = async () => {
+	try {
+		const flags = await db.manyOrNone(
+			`SELECT feature_name, is_enabled, reason, updated_at
+			 FROM user_feature_access
+			 WHERE user_id IS NULL
+			 ORDER BY feature_name`
+		);
+		return flags;
+	} catch (error) {
+		throw new Error(`Database error: ${error.message}`);
+	}
+};
+
+/**
+ * Update global feature flag (user_id IS NULL)
+ */
+export const updateGlobalFeatureFlag = async (featureName, isEnabled) => {
+	try {
+		const result = await db.result(
+			`UPDATE user_feature_access
+			 SET is_enabled = $2, updated_at = NOW()
+			 WHERE user_id IS NULL AND feature_name = $1`,
+			[featureName, isEnabled]
+		);
+
+		if (result.rowCount === 0) {
+			throw new Error(`Feature flag '${featureName}' not found`);
+		}
 	} catch (error) {
 		throw new Error(`Database error: ${error.message}`);
 	}

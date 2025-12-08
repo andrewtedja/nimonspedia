@@ -26,7 +26,7 @@ export default function AdminLoginPage() {
 
 			const data = response.data;
 
-			// Backend returns {success: true, data: {token, user}}
+			// be return {success: true, data: {token, user}}
 			login(data.data.token, data.data.user);
 			navigate("/admin/dashboard");
 		} catch (err) {

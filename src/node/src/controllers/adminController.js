@@ -83,9 +83,9 @@ export const logout = async (req, res) => {
  */
 export const getAllUsers = async (req, res) => {
 	try {
-		const { search = "", page = 1, limit = 10 } = req.query;
+		const { search = "", role = "", page = 1, limit = 10 } = req.query;
 
-		const result = await adminService.getAllUsers(search, page, limit);
+		const result = await adminService.getAllUsers(search, role, page, limit);
 
 		return res.status(200).json({
 			success: true,
@@ -93,6 +93,147 @@ export const getAllUsers = async (req, res) => {
 		});
 	} catch (error) {
 		console.error("Get users error:", error);
+		return res.status(500).json({
+			success: false,
+			message: "Internal server error",
+		});
+	}
+};
+
+/**
+ * GET /api/node/admin/users/:id/flags
+ * Get user feature flags (protected route)
+ */
+export const getUserFeatureFlags = async (req, res) => {
+	try {
+		const userId = parseInt(req.params.id);
+
+		if (!userId || isNaN(userId)) {
+			return res.status(400).json({
+				success: false,
+				message: "Invalid user ID",
+			});
+		}
+
+		const flags = await adminService.getUserFeatureFlags(userId);
+
+		return res.status(200).json({
+			success: true,
+			data: flags,
+		});
+	} catch (error) {
+		console.error("Get user flags error:", error);
+		return res.status(500).json({
+			success: false,
+			message: "Internal server error",
+		});
+	}
+};
+
+/**
+ * PATCH /api/node/admin/users/:id/flags
+ * Update user feature flags (protected route)
+ */
+export const updateUserFeatureFlags = async (req, res) => {
+	try {
+		const userId = parseInt(req.params.id);
+		const { flags } = req.body;
+
+		if (!userId || isNaN(userId)) {
+			return res.status(400).json({
+				success: false,
+				message: "Invalid user ID",
+			});
+		}
+
+		if (!Array.isArray(flags) || flags.length === 0) {
+			return res.status(400).json({
+				success: false,
+				message: "Flags must be a non-empty array",
+			});
+		}
+
+		const updatedFlags = await adminService.updateUserFeatureFlags(userId, flags);
+
+		return res.status(200).json({
+			success: true,
+			message: "User feature flags updated successfully",
+			data: updatedFlags,
+		});
+	} catch (error) {
+		console.error("Update user flags error:", error);
+
+		if (error.message.includes("Invalid feature name") ||
+		    error.message.includes("must be a boolean") ||
+		    error.message.includes("Reason must be")) {
+			return res.status(400).json({
+				success: false,
+				message: error.message,
+			});
+		}
+
+		return res.status(500).json({
+			success: false,
+			message: "Internal server error",
+		});
+	}
+};
+
+/**
+ * GET /api/node/admin/global-flags
+ * Get global feature flags (protected route)
+ */
+export const getGlobalFeatureFlags = async (req, res) => {
+	try {
+		const flags = await adminService.getGlobalFeatureFlags();
+
+		return res.status(200).json({
+			success: true,
+			data: flags,
+		});
+	} catch (error) {
+		console.error("Get global flags error:", error);
+		return res.status(500).json({
+			success: false,
+			message: "Internal server error",
+		});
+	}
+};
+
+/**
+ * PATCH /api/node/admin/global-flags/:featureName
+ * Update global feature flag (protected route)
+ */
+export const updateGlobalFeatureFlag = async (req, res) => {
+	try {
+		const { featureName } = req.params;
+		const { is_enabled } = req.body;
+
+		if (typeof is_enabled !== 'boolean') {
+			return res.status(400).json({
+				success: false,
+				message: "is_enabled must be a boolean",
+			});
+		}
+
+		const updatedFlags = await adminService.updateGlobalFeatureFlag(featureName, is_enabled);
+
+		return res.status(200).json({
+			success: true,
+			message: "Global feature flag updated successfully",
+			data: updatedFlags,
+		});
+	} catch (error) {
+		console.error("Update global flag error:", error);
+
+		if (error.message.includes("Invalid feature name") ||
+		    error.message.includes("must be a boolean")) {
+			return res.status(400).json({
+				success: false,
+				message: error.message,
+			});
+		}
+
 		return res.status(500).json({
 			success: false,
 			message: "Internal server error",

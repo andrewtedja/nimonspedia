@@ -1,15 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
 @import "tailwindcss";
 
 @theme {
-    --color-gray:   color(display-p3 0.8797 0.8796 0.8794);
-    --color-green:  color(display-p3 0.1827 0.4400 0.1195);
-    --color-lime:   color(display-p3 0.75 0.98 0.31);
-    --color-yellow: color(display-p3 0.9686 0.9072 0.1591);
-    --color-purple: color(display-p3 0.1369 0.0250 0.3798);
+	--color-gray: color(display-p3 0.8797 0.8796 0.8794);
+	--color-green: color(display-p3 0.1827 0.44 0.1195);
+	--color-lime: color(display-p3 0.75 0.98 0.31);
+	--color-yellow: color(display-p3 0.9686 0.9072 0.1591);
+	--color-purple: color(display-p3 0.1369 0.025 0.3798);
 }
 
 html {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 600;
+	font-family: "Nunito", sans-serif;
+	font-weight: 600;
+}
+.table-th {
+	@apply px-6 py-4 text-left text-xs font-bold text-neutral-600 uppercase tracking-wide;
+}
+button {
+	cursor: pointer;
 }

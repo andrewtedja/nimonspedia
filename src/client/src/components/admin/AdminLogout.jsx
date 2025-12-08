@@ -18,7 +18,7 @@ const AdminLogoutButton = () => {
 		<div className="flex items-center">
 			<button
 				onClick={handleLogout}
-				className="bg-red-600/90 cursor-pointer text-white px-4 py-2 rounded-xl shadow-sm hover:bg-red-500 hover:shadow-md active:scale-95 transition-all duration-200"
+				className="bg-red-slate-50 border-black border w-full cursor-pointer text-black hover:text-red-400 hover:border-red-400 px-4 py-2 rounded-md  active:scale-95 transition-all"
 			>
 				Logout
 			</button>
