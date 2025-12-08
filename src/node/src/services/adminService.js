@@ -66,7 +66,12 @@ export const getAdminById = async (userId) => {
 /**
  * Get all users with search and pagination
  */
-export const getAllUsers = async (search = "", role = "", page = 1, limit = 10) => {
+export const getAllUsers = async (
+	search = "",
+	role = "",
+	page = 1,
+	limit = 10
+) => {
 	const validPage = Math.max(1, parseInt(page) || 1);
 	const validLimit = Math.min(100, Math.max(1, parseInt(limit) || 10));
 	const validSearch = search ? search.trim() : "";
@@ -106,19 +111,15 @@ export const getUserFeatureFlags = async (userId) => {
  * Update user feature flags
  */
 export const updateUserFeatureFlags = async (userId, flags) => {
-	const validFlags = ['checkout_enabled', 'chat_enabled', 'auction_enabled'];
+	const validFlags = ["checkout_enabled", "chat_enabled", "auction_enabled"];
 
 	for (const flag of flags) {
 		if (!validFlags.includes(flag.feature_name)) {
 			throw new Error(`Invalid feature name: ${flag.feature_name}`);
 		}
 
-		if (typeof flag.is_enabled !== 'boolean') {
+		if (typeof flag.is_enabled !== "boolean") {
 			throw new Error(`is_enabled must be a boolean for ${flag.feature_name}`);
-		}
-
-		if (flag.is_enabled === false && (!flag.reason || flag.reason.trim().length < 10)) {
-			throw new Error(`Reason must be at least 10 characters when disabling ${flag.feature_name}`);
 		}
 	}
 
@@ -140,14 +141,14 @@ export const getGlobalFeatureFlags = async () => {
  * Update global feature flag
  */
 export const updateGlobalFeatureFlag = async (featureName, isEnabled) => {
-	const validFlags = ['checkout_enabled', 'chat_enabled', 'auction_enabled'];
+	const validFlags = ["checkout_enabled", "chat_enabled", "auction_enabled"];
 
 	if (!validFlags.includes(featureName)) {
 		throw new Error(`Invalid feature name: ${featureName}`);
 	}
 
-	if (typeof isEnabled !== 'boolean') {
-		throw new Error('is_enabled must be a boolean');
+	if (typeof isEnabled !== "boolean") {
+		throw new Error("is_enabled must be a boolean");
 	}
 
 	await adminRepository.updateGlobalFeatureFlag(featureName, isEnabled);

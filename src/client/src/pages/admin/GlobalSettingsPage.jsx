@@ -3,16 +3,29 @@ import {
 	useGlobalFlags,
 	useUpdateGlobalFlag,
 } from "@/features/admin/hooks/useGlobalFlags";
+import Toast from "@/components/ui/Toast";
+import { useToast } from "@/hooks/useToast";
 
 export default function GlobalSettingsPage() {
 	const { data: flags, isLoading } = useGlobalFlags();
 	const updateMutation = useUpdateGlobalFlag();
+	const { toast, showToast, hideToast } = useToast();
 
 	const handleToggle = (featureName, currentValue) => {
-		updateMutation.mutate({
-			featureName,
-			isEnabled: !currentValue,
-		});
+		updateMutation.mutate(
+			{
+				featureName,
+				isEnabled: !currentValue,
+			},
+			{
+				onSuccess: () => {
+					showToast("Feature flag updated successfully");
+				},
+				onError: (error) => {
+					showToast(error.message || "Failed to update feature flag", "error");
+				},
+			}
+		);
 	};
 
 	const getFlagDisplay = (featureName) => {
@@ -74,6 +87,9 @@ export default function GlobalSettingsPage() {
 					</div>
 				</div>
 			</div>
+			{toast && (
+				<Toast message={toast.message} type={toast.type} onClose={hideToast} />
+			)}
 		</AdminLayout>
 	);
 }

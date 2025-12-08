@@ -60,7 +60,9 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 				reason: data.enabled ? null : data.reason,
 			}));
 
-			await axiosNode.post(`/admin/users/${user.user_id}/flags`, { flags: flagsArray });
+			await axiosNode.put(`/admin/users/${user.user_id}/flags`, {
+				flags: flagsArray,
+			});
 			if (onSuccess) onSuccess();
 			onClose();
 		} catch (err) {
@@ -82,7 +84,12 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 						<h2 className="text-xl font-bold">Manage Feature Flags</h2>
 						<p className="text-sm text-slate-500">User: {user?.name}</p>
 					</div>
-					<button onClick={onClose} className="text-2xl hover:bg-slate-100 rounded px-2">×</button>
+					<button
+						onClick={onClose}
+						className="text-2xl hover:bg-slate-100 rounded px-2"
+					>
+						×
+					</button>
 				</div>
 
 				<form onSubmit={save} className="p-6">
@@ -94,13 +101,24 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 
 					<div className="space-y-4">
 						{Object.entries(flags).map(([name, data]) => (
-							<div key={name} className={`p-4 border rounded ${!data.enabled ? "bg-red-50" : ""}`}>
+							<div
+								key={name}
+								className={`p-4 border rounded ${
+									!data.enabled ? "bg-black text-white" : ""
+								}`}
+							>
 								<div className="flex items-center justify-between mb-3">
-									<span className="font-semibold capitalize">{name.replace("_enabled", "")}</span>
+									<span className="font-semibold capitalize">
+										{name.replace("_enabled", "")}
+									</span>
 									<button
 										type="button"
 										onClick={() => toggle(name)}
-										className={`h-6 w-11 rounded-full flex items-center ${data.enabled ? "bg-green-500 justify-end" : "bg-slate-300 justify-start"}`}
+										className={`h-6 w-11 rounded-full flex items-center ${
+											data.enabled
+												? "bg-green-500 justify-end"
+												: "bg-slate-300 justify-start"
+										}`}
 									>
 										<span className="h-4 w-4 rounded-full bg-white mx-1" />
 									</button>
@@ -112,7 +130,7 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 										onChange={(e) => updateReason(name, e.target.value)}
 										placeholder="Reason for disabling..."
 										rows={2}
-										className="w-full px-3 py-2 text-sm border rounded focus:outline-none focus:border-green-500"
+										className="w-full px-3 py-2 text-sm border rounded focus:outline-none "
 									/>
 								)}
 							</div>
@@ -120,10 +138,19 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 					</div>
 
 					<div className="mt-6 flex gap-3">
-						<button type="button" onClick={onClose} disabled={loading} className="flex-1 px-4 py-2 border rounded hover:bg-slate-100">
+						<button
+							type="button"
+							onClick={onClose}
+							disabled={loading}
+							className="flex-1 px-4 py-2 border rounded hover:bg-slate-100"
+						>
 							Cancel
 						</button>
-						<button type="submit" disabled={loading} className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded">
+						<button
+							type="submit"
+							disabled={loading}
+							className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
+						>
 							{loading ? "Saving..." : "Save"}
 						</button>
 					</div>

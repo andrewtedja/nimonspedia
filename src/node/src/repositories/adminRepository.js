@@ -88,13 +88,20 @@ export const getAllUsers = async (
 
 /**
  * Get user feature flags by user ID
+ * Returns user-specific flags if exist, otherwise falls back to global flags
  */
 export const getUserFeatureFlags = async (userId) => {
 	try {
 		const flags = await db.manyOrNone(
-			`SELECT feature_name, is_enabled, reason, updated_at
-			 FROM user_feature_access
-			 WHERE user_id = $1
+			`SELECT
+				COALESCE(u.feature_name, g.feature_name) as feature_name,
+				COALESCE(u.is_enabled, g.is_enabled) as is_enabled,
+				u.reason,
+				COALESCE(u.updated_at, g.updated_at) as updated_at
+			 FROM user_feature_access g
+			 LEFT JOIN user_feature_access u
+			   ON g.feature_name = u.feature_name AND u.user_id = $1
+			 WHERE g.user_id IS NULL
 			 ORDER BY feature_name`,
 			[userId]
 		);
@@ -127,16 +134,14 @@ export const updateUserFeatureFlags = async (userId, flags) => {
 };
 
 /**
- * Get global feature flags
+ * Get global feature flags (user_id IS NULL)
  */
 export const getGlobalFeatureFlags = async () => {
 	try {
 		const flags = await db.manyOrNone(
-			`SELECT DISTINCT feature_name,
-			        bool_and(is_enabled) as is_enabled,
-			        MAX(updated_at) as updated_at
+			`SELECT feature_name, is_enabled, reason, updated_at
 			 FROM user_feature_access
-			 GROUP BY feature_name
+			 WHERE user_id IS NULL
 			 ORDER BY feature_name`
 		);
 		return flags;
@@ -146,14 +151,14 @@ export const getGlobalFeatureFlags = async () => {
 };
 
 /**
- * Update global feature flag for all users
+ * Update global feature flag (user_id IS NULL only)
  */
 export const updateGlobalFeatureFlag = async (featureName, isEnabled) => {
 	try {
 		const result = await db.result(
 			`UPDATE user_feature_access
 			 SET is_enabled = $2, updated_at = NOW()
-			 WHERE feature_name = $1`,
+			 WHERE user_id IS NULL AND feature_name = $1`,
 			[featureName, isEnabled]
 		);
 
