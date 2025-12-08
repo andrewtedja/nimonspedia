@@ -42,3 +42,36 @@ export const requirePhpSession = async (req, res, next) => {
         res.status(500).json({ status: 'error', message: 'Internal Server Error' });
     }
 };
+
+export const verifyPhpSession = async (socket, next) => {
+    try {
+
+        const sessionId = socket.request.cookies.PHPSESSID;
+
+        if (!sessionId) {
+            return next(new Error('Authentication error: No session cookie'));
+        }
+
+        const key = `PHPREDIS_SESSION:${sessionId}`;
+        const rawSessionData = await redisClient.get(key);
+
+        if (!rawSessionData) {
+            return next(new Error('Authentication error: Session expired or invalid'));
+        }
+
+        const sessionData = unserialize(rawSessionData);
+
+        socket.user = {
+            id: sessionData.user_id,
+            role: sessionData.role
+        };
+
+        console.log(`Socket Auth Success: User ${socket.user.id} (${socket.user.role})`);
+
+        next();
+
+    } catch (error) {
+        console.error('Socket Auth Error:', error);
+        next(new Error('Internal Server Error'));
+    }
+};

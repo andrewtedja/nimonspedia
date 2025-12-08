@@ -1,16 +1,18 @@
 import { Server } from 'socket.io';
 import { registerDummyHandler } from './handlers/dummyHandler.js';
+import { socketCookieParser } from '../middlewares/socketCookieParser.js';
 
 export const initSocket = (httpServer) => {
     const io = new Server(httpServer, {
         cors: {
-            origin: "*",
-            methods: ["GET", "POST"]
+            origin: "http://localhost:8080",
+            methods: ["GET", "POST"],
+            credentials: true
         },
         path: '/socket.io'
     });
 
-    // io.use(verifyPhpSession);
+    io.use(socketCookieParser());
 
     io.on('connection', (socket) => {
         console.log(`User connected: ${socket.id}`);
