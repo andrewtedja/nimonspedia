@@ -29,6 +29,14 @@ services:
     networks:
       - nimonspedia_net
 
+  redis:
+    image: redis:alpine
+    container_name: nimonspedia_redis
+    ports:
+        - "6379:6379"
+    networks:
+        - nimonspedia_net
+
   php:
     container_name: nimonspedia_php
     build:
@@ -40,6 +48,7 @@ services:
       - ./public:/var/www/html/public
       - ./src/php:/var/www/html/src
       - ./config:/var/www/html/config
+      - ./docker/php/conf.d/redis-session.ini:/usr/local/etc/php/conf.d/redis-session.ini
     networks:
       - nimonspedia_net
     environment:
@@ -48,6 +57,10 @@ services:
       DB_DATABASE: ${DB_DATABASE}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+        - redis
 
   node:
     build:
@@ -66,11 +79,14 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
-    command: npm run dev
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    command: sh -c "npm install && npm run dev"
     networks:
       - nimonspedia_net
     depends_on:
       - postgres
+      - redis
 
   postgres:
     image: postgres:15-alpine
@@ -89,6 +105,7 @@ services:
       - ./docker/postgres/seed_m2.sql:/docker-entrypoint-initdb.d/04-seed_m2.sql
     networks:
       - nimonspedia_net
+
 
 networks:
   nimonspedia_net:

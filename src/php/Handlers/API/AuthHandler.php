@@ -23,6 +23,7 @@ class AuthHandler extends AbstractAPIHandler
         $password = $request->form("password");
         $isLogin = $this->authService->loginUser($email, $password);
         $role = $_SESSION['role'];
+        session_regenerate_id(true);
         if ($isLogin) {
             $this->json(HTTPStatusCode::Accepted, "berhasil masuk ke nimonspedia", $role);
         } else {
@@ -42,8 +43,8 @@ class AuthHandler extends AbstractAPIHandler
             'store-description' => $request->form('store-description') ?? null,
         ];
 
-     
-        // Logo upload 
+
+        // Logo upload
         if (isset($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
             $file = $_FILES['logo'];
             $ext = pathinfo($file['name'], PATHINFO_EXTENSION);
@@ -79,6 +80,7 @@ class AuthHandler extends AbstractAPIHandler
             $_SESSION["login"] = true;
             $_SESSION["name"] = $user->name;
             $_SESSION["role"] = $user->role;
+            session_regenerate_id(true);
             $this->json(HTTPStatusCode::Accepted, "berhasil daftar ke nimonspedia", $user->role);
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::BadRequest, $e->getMessage());
@@ -87,7 +89,11 @@ class AuthHandler extends AbstractAPIHandler
 
 
     public function logout() : void {
+        session_unset();
         session_destroy();
+        session_write_close();
+
+        setcookie(session_name(), '', time() - 3600, '/');
         $this->redirect('/login');
     }
 }

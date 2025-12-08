@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import routes from './routes/index.js';
 import { initSocket } from './sockets/socketManager.js';
 import { globalErrorHandler } from './middlewares/errorMiddleware.js';
+import cookieParser from 'cookie-parser';
 
 dotenv.config();
 
@@ -14,6 +15,7 @@ const httpServer = createServer(app);
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 const io = initSocket(httpServer);
 
