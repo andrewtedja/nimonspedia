@@ -7,6 +7,7 @@ use App\Core\HTTPStatusCode;
 use App\Handlers\AbstractAPIHandler;
 use App\Services\BuyerTransactionService;
 use App\Services\CartService;
+use App\Services\FeatureFlagService;
 
 class BuyerTransactionHandler extends AbstractAPIHandler
 {
@@ -146,8 +147,14 @@ class BuyerTransactionHandler extends AbstractAPIHandler
             return;
         }
 
+        $buyerId = $_SESSION['user_id'];
+
+        if (!FeatureFlagService::isCheckoutEnabled($buyerId)) {
+            $this->json(HTTPStatusCode::from(403), 'Checkout feature is currently disabled for your account');
+            return;
+        }
+
         try {
-            $buyerId = $_SESSION['user_id'];
             $address = $request->form("shipping_address");
             $grandTotal = $request->form("grand_total");
             [$success, $errorMsg] = $this->buyerTransactionService->checkout($buyerId, $address, $grandTotal);
