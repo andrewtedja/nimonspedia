@@ -1,0 +1,47 @@
+import { Routes, Route } from "react-router-dom";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "@/lib/queryClient";
+
+import Navbar from "@/components/layout/Navbar";
+
+import TestPage from "@/pages/TestPage";
+import TestHealthPage from "@/pages/TestHealthPage";
+import AdminLoginPage from "./pages/admin/AdminLoginPage";
+import UserManagementPage from "./pages/admin/UserManagementPage";
+import GlobalSettingsPage from "./pages/admin/GlobalSettingsPage";
+import { ProtectedRoute } from "./components/admin/ProtectedRoute";
+import { AdminAuthProvider } from "./contexts/AdminAuthContext";
+
+function App() {
+	return (
+		<QueryClientProvider client={queryClient}>
+			<AdminAuthProvider>
+				<div className="h-screen bg-gray">
+					<Routes>
+						<Route path="/test" element={<TestHealthPage />} />
+						<Route path="/test2" element={<TestPage />} />
+						<Route path="/admin/login" element={<AdminLoginPage />} />
+						<Route
+							path="/admin/dashboard"
+							element={
+								<ProtectedRoute>
+									<UserManagementPage />
+								</ProtectedRoute>
+							}
+						/>
+						<Route
+							path="/admin/settings"
+							element={
+								<ProtectedRoute>
+									<GlobalSettingsPage />
+								</ProtectedRoute>
+							}
+						/>
+					</Routes>
+				</div>
+			</AdminAuthProvider>
+		</QueryClientProvider>
+	);
+}
+
+export default App;

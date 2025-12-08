@@ -7,6 +7,11 @@ use App\Core\Transaction\PdoTransactionControl;
 use App\Core\Transaction\TransactionControlInterface;
 
 require_once __DIR__ . '/../src/Core/Autoloader.php';
+session_set_cookie_params([
+    'secure' => true,
+    'httponly' => true,
+    'samesite' => 'Strict'
+]);
 session_start();
 
 

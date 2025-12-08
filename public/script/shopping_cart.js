@@ -47,6 +47,8 @@ function fetchCartItems() {
 	document.getElementById("cart-loading").style.display = "block";
 	document.getElementById("cart-empty-state").style.display = "none";
 
+	fetchCart();
+
 	const xhr = new XMLHttpRequest();
 	xhr.open("GET", "/api/cart", true);
 
@@ -170,7 +172,7 @@ function renderCartContent(cartGroups) {
 					>
 
                     <div class="item-details">
-                        <h3><a href="/product/${item.product_id}">${
+                        <h3><a href="/products/${item.product_id}">${
 				item.product.product_name
 			}</a></h3>
                         <p class="item-price-info">Harga Satuan: <strong>${formatRupiah(
