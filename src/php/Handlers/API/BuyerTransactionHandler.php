@@ -149,11 +149,26 @@ class BuyerTransactionHandler extends AbstractAPIHandler
 
         $buyerId = $_SESSION['user_id'];
 
-        if (!FeatureFlagService::isCheckoutEnabled($buyerId)) {
-            $this->json(HTTPStatusCode::from(403), 'Checkout feature is currently disabled for your account');
+        try {
+            $featureCheck = FeatureFlagService::checkCheckout($buyerId);
+        } catch (\Throwable $e) {
+            $this->json(HTTPStatusCode::from(500), 'Internal error: ' . $e->getMessage());
             return;
         }
 
+        if (!$featureCheck['is_enabled']) {
+            $message = 'Checkout feature is currently disabled';
+
+            if ($featureCheck['reason']) {
+                $blockedBy = $featureCheck['blocked_by'] === 'global' ? 'globally' : 'for your account';
+                $message .= " {$blockedBy}, Reason: {$featureCheck['reason']}";
+            }
+
+            $this->json(HTTPStatusCode::from(403), $message);
+            return;
+        }
+
+        error_log("DEBUG: Proceeding with checkout");
         try {
             $address = $request->form("shipping_address");
             $grandTotal = $request->form("grand_total");

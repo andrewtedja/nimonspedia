@@ -4,12 +4,13 @@ namespace App\Services;
 
 class FeatureFlagService
 {
-    private const NODE_API_BASE = 'http://node:3000/api/node';
+    private const NODE_API_BASE = 'http://node:3000';
 
     /**
      * Check if a feature is enabled for a user
+     * Returns array: ['is_enabled', 'reason', 'blocked_by']
      */
-    public static function isFeatureEnabled(int $userId, string $featureName): bool
+    public static function checkFeature(int $userId, string $featureName): array
     {
         try {
             $url = self::NODE_API_BASE . "/features/check/{$userId}/{$featureName}";
@@ -25,30 +26,35 @@ class FeatureFlagService
             $response = @file_get_contents($url, false, $context);
 
             if ($response === false) {
-                error_log("Feature flag check failed for user {$userId}, feature {$featureName}");
-                return true;
+                error_log("FeatureFlagService: API call failed - returning enabled (fail-safe)");
+                return ['is_enabled' => true, 'reason' => null, 'blocked_by' => null];
             }
 
             $data = json_decode($response, true);
 
             if (!isset($data['success']) || !$data['success']) {
-                error_log("Feature flag API error: " . ($data['message'] ?? 'Unknown error'));
-                return true;
+                error_log("FeatureFlagService: API error - returning enabled (fail-safe)");
+                return ['is_enabled' => true, 'reason' => null, 'blocked_by' => null];
             }
 
-            return $data['data']['is_enabled'] ?? true;
+            $result = [
+                'is_enabled' => $data['data']['is_enabled'] ?? true,
+                'reason' => $data['data']['reason'] ?? null,
+                'blocked_by' => $data['data']['blocked_by'] ?? null,
+            ];
+
+            return $result;
 
         } catch (\Exception $e) {
-            error_log("Feature flag exception: " . $e->getMessage());
-            return true;
+            return ['is_enabled' => true, 'reason' => null, 'blocked_by' => null];
         }
     }
 
     /**
      * Check if checkout is enabled for user
      */
-    public static function isCheckoutEnabled(int $userId): bool
+    public static function checkCheckout(int $userId): array
     {
-        return self::isFeatureEnabled($userId, 'checkout_enabled');
+        return self::checkFeature($userId, 'checkout_enabled');
     }
 }

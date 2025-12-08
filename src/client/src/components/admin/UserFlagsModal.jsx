@@ -130,6 +130,7 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 										onChange={(e) => updateReason(name, e.target.value)}
 										placeholder="Reason for disabling..."
 										rows={2}
+										required
 										className="w-full px-3 py-2 text-sm border rounded focus:outline-none "
 									/>
 								)}

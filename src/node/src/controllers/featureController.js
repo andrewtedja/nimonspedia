@@ -16,14 +16,14 @@ export const checkUserFeature = async (req, res) => {
 			});
 		}
 
-		const isEnabled = await featureService.checkUserFeature(userId, featureName);
+		const result = await featureService.checkUserFeature(userId, featureName);
 
 		return res.status(200).json({
 			success: true,
 			data: {
 				user_id: userId,
 				feature_name: featureName,
-				is_enabled: isEnabled,
+				...result,
 			},
 		});
 	} catch (error) {
