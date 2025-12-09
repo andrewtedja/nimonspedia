@@ -69,6 +69,7 @@ $router->addRoute(HTTPMethod::DELETE, '/api/cart/(id)', [App\Handlers\API\BuyerT
 $router->addRoute(HTTPMethod::POST, '/api/checkout', [App\Handlers\API\BuyerTransactionHandler::class, 'handleCheckout'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET, '/api/orders', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetOrders'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST,'/api/orders/(id)/receive', [App\Handlers\API\BuyerTransactionHandler::class, 'handleReceiveOrder'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET,'/api/auctions', [App\Handlers\API\AuctionHandler::class, 'handleGetAllAuctionsPaginated'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 
 // API seller routes
 $router->addRoute(HTTPMethod::GET,'/api/seller/dashboard', [App\Handlers\API\SellerDashboardHandler::class, 'handleDashboard'], [App\Core\Middlewares\SellerAPIMiddleware::class]);

@@ -1,11 +1,13 @@
 <?php
 
-namespace App\Core;
+namespace App\Core\Pagination;
+
+use App\Core\Pagination\PaginatorInterface;
 
 /**
  * pagination module (offset-based pagination)
  */
-class Paginator
+class Paginator implements PaginatorInterface
 {
     private int $currentPage;
     private int $limit;
