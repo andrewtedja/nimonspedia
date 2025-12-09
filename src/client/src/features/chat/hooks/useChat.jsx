@@ -9,7 +9,6 @@ export const useChat = (currentUser) => {
   const [messages, setMessages] = useState([]);
   const [typingUser, setTypingUser] = useState(null);
   const [canSend, setCanSend] = useState(true);
-  const socketRef = useRef(null);
 
   useEffect(() => {
     let mounted = true;
@@ -75,10 +74,10 @@ export const useChat = (currentUser) => {
       const msgs = await getMessages(room.room_id || room.id || room);
       setMessages(msgs || []);
     } catch (err) {
-      if (socketRef.current) socketRef.current.emit("join-room", room.room_id || room.id || room);
+      if (isConnected) socket.emit("join-room", room.room_id || room.id || room);
     }
-    if (socketRef.current) socketRef.current.emit("join-room", room.room_id || room.id || room);
-  }, []);
+    if (isConnected) socket.emit("join-room", room.room_id || room.id || room);
+  }, [isConnected, socket]);
 
   const sendMessage = useCallback(
     async ({ messageType = "text", content, productId, file }) => {
@@ -101,7 +100,7 @@ export const useChat = (currentUser) => {
       try {
         const saved = await sendMessageApi({ roomId, messageType, content, productId, file });
         setMessages((prev) => prev.map((pm) => (pm.id === temp.id ? saved : pm)));
-        socketRef.current?.emit("send-message", {
+        socket.emit("send-message", {
           roomId,
           text: saved.content || saved.text || "",
           messageType: saved.message_type,
@@ -110,26 +109,27 @@ export const useChat = (currentUser) => {
         });
         return saved;
       } catch (err) {
+        console.err(err);
         return null;
       }
     },
-    [selectedRoom, canSend, currentUser]
+    [selectedRoom, canSend, currentUser?.id, socket]
   );
 
   const markRead = useCallback(
     (messageId) => {
-      if (!selectedRoom || !socketRef.current) return;
+      if (!selectedRoom || !isConnected) return;
       const roomId = selectedRoom.room_id || selectedRoom.id;
-      socketRef.current.emit("read-message", { roomId, messageId });
+      socket.emit("read-message", { roomId, messageId });
     },
-    [selectedRoom]
+    [isConnected, selectedRoom, socket]
   );
 
   const setTyping = useCallback(() => {
-    if (!selectedRoom || !socketRef.current) return;
+    if (!selectedRoom || !isConnected) return;
     const roomId = selectedRoom.room_id || selectedRoom.id;
-    socketRef.current.emit("typing", roomId);
-  }, [selectedRoom]);
+    socket.emit("typing", roomId);
+  }, [isConnected, selectedRoom, socket]);
 
   const checkFeatureFlag = useCallback(async (userId) => {
     try {

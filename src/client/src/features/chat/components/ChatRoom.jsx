@@ -28,7 +28,7 @@ export default function ChatRoom({ currentUser }) {
       checkFeatureFlag(currentUser.user_id || currentUser.id);
     }
     enablePush();
-  }, [currentUser]);
+  }, [checkFeatureFlag, currentUser, enablePush]);
 
   const onSend = async () => {
     if (!canSend) return;
