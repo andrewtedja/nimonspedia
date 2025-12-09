@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useSocket, useSocketEvent } from "@/hooks/useSocket";
 import { getRooms, getMessages, sendMessageApi, getUserFeatureFlag, registerPushSubscription } from "../api/client";
 
@@ -18,7 +18,7 @@ export const useChat = (currentUser) => {
         if (!mounted) return;
         setRooms(rs || []);
       } catch (err) {
-        console.err(err);
+        console.error("Error fetching rooms:", err);
       }
     })();
 
@@ -27,8 +27,6 @@ export const useChat = (currentUser) => {
     };
   }, []);
 
-
-  // useSocketEvent sudah menghandel connection dan disconnection
   useSocketEvent("connect", () => {
     console.log("socket connected");
   });
@@ -43,7 +41,9 @@ export const useChat = (currentUser) => {
       if (document.hidden && msg.sender !== currentUser?.id && window.Notification?.permission === "granted") {
         new Notification("Pesan baru", { body: msg.content || msg.text || "Ada pesan baru" });
       }
-    } catch (e) {}
+    } catch (e) {
+      console.error("Notification error:", e);
+    }
   });
 
   useSocketEvent("typing", (uid) => {
@@ -57,51 +57,86 @@ export const useChat = (currentUser) => {
     );
   });
 
-  useSocketEvent('receive_message', (newMessage) => {
-    console.log('New Message:', newMessage);
-    // Tambahkan pesan baru ke state (Functional update state)
+  useSocketEvent("receive_message", (newMessage) => {
+    console.log("New Message:", newMessage);
     setMessages((prev) => [...prev, newMessage]);
   });
 
   const refreshRooms = useCallback(async () => {
-    const rs = await getRooms();
-    setRooms(rs || []);
+    try {
+      const rs = await getRooms();
+      setRooms(rs || []);
+    } catch (err) {
+      console.error("Error refreshing rooms:", err);
+    }
   }, []);
 
-  const selectRoom = useCallback(async (room) => {
-    setSelectedRoom(room);
-    try {
-      const msgs = await getMessages(room.room_id || room.id || room);
-      setMessages(msgs || []);
-    } catch (err) {
-      if (isConnected) socket.emit("join-room", room.room_id || room.id || room);
-    }
-    if (isConnected) socket.emit("join-room", room.room_id || room.id || room);
-  }, [isConnected, socket]);
+  const selectRoom = useCallback(
+    async (room) => {
+      setSelectedRoom(room);
+      try {
+        const msgs = await getMessages(room.store_id, room.buyer_id);
+        setMessages(msgs || []);
+      } catch (err) {
+        console.error("Error fetching messages:", err);
+        if (isConnected) socket.emit("join-room", `${room.store_id}_${room.buyer_id}`);
+      }
+      if (isConnected) socket.emit("join-room", `${room.store_id}_${room.buyer_id}`);
+    },
+    [isConnected, socket]
+  );
+
+  const createOrSelectRoom = useCallback(
+    async (storeId) => {
+      try {
+        const existing = rooms.find((r) => r.store_id === storeId);
+        if (existing) {
+          selectRoom(existing);
+          return existing;
+        }
+
+        await refreshRooms();
+        const updated = rooms.find((r) => r.store_id === storeId);
+        if (updated) {
+          selectRoom(updated);
+          return updated;
+        }
+      } catch (err) {
+        console.error("Error creating/selecting room:", err);
+      }
+      return null;
+    },
+    [rooms, selectRoom, refreshRooms]
+  );
 
   const sendMessage = useCallback(
     async ({ messageType = "text", content, productId, file }) => {
       if (!selectedRoom) return null;
       if (!canSend) return null;
-      const roomId = selectedRoom.room_id || selectedRoom.id;
+
+      const storeId = selectedRoom.store_id;
+      const buyerId = selectedRoom.buyer_id;
+
       const temp = {
         id: `tmp-${Date.now()}`,
-        roomId,
-        sender: currentUser?.id,
+        store_id: storeId,
+        buyer_id: buyerId,
+        sender_id: currentUser?.user_id || currentUser?.id,
         message_type: messageType,
         content: content || null,
         product_id: productId || null,
         file_url: file ? URL.createObjectURL(file) : undefined,
-        readBy: [],
+        is_read: false,
         created_at: new Date().toISOString(),
       };
       setMessages((m) => [...m, temp]);
 
       try {
-        const saved = await sendMessageApi({ roomId, messageType, content, productId, file });
+        const saved = await sendMessageApi({ storeId, buyerId, messageType, content, productId, file });
         setMessages((prev) => prev.map((pm) => (pm.id === temp.id ? saved : pm)));
         socket.emit("send-message", {
-          roomId,
+          storeId,
+          buyerId,
           text: saved.content || saved.text || "",
           messageType: saved.message_type,
           productId: saved.product_id,
@@ -109,11 +144,12 @@ export const useChat = (currentUser) => {
         });
         return saved;
       } catch (err) {
-        console.err(err);
+        console.error("Error sending message:", err);
+        setMessages((prev) => prev.filter((m) => m.id !== temp.id));
         return null;
       }
     },
-    [selectedRoom, canSend, currentUser?.id, socket]
+    [selectedRoom, canSend, currentUser, socket]
   );
 
   const markRead = useCallback(
@@ -136,6 +172,7 @@ export const useChat = (currentUser) => {
       const res = await getUserFeatureFlag(userId);
       setCanSend(Boolean(res?.is_enabled ?? true));
     } catch (err) {
+      console.error("Error checking feature flag:", err);
       setCanSend(true);
     }
   }, []);
@@ -149,6 +186,7 @@ export const useChat = (currentUser) => {
       await registerPushSubscription(sub);
       return true;
     } catch (e) {
+      console.error("Push registration error:", e);
       return false;
     }
   }, []);
@@ -158,6 +196,7 @@ export const useChat = (currentUser) => {
     refreshRooms,
     selectedRoom,
     selectRoom,
+    createOrSelectRoom,
     messages,
     typingUser,
     sendMessage,
