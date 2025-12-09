@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { io } from "socket.io-client";
+import { useSocket, useSocketEvent } from "@/hooks/useSocket";
 import { getRooms, getMessages, sendMessageApi, getUserFeatureFlag, registerPushSubscription } from "../api/client";
 
 export const useChat = (currentUser) => {
+  const { socket, isConnected } = useSocket();
   const [rooms, setRooms] = useState([]);
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -17,7 +18,9 @@ export const useChat = (currentUser) => {
         const rs = await getRooms();
         if (!mounted) return;
         setRooms(rs || []);
-      } catch (err) {}
+      } catch (err) {
+        console.err(err);
+      }
     })();
 
     return () => {
@@ -25,40 +28,41 @@ export const useChat = (currentUser) => {
     };
   }, []);
 
-  useEffect(() => {
-    const s = io(DEFAULT_WS, { auth: { userId: currentUser?.id } });
-    socketRef.current = s;
 
-    s.on("connect", () => {
-      // console.log("socket connected");
-    });
+  // useSocketEvent sudah menghandel connection dan disconnection
+  useSocketEvent("connect", () => {
+    console.log("socket connected");
+  });
 
-    s.on("room-history", (history) => {
-      setMessages(history || []);
-    });
+  useSocketEvent("room-history", (history) => {
+    setMessages(history || []);
+  });
 
-    s.on("new-message", (msg) => {
-      setMessages((m) => [...m, msg]);
-      try {
-        if (document.hidden && msg.sender !== currentUser?.id && window.Notification?.permission === "granted") {
-          new Notification("Pesan baru", { body: msg.content || msg.text || "Ada pesan baru" });
-        }
-      } catch (e) {}
-    });
+  useSocketEvent("new-message", (msg) => {
+    setMessages((m) => [...m, msg]);
+    try {
+      if (document.hidden && msg.sender !== currentUser?.id && window.Notification?.permission === "granted") {
+        new Notification("Pesan baru", { body: msg.content || msg.text || "Ada pesan baru" });
+      }
+    } catch (e) {}
+  });
 
-    s.on("typing", (uid) => {
-      setTypingUser(uid);
-      setTimeout(() => setTypingUser(null), 1500);
-    });
+  useSocketEvent("typing", (uid) => {
+    setTypingUser(uid);
+    setTimeout(() => setTypingUser(null), 1500);
+  });
 
-    s.on("read-message", ({ messageId, userId }) => {
-      setMessages((prev) =>
-        prev.map((m) => (m.id === messageId ? { ...m, readBy: Array.from(new Set([...(m.readBy || []), userId])) } : m))
-      );
-    });
+  useSocketEvent("read-message", ({ messageId, userId }) => {
+    setMessages((prev) =>
+      prev.map((m) => (m.id === messageId ? { ...m, readBy: Array.from(new Set([...(m.readBy || []), userId])) } : m))
+    );
+  });
 
-    return () => s.disconnect();
-  }, [currentUser]);
+  useSocketEvent('receive_message', (newMessage) => {
+    console.log('New Message:', newMessage);
+    // Tambahkan pesan baru ke state (Functional update state)
+    setMessages((prev) => [...prev, newMessage]);
+  });
 
   const refreshRooms = useCallback(async () => {
     const rs = await getRooms();

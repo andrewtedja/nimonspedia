@@ -19,8 +19,8 @@ class ChatRepository
     public function getRoomsByUser(int $userId): array
     {
         $sql = "SELECT r.* FROM chat_room r
-                JOIN chat_room_participants p ON p.room_id = r.room_id
-                WHERE p.user_id = :user_id
+                -- JOIN chat_room_participants p ON p.room_id = r.room_id
+                WHERE r.buyer_id = :user_id
                 ORDER BY r.updated_at DESC";
 
         $stmt = $this->db->prepare($sql);
