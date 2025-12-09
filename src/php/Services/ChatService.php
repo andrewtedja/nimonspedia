@@ -14,14 +14,14 @@ class ChatService
         return $this->repo->getRoomsByUser($userId);
     }
 
-    public function getMessages(int $roomId): array
+    public function getMessages(int $storeId, int $buyerId): array
     {
-        return $this->repo->getMessages($roomId);
+        return $this->repo->getMessages($storeId, $buyerId);
     }
 
-    public function createRoom(string $roomName, array $participantIds): int
+    public function getOrCreateRoom(int $storeId, int $buyerId): array
     {
-        return $this->repo->createRoom($roomName, $participantIds);
+        return $this->repo->getOrCreateRoom($storeId, $buyerId);
     }
 
     public function postMessage(array $data): ChatMessage
@@ -29,8 +29,9 @@ class ChatService
         return $this->repo->saveMessage($data);
     }
 
-    public function markRoomRead(int $roomId, int $userId): bool
+    public function markRoomRead(int $storeId, int $buyerId, int $userId): bool
     {
-        return $this->repo->markRoomRead($roomId, $userId);
+        return $this->repo->markRoomRead($storeId, $buyerId, $userId);
     }
 }
+

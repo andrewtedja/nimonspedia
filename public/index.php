@@ -90,9 +90,9 @@ $router->addRoute(HTTPMethod::GET, '/api/seller/export', [App\Handlers\API\Selle
 // API Chat
 $router->addRoute(HTTPMethod::GET, '/api/chat/rooms', [App\Handlers\API\ChatHandler::class, 'handleGetRooms'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST, '/api/chat/rooms', [App\Handlers\API\ChatHandler::class, 'handleCreateRoom'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
-$router->addRoute(HTTPMethod::GET, '/api/chat/rooms/(id)/messages', [App\Handlers\API\ChatHandler::class, 'handleGetMessages'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
-$router->addRoute(HTTPMethod::POST, '/api/chat/rooms/(id)/messages', [App\Handlers\API\ChatHandler::class, 'handlePostMessage'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
-$router->addRoute(HTTPMethod::POST, '/api/chat/rooms/(id)/read', [App\Handlers\API\ChatHandler::class, 'handleMarkRead'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/api/chat/(store_id)/(buyer_id)/messages', [App\Handlers\API\ChatHandler::class, 'handleGetMessages'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST, '/api/chat/(store_id)/(buyer_id)/messages', [App\Handlers\API\ChatHandler::class, 'handlePostMessage'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST, '/api/chat/(store_id)/(buyer_id)/read', [App\Handlers\API\ChatHandler::class, 'handleMarkRead'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
 
 
 // non-API routes

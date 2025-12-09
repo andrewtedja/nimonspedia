@@ -18,10 +18,23 @@ class ChatRepository
 
     public function getRoomsByUser(int $userId): array
     {
-        $sql = "SELECT r.* FROM chat_room r
-                -- JOIN chat_room_participants p ON p.room_id = r.room_id
-                WHERE r.buyer_id = :user_id
-                ORDER BY r.updated_at DESC";
+        $sql = "SELECT 
+                    cr.store_id,
+                    cr.buyer_id,
+                    cr.last_message_at,
+                    cr.created_at,
+                    cr.updated_at,
+                    s.store_name,
+                    s.store_logo_path,
+                    u.name as seller_name,
+                    (SELECT content FROM chat_messages 
+                     WHERE store_id = cr.store_id AND buyer_id = cr.buyer_id 
+                     ORDER BY created_at DESC LIMIT 1) as last_message
+                FROM chat_room cr
+                JOIN store s ON s.store_id = cr.store_id
+                JOIN user_ u ON u.user_id = s.user_id
+                WHERE cr.buyer_id = :user_id
+                ORDER BY cr.last_message_at DESC NULLS LAST, cr.created_at DESC";
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':user_id' => $userId]);
@@ -35,11 +48,22 @@ class ChatRepository
         return $rooms;
     }
 
-    public function getMessages(int $roomId): array
+    public function getMessages(int $storeId, int $buyerId): array
     {
-        $sql = "SELECT * FROM chat_messages WHERE room_id = :room_id ORDER BY created_at ASC";
+        $sql = "SELECT 
+                    cm.*,
+                    u.name as sender_name,
+                    p.product_name,
+                    p.main_image_path as product_image,
+                    p.price as product_price
+                FROM chat_messages cm
+                LEFT JOIN user_ u ON u.user_id = cm.sender_id
+                LEFT JOIN product p ON p.product_id = cm.product_id
+                WHERE cm.store_id = :store_id AND cm.buyer_id = :buyer_id
+                ORDER BY cm.created_at ASC";
+
         $stmt = $this->db->prepare($sql);
-        $stmt->execute([':room_id' => $roomId]);
+        $stmt->execute([':store_id' => $storeId, ':buyer_id' => $buyerId]);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         $messages = [];
@@ -49,40 +73,40 @@ class ChatRepository
         return $messages;
     }
 
-    public function createRoom(string $roomName, array $participantIds): int
+    public function getOrCreateRoom(int $storeId, int $buyerId): array
     {
-        $this->db->beginTransaction();
-        try {
-            $sql = "INSERT INTO chat_room (room_name, created_at, updated_at) VALUES (:room_name, NOW(), NOW()) RETURNING room_id";
-            $stmt = $this->db->prepare($sql);
-            $stmt->execute([':room_name' => $roomName]);
-            $roomId = $stmt->fetchColumn();
+        $sql = "SELECT * FROM chat_room WHERE store_id = :store_id AND buyer_id = :buyer_id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':store_id' => $storeId, ':buyer_id' => $buyerId]);
+        $room = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            $stmtPart = $this->db->prepare("INSERT INTO chat_room_participants (room_id, user_id) VALUES (:room_id, :user_id)");
-            foreach ($participantIds as $uid) {
-                $stmtPart->execute([':room_id' => $roomId, ':user_id' => $uid]);
-            }
-
-            $this->db->commit();
-            return (int)$roomId;
-        } catch (\Exception $e) {
-            $this->db->rollBack();
-            throw $e;
+        if ($room) {
+            return $room;
         }
+
+        $sql = "INSERT INTO chat_room (store_id, buyer_id, created_at, updated_at) 
+                VALUES (:store_id, :buyer_id, NOW(), NOW())
+                RETURNING store_id, buyer_id, created_at, updated_at";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':store_id' => $storeId, ':buyer_id' => $buyerId]);
+        $newRoom = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $newRoom;
     }
 
     public function saveMessage(array $data): ChatMessage
     {
-        $sql = "INSERT INTO chat_messages (room_id, sender_id, content, message_type, file_path, product_id, created_at)
-                VALUES (:room_id, :sender_id, :content, :message_type, :file_path, :product_id, NOW()) RETURNING message_id, created_at";
+        $sql = "INSERT INTO chat_messages (store_id, buyer_id, sender_id, content, message_type, product_id, is_read, created_at)
+                VALUES (:store_id, :buyer_id, :sender_id, :content, :message_type, :product_id, FALSE, NOW())
+                RETURNING message_id, created_at";
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
-            ':room_id' => $data['room_id'],
+            ':store_id' => $data['store_id'],
+            ':buyer_id' => $data['buyer_id'],
             ':sender_id' => $data['sender_id'],
-            ':content' => $data['content'] ?? null,
+            ':content' => $data['content'] ?? '',
             ':message_type' => $data['message_type'] ?? 'text',
-            ':file_path' => $data['file_path'] ?? null,
             ':product_id' => $data['product_id'] ?? null,
         ]);
 
@@ -90,22 +114,30 @@ class ChatRepository
         $messageId = $res['message_id'] ?? null;
         $createdAt = $res['created_at'] ?? null;
 
+        $updateSql = "UPDATE chat_room SET last_message_at = NOW() WHERE store_id = :store_id AND buyer_id = :buyer_id";
+        $updateStmt = $this->db->prepare($updateSql);
+        $updateStmt->execute([':store_id' => $data['store_id'], ':buyer_id' => $data['buyer_id']]);
+
         $message = new ChatMessage(array_merge($data, [
             'message_id' => $messageId,
-            'created_at' => $createdAt
+            'created_at' => $createdAt,
+            'is_read' => false
         ]));
 
         return $message;
     }
 
-    public function markRoomRead(int $roomId, int $userId): bool
+    public function markRoomRead(int $storeId, int $buyerId, int $userId): bool
     {
         try {
-            $sql = "INSERT INTO chat_message_reads (message_id, user_id, read_at)
-                    SELECT m.message_id, :user_id, NOW() FROM chat_messages m WHERE m.room_id = :room_id
-                    ON CONFLICT DO NOTHING";
+            $sql = "UPDATE chat_messages 
+                    SET is_read = TRUE 
+                    WHERE store_id = :store_id AND buyer_id = :buyer_id AND sender_id != :user_id";
             $stmt = $this->db->prepare($sql);
-            $stmt->execute([':user_id' => $userId, ':room_id' => $roomId]);
+            $stmt->execute([
+                ':store_id' => $storeId,
+                ':buyer_id' => $buyerId,
+            ]);
             return true;
         } catch (\Exception $e) {
             return true;

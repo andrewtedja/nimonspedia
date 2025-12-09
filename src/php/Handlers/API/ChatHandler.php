@@ -28,16 +28,21 @@ class ChatHandler extends AbstractAPIHandler
 
     public function handleCreateRoom(Request $request): void
     {
-        $roomName = $request->form('room_name') ?? 'Room';
-        $participants = $request->form('participants') ?? [];
-        if (is_string($participants)) {
-            $decoded = json_decode($participants, true);
-            if (is_array($decoded)) $participants = $decoded;
+        $storeId = $request->form('store_id');
+        if (!$storeId) {
+            $this->json(HTTPStatusCode::BadRequest, 'store_id is required');
+            return;
+        }
+
+        $userId = $_SESSION['user_id'] ?? null;
+        if (!$userId) {
+            $this->json(HTTPStatusCode::Unauthorized, 'Unauthorized', null, null);
+            return;
         }
 
         try {
-            $roomId = $this->chatService->createRoom($roomName, $participants);
-            $this->json(HTTPStatusCode::Created, 'room created', ['room_id' => $roomId]);
+            $room = $this->chatService->getOrCreateRoom((int)$storeId, (int)$userId);
+            $this->json(HTTPStatusCode::OK, 'room created or fetched', $room);
         } catch (\Exception $e) {
             $this->json(HTTPStatusCode::BadRequest, $e->getMessage());
         }
@@ -45,38 +50,45 @@ class ChatHandler extends AbstractAPIHandler
 
     public function handleGetMessages(Request $request): void
     {
-        $roomId = $request->params('id');
-        if (!$roomId) {
-            $this->json(HTTPStatusCode::BadRequest, 'missing room id');
+        $storeId = $request->params('store_id');
+        $buyerId = $request->params('buyer_id');
+        
+        if (!$storeId || !$buyerId) {
+            $this->json(HTTPStatusCode::BadRequest, 'store_id and buyer_id are required');
+            return;
         }
 
-        $messages = $this->chatService->getMessages((int)$roomId);
+        $messages = $this->chatService->getMessages((int)$storeId, (int)$buyerId);
         $this->json(HTTPStatusCode::OK, 'messages fetched', $messages);
     }
 
     public function handlePostMessage(Request $request): void
     {
-        $roomId = $request->params('id');
-        if (!$roomId) {
-            $this->json(HTTPStatusCode::BadRequest, 'missing room id');
+        $storeId = $request->params('store_id');
+        $buyerId = $request->params('buyer_id');
+        
+        if (!$storeId || !$buyerId) {
+            $this->json(HTTPStatusCode::BadRequest, 'store_id and buyer_id are required');
+            return;
         }
 
         $senderId = $_SESSION['user_id'] ?? null;
         if (!$senderId) {
             $this->json(HTTPStatusCode::Unauthorized, 'Unauthorized');
+            return;
         }
 
-        $content = $request->form('content');
+        $content = $request->form('content') ?? '';
         $messageType = $request->form('message_type') ?? 'text';
         $productId = $request->form('product_id') ?? null;
 
         $fileInfo = $request->file('file');
-        $filePath = null;
         if ($fileInfo && isset($fileInfo['tmp_name']) && $fileInfo['error'] === UPLOAD_ERR_OK) {
             $ext = pathinfo($fileInfo['name'], PATHINFO_EXTENSION);
             $allowed = ['jpg','jpeg','png','webp','gif'];
             if (!in_array(strtolower($ext), $allowed)) {
                 $this->json(HTTPStatusCode::BadRequest, 'Unsupported file type');
+                return;
             }
 
             $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/chat/';
@@ -85,17 +97,18 @@ class ChatHandler extends AbstractAPIHandler
             $filePathRel = '/uploads/chat/' . $filename;
             if (!move_uploaded_file($fileInfo['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . $filePathRel)) {
                 $this->json(HTTPStatusCode::BadRequest, 'failed to move uploaded file');
+                return;
             }
-            $filePath = $filePathRel;
+            $content = $filePathRel;
             $messageType = 'image';
         }
 
         $payload = [
-            'room_id' => (int)$roomId,
+            'store_id' => (int)$storeId,
+            'buyer_id' => (int)$buyerId,
             'sender_id' => (int)$senderId,
             'content' => $content,
             'message_type' => $messageType,
-            'file_path' => $filePath,
             'product_id' => $productId ? (int)$productId : null
         ];
 
@@ -109,13 +122,16 @@ class ChatHandler extends AbstractAPIHandler
 
     public function handleMarkRead(Request $request): void
     {
-        $roomId = $request->params('id');
+        $storeId = $request->params('store_id');
+        $buyerId = $request->params('buyer_id');
         $userId = $_SESSION['user_id'] ?? null;
-        if (!$roomId || !$userId) {
-            $this->json(HTTPStatusCode::BadRequest, 'missing params');
+        
+        if (!$storeId || !$buyerId || !$userId) {
+            $this->json(HTTPStatusCode::BadRequest, 'store_id, buyer_id required');
+            return;
         }
 
-        $ok = $this->chatService->markRoomRead((int)$roomId, (int)$userId);
+        $ok = $this->chatService->markRoomRead((int)$storeId, (int)$buyerId, (int)$userId);
         $this->json(HTTPStatusCode::OK, 'marked read', ['ok' => $ok]);
     }
 }
