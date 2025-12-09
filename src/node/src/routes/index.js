@@ -3,7 +3,7 @@ import { checkHealth } from "../controllers/healthController.js";
 import { getAllUser } from "../controllers/userController.js";
 import adminRoutes from "./admin.js";
 import featureRoutes from "./features.js";
-import { requirePhpSession } from '../middlewares/sessionAuth.js';
+import { requirePhpSessionHTTP } from '../middlewares/sessionAuth.js';
 
 const router = express.Router();
 
@@ -19,7 +19,7 @@ router.use("/features", featureRoutes);
 // Health Check Route
 router.get("/health", checkHealth);
 
-router.get("/check-session", requirePhpSession, (req, res) => {
+router.get("/check-session", requirePhpSessionHTTP, (req, res) => {
     res.json({
         success: true,
         message: 'Session Valid!',

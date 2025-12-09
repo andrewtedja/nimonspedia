@@ -1,6 +1,7 @@
 import { Server } from 'socket.io';
 import { registerDummyHandler } from './handlers/dummyHandler.js';
 import { socketCookieParser } from '../middlewares/socketCookieParser.js';
+import { requirePhpSessionSocket } from '../middlewares/sessionAuth.js';
 
 export const initSocket = (httpServer) => {
     const io = new Server(httpServer, {
@@ -13,6 +14,7 @@ export const initSocket = (httpServer) => {
     });
 
     io.use(socketCookieParser());
+    io.use(requirePhpSessionSocket);
 
     io.on('connection', (socket) => {
         console.log(`User connected: ${socket.id}`);
@@ -24,6 +26,7 @@ export const initSocket = (httpServer) => {
             console.log('User disconnected');
         });
     });
+
 
     return io;
 };
