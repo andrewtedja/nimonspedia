@@ -17,9 +17,10 @@ const AuctionCard = ({ auction, onStatusChange }) => {
       {/* Product Image */}
       <div className="relative aspect-square w-full">
         <img
-          src={auction.image_url || '/placeholder.jpg'}
-          alt={auction.product_name}
+          src={auction.product.main_image_path || 'assets/placeholder.jpg'}
+          alt={auction.product.product_name}
           className="w-full h-full object-cover"
+          onError={(e) => {e.currentTarget.src = 'assets/placeholder.jpg'; console.log(e)}}
         />
         {/* Badge Status */}
         <div className="absolute top-2 right-2">
@@ -35,12 +36,12 @@ const AuctionCard = ({ auction, onStatusChange }) => {
       {/* Content */}
       <div className="p-3 flex flex-col flex-1">
         <h3 className="text-sm font-semibold text-gray-800 line-clamp-2 mb-1">
-          {auction.product_name}
+          {auction.product.product_name}
         </h3>
 
         <div className="flex items-center gap-1 text-xs text-gray-500 mb-2">
            <span className="material-icons text-[12px]">store</span>
-           {auction.store_name}
+           {auction.product.store.store_name}
         </div>
 
         <div className="mt-auto">
@@ -53,8 +54,8 @@ const AuctionCard = ({ auction, onStatusChange }) => {
 
           {/* Bidder Count */}
           <div className="mt-2 flex items-center justify-between text-xs text-gray-400">
-             <span>{auction.bidder_count} Penawar</span>
-             {auction.status === 'active' && <span className="text-red-500 font-semibold">🔥 Hot</span>}
+             <span>{auction.bidders} Penawar</span>
+             {auction.status === 'active' && <span className="text-red-500 font-semibold">Live</span>}
           </div>
         </div>
       </div>

@@ -3,29 +3,42 @@ import React, { useState, useCallback, useEffect, useEffectEvent } from 'react';
 const AuctionTimer = ({ startTime, endTime, status, onTimeUp }) => {
   const [timeLeft, setTimeLeft] = useState('');
 
-    const calculateTime = useCallback(() => {
-      const now = new Date().getTime();
-      // Jika status scheduled, hitung mundur ke start_time
-      // Jika status active, hitung mundur ke end_time
-      const target = status === 'scheduled'
-        ? new Date(startTime).getTime()
-        : new Date(endTime).getTime();
+  const convertDate = (dateString) => {
+    if (!dateString) return null;
+    // console.log(date)
+    const iso = dateString.date.replace(" ", "T") + "Z";
+    const date = new Date(iso);
+    return date;
+  }
 
-      const distance = target - now;
+  const startF = convertDate(startTime);
+  const endF = convertDate(endTime);
+  // console.log(startF.getTime());
+  // console.log(endF);
 
-      if (distance < 0) {
-        // Waktu habis
-        if (onTimeUp) onTimeUp(); // Trigger callback (misal: refresh list)
-        return "00:00:00";
-      }
+  const calculateTime = useCallback(() => {
+    const now = new Date().getTime();
+    const target = status === 'scheduled'
+      ? startF?.getTime()
+      : endF?.getTime()
 
-      // Format HH:MM:SS
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    const distance = target - now;
+    console.log(new Date());
+    console.log(startF);
 
-      return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-    }, [endTime, onTimeUp, startTime, status]);
+    if (distance < 0) {
+      if (onTimeUp) onTimeUp();
+      return "00:00:00";
+    }
+
+    // Format HH:MM:SS
+    //TODO: salah anjeng
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  }, [endF, onTimeUp, startF, status]);
 
   const updateTime = useEffectEvent(() => {
     setTimeLeft(calculateTime());
@@ -33,16 +46,14 @@ const AuctionTimer = ({ startTime, endTime, status, onTimeUp }) => {
 
   useEffect(() => {
 
-    // Initial render
     updateTime();
 
-    // Update setiap 1 detik [cite: 356, 364]
     const interval = setInterval(() => {
       setTimeLeft(calculateTime());
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [startTime, endTime, status, onTimeUp, calculateTime]);
+  }, [startF, endF, status, onTimeUp, calculateTime]);
 
   return (
     <div className={`text-xs font-bold px-2 py-1 rounded-full inline-flex items-center gap-1

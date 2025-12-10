@@ -48,7 +48,7 @@ const AuctionListPage = () => {
 
         <div className="flex border-b border-gray-200 mb-6">
           <button
-            onClick={() => { actions.setStatus('active'); actions.setPage(1); }}
+            onClick={() => { actions.setStatus('active'); actions.setAfterId(null); actions.setBeforeId(null); setPage(1); }}
             className={`pb-3 px-6 text-sm font-semibold transition-colors relative ${
               filters.status === 'active'
                 ? 'text-green-600 border-b-2 border-green-600'
@@ -58,7 +58,7 @@ const AuctionListPage = () => {
             Lelang Aktif
           </button>
           <button
-            onClick={() => { actions.setStatus('scheduled'); actions.setPage(1); }}
+            onClick={() => { actions.setStatus('scheduled'); actions.setAfterId(null); actions.setBeforeId(null); setPage(1); }}
             className={`pb-3 px-6 text-sm font-semibold transition-colors relative ${
               filters.status === 'scheduled'
                 ? 'text-green-600 border-b-2 border-green-600'
