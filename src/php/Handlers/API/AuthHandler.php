@@ -31,6 +31,17 @@ class AuthHandler extends AbstractAPIHandler
         }
     }
 
+    public function handleSelf(Request $request): void
+    {
+        $userId = $_SESSION['user_id'] ?? null;
+        $user = $this->authService->getSelf($userId);
+        if ($user) {
+            $this->json(HTTPStatusCode::OK, "berhasil mendapatkan balance", $user);
+        } else {
+            $this->json(HTTPStatusCode::BadRequest, "gagal mendapatkan balance");
+        }
+    }
+
     public function handleRegister(Request $request): void
     {
         $data = [

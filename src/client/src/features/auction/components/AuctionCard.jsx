@@ -14,7 +14,6 @@ const AuctionCard = ({ auction, onStatusChange }) => {
     <div
       className="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-pointer overflow-hidden flex flex-col h-full"
     >
-      {/* Product Image */}
       <div className="relative aspect-square w-full">
         <img
           src={auction.product.main_image_path || 'assets/placeholder.jpg'}
@@ -22,7 +21,6 @@ const AuctionCard = ({ auction, onStatusChange }) => {
           className="w-full h-full object-cover"
           onError={(e) => {e.currentTarget.src = 'assets/placeholder.jpg'; console.log(e)}}
         />
-        {/* Badge Status */}
         <div className="absolute top-2 right-2">
             <AuctionTimer
                 startTime={auction.start_time}
@@ -52,7 +50,6 @@ const AuctionCard = ({ auction, onStatusChange }) => {
              {formatRupiah(auction.status === 'active' ? auction.current_price : auction.starting_price)}
           </p>
 
-          {/* Bidder Count */}
           <div className="mt-2 flex items-center justify-between text-xs text-gray-400">
              <span>{auction.bidders} Penawar</span>
              {auction.status === 'active' && <span className="text-red-500 font-semibold">Live</span>}

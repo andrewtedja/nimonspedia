@@ -48,6 +48,7 @@ $router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIH
 $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/logout', [App\Handlers\API\AuthHandler::class, 'logout']);
+$router->addRoute(HTTPMethod::GET, '/api/auth/self', [App\Handlers\API\AuthHandler::class, 'handleSelf']);
 $router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHandler::class, 'handleGetAllProductsPaginated']);
 $router->addRoute(HTTPMethod::GET, '/api/products/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductById']);
 $router->addRoute(HTTPMethod::GET, '/api/store/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductsByStoreId']);
@@ -70,6 +71,7 @@ $router->addRoute(HTTPMethod::POST, '/api/checkout', [App\Handlers\API\BuyerTran
 $router->addRoute(HTTPMethod::GET, '/api/orders', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetOrders'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST,'/api/orders/(id)/receive', [App\Handlers\API\BuyerTransactionHandler::class, 'handleReceiveOrder'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET,'/api/auctions', [App\Handlers\API\AuctionHandler::class, 'handleGetAllAuctionsPaginated'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET,'/api/auctions/(id)', [App\Handlers\API\AuctionHandler::class, 'handleGetAuctionById'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 
 // API seller routes
 $router->addRoute(HTTPMethod::GET,'/api/seller/dashboard', [App\Handlers\API\SellerDashboardHandler::class, 'handleDashboard'], [App\Core\Middlewares\SellerAPIMiddleware::class]);

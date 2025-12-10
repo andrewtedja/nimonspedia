@@ -7,3 +7,23 @@ export const getAuctions = async ({ status, limit, search, after_id, before_id})
   const { data } = await axiosPhp.get('/auctions', { params });
   return data; // {auction pagination}
 };
+
+export const getAuctionDetail = async (id) => {
+  const { data } = await axiosPhp.get(`/auctions/${id}`);
+  return data.data;
+};
+
+export const getBidHistory = async ({ id, page }) => {
+  const { data } = await axiosPhp.get(`/auctions/${id}/bids`, { params: { page } });
+  return data.data;
+};
+
+export const placeBid = async ({ auctionId, amount }) => {
+  const { data } = await axiosPhp.post(`/auctions/${auctionId}/bid`, { amount });
+  return data;
+};
+
+export const stopAuction = async ({ auctionId, action }) => {
+  const { data } = await axiosPhp.post(`/auctions/${auctionId}/stop`, { action });
+  return data;
+};

@@ -22,7 +22,9 @@ class AuctionService
 
     public function getAuctionById(int $auctionId): ?Auction
     {
-        return $this->auctionRepository->findById($auctionId);
+        $auction = $this->auctionRepository->findById($auctionId);
+        $auction->product = $this->productService->getProductByID($auction->product_id);
+        return $auction;
     }
 
     public function getPaginatedAuction(int $limit, string $search = "", string $status = '', ?int $afterCursor = null, ?int $beforeCursor = null): array
