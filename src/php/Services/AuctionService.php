@@ -29,7 +29,7 @@ class AuctionService
     {
         $repoData = $this->auctionRepository->findCursorPaginatedAuctions($search, $status, $limit, $afterCursor, $beforeCursor);
         $results = $repoData["results"];
-        $pagination = new CursorPaginator($limit, $repoData["metadata"]["has_next"], $repoData["metadata"]["end_cursor"], $repoData["metadata"]["start_cursor"]);
+        $pagination = new CursorPaginator($limit, $repoData["metadata"]["has_next"], $repoData["metadata"]["end_cursor"], $repoData["metadata"]["start_cursor"], $repoData["metadata"]["is_forward"]);
 
         foreach ($results as $auction) {
             $auction->product = $this->productService->getProductByID($auction->product_id);

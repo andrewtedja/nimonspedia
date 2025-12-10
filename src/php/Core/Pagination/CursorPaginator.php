@@ -13,19 +13,22 @@ class CursorPaginator implements PaginatorInterface
     private bool $hasNext;
     private ?int $afterId;
     private ?int $beforeId;
+    private bool $isForward;
 
     /**
      * @param int $totalItems Jumlah total item yang ada
      * @param int $page Nomor halaman yang diminta (dari Request)
      * @param int $limit Batas item per halaman
      */
-    public function __construct(int $limit, bool $hasNext, ?int $afterId, ?int $beforeId)
+    public function __construct(int $limit, bool $hasNext, ?int $afterId, ?int $beforeId, bool $isForward)
     {
         $this->limit = $this->sanitizeLimit($limit);
         $this->hasNext = $hasNext;
 
         $this->afterId = $afterId;
         $this->beforeId = $beforeId;
+
+        $this->isForward = $isForward;
     }
 
     protected function sanitizeLimit(int $limit): int
@@ -51,7 +54,8 @@ class CursorPaginator implements PaginatorInterface
             "limit" => $this->limit,
             "has_next" => $this->hasNext,
             "after_cursor_id" => $this->afterId,
-            "before_cursor_id" => $this->beforeId
+            "before_cursor_id" => $this->beforeId,
+            "is_forward" => $this->isForward
         ];
     }
 }

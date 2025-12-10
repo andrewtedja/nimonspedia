@@ -83,8 +83,10 @@ class AuctionRepository
 
         $results = array_slice($rawResults, 0, $limit);
 
+        $isForward = true;
         if ($beforeCursor) {
             $results = array_reverse($results);
+            $isForward = false;
         }
 
         // tentukan cursor untuk permintaan selanjutnya
@@ -104,6 +106,7 @@ class AuctionRepository
                 // asumsi: ada previous jika kita tidak berada di halaman pertama
                 'start_cursor' => $startCursor,
                 'end_cursor' => $endCursor,
+                'is_forward' => $isForward,
             ]
         ];
     }

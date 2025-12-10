@@ -13,6 +13,8 @@ import { ProtectedRoute } from "./components/admin/ProtectedRoute";
 import { AdminAuthProvider } from "./contexts/AdminAuthContext";
 import { SocketProvider } from "@/components/common/SocketProvider";
 
+import AuctionListPage from "@/pages/auction/AuctionListPage";
+
 function App() {
 	return (
 		<QueryClientProvider client={queryClient}>
@@ -22,6 +24,7 @@ function App() {
 						<Routes>
 							<Route path="/test" element={<TestHealthPage />} />
 							<Route path="/test2" element={<TestPage />} />
+							<Route path="/auction" element={<AuctionListPage />} />
 							<Route path="/admin/login" element={<AdminLoginPage />} />
 							<Route
 								path="/admin/dashboard"
