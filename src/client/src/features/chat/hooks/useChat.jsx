@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { useSocket, useSocketEvent } from "@/hooks/useSocket";
-import { getRooms, getMessages, sendMessageApi, getUserFeatureFlag, registerPushSubscription } from "../api/client";
+import { getRooms, getMessages, sendMessageApi, getUserFeatureFlag } from "../api/client";
 
 export const useChat = (currentUser) => {
   const { socket, isConnected } = useSocket();
@@ -181,18 +181,75 @@ export const useChat = (currentUser) => {
   }, []);
 
   const enablePush = useCallback(async () => {
-    if (!("Notification" in window)) return null;
-    if (Notification.permission === "default") await Notification.requestPermission();
-    if (Notification.permission !== "granted") return null;
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+      console.warn("Service Worker or Push Manager not supported");
+      return false;
+    }
+
     try {
-      const sub = { browser: "local-notification" };
-      await registerPushSubscription(sub);
+      if (Notification.permission === "default") {
+        await Notification.requestPermission();
+      }
+
+      if (Notification.permission !== "granted") {
+        console.warn("Notification permission denied");
+        return false;
+      }
+
+      const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+      console.log("Service Worker registered:", registration);
+
+      const vapidResponse = await fetch("/api/push/vapid");
+      if (!vapidResponse.ok) {
+        throw new Error("Failed to fetch VAPID public key");
+      }
+
+      const vapidData = await vapidResponse.json();
+      const publicKey = vapidData.data?.publicKey;
+
+      if (!publicKey) {
+        throw new Error("No VAPID public key received");
+      }
+
+      const applicationServerKey = urlBase64ToUint8Array(publicKey);
+
+      const subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey,
+      });
+
+      console.log("Push subscription created:", subscription);
+
+      const subscribeResponse = await fetch("/api/push/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subscription: subscription.toJSON() }),
+      });
+
+      if (!subscribeResponse.ok) {
+        throw new Error("Failed to save subscription to server");
+      }
+
+      console.log("Push subscription saved to server");
       return true;
-    } catch (e) {
-      console.error("Push registration error:", e);
+    } catch (error) {
+      console.error("Error enabling push notifications:", error);
       return false;
     }
   }, []);
+
+  const urlBase64ToUint8Array = (base64String) => {
+    const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+
+    for (let i = 0; i < rawData.length; ++i) {
+      outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+  };
 
   return {
     rooms,
