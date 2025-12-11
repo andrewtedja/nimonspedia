@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Models\AuctionBids;
 use App\Repositories\AuctionBidsRepository;
-
+use App\Core\Pagination\CursorPaginator;
 class AuctionBidsService
 {
 
@@ -37,4 +37,9 @@ class AuctionBidsService
         return $this->auctionBidsRepository->countAllByAuctionId($auctionId);
     }
 
+
+    public function getBidHistory(int $auctionId): array
+    {
+        return $this->auctionBidsRepository->getBidsByAuctionId($auctionId);
+    }
 }

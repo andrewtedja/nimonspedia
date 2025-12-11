@@ -153,24 +153,5 @@ class AuctionRepository
         }
     }
 
-    // Ambil ALL bids with specific auction id
-    public function getBidsByAuctionId(int $auctionId): array
-    {
-        $sql = "SELECT
-                    b.bid_id,
-                    b.auction_id,
-                    b.bidder_id as user_id,
-                    b.bid_amount,
-                    b.bid_time as created_at,
-                    u.name as user_name
-                FROM auction_bids b
-                JOIN user_ u ON b.bidder_id = u.user_id
-                WHERE b.auction_id = :auction_id
-                ORDER BY b.bid_time DESC";
 
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute([':auction_id' => $auctionId]);
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
 }

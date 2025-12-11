@@ -6,12 +6,15 @@ use App\Core\Request;
 use App\Core\HTTPStatusCode;
 use App\Handlers\AbstractAPIHandler;
 use App\Services\AuctionService;
+use App\Services\AuctionBidsService;
+
 
 class AuctionHandler extends AbstractAPIHandler
 {
 
     public function __construct(
         private AuctionService $auctionService,
+        private AuctionBidsService $auctionBidsService,
     )
     {
         parent::__construct();
@@ -51,7 +54,7 @@ class AuctionHandler extends AbstractAPIHandler
                 $auction_r["last_bid_at"] = $auction_r["last_bid_at"]->format('Y-m-d H:i:s');
             }
             if ($auction) {
-                $this->json(HTTPStatusCode::from(200), "succesfully fetched auctiuon", $auction_r);
+                $this->json(HTTPStatusCode::from(200), "succesfully fetched auction", $auction_r);
             } else {
                 $this->json(HTTPStatusCode::from(404), "Invalid auction ID");
             }
@@ -96,6 +99,11 @@ class AuctionHandler extends AbstractAPIHandler
             $quantity = $request->form("qty", 1);
             $startTime = $request->form("start_time", null);
 
+            if($productId <= 0 || $startingPrice <= 0 || $minIncrement <= 0) {
+            $this->json(HTTPStatusCode::BadRequest, 'Invalid input parameters');
+            return;
+            }
+
             $startDateTime = new \DateTime($startTime);
 
             if(!$productId) {
@@ -121,7 +129,7 @@ class AuctionHandler extends AbstractAPIHandler
                 return;
             }
 
-            $bids = $this->auctionService->getBidHistory($auctionId);
+            $bids = $this->auctionBidsService->getBidHistory($auctionId);
 
             $this->json(HTTPStatusCode::OK, "Successfully fetched bid history", ["bids" => $bids]);
 

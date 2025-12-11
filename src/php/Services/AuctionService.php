@@ -70,9 +70,6 @@ class AuctionService
         return $id;
     }
 
-    public function getBidHistory(int $auctionId): array
-    {
-        return $this->auctionRepository->getBidsByAuctionId($auctionId);
-    }
+
 
 }

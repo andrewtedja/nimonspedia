@@ -24,7 +24,9 @@ export default function AuctionDetailPage() {
 					<div className="space-y-4">
 						<div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200">
 							<img
-								src={auction.product.main_image_path || "/assets/placeholder.jpg"}
+								src={
+									auction.product.main_image_path || "/assets/placeholder.jpg"
+								}
 								alt={auction.product.product_name}
 								className="w-full aspect-square object-cover"
 								onError={(e) => {
@@ -63,16 +65,20 @@ export default function AuctionDetailPage() {
 											: "bg-gray-100 text-gray-600"
 									}`}
 								>
-									{auction.status === "active" ? "LIVE" : auction.status.toUpperCase()}
+									{auction.status === "active"
+										? "LIVE"
+										: auction.status.toUpperCase()}
 								</span>
 							</div>
 
 							<div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-5 mb-4 border border-green-200">
 								<div className="flex justify-between items-start">
 									<div>
-										<p className="text-sm text-gray-600 mb-1">Penawaran Tertinggi</p>
+										<p className="text-sm text-gray-600 mb-1">
+											Penawaran Tertinggi
+										</p>
 										<h2 className="text-3xl font-bold text-green-700">
-											Rp {auction.current_price.toLocaleString('id-ID')}
+											Rp {auction.current_price.toLocaleString("id-ID")}
 										</h2>
 										<p className="text-xs text-gray-500 mt-1">
 											{auction.bidders} penawaran
@@ -127,14 +133,18 @@ export default function AuctionDetailPage() {
 						</div>
 
 						<div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-							<h3 className="font-bold text-lg mb-3 text-gray-900">Deskripsi Produk</h3>
+							<h3 className="font-bold text-lg mb-3 text-gray-900">
+								Deskripsi Produk
+							</h3>
 							<div
 								className="prose prose-sm max-w-none text-gray-600"
-								dangerouslySetInnerHTML={{ __html: auction.product.description }}
+								dangerouslySetInnerHTML={{
+									__html: auction.product.description,
+								}}
 							/>
 						</div>
 
-						<BidHistory auctionId={id} currentUserId={user?.id} />
+						<BidHistory auctionId={id} currentUserId={user?.user_id} />
 					</div>
 				</div>
 			</div>
