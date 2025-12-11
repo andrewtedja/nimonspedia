@@ -29,14 +29,14 @@ const AuctionTimer = ({ startTime, endTime, status, onTimeUp }) => {
 
 		// Handle invalid dates
 		if (!target || isNaN(target)) {
-			return "00:00:00";
+			return "SELESAI";
 		}
 
 		const distance = target - now;
 
 		if (distance < 0) {
 			if (onTimeUp) onTimeUp();
-			return "00:00:00";
+			return "SELESAI";
 		}
 
 		// Format HH:MM:SS
@@ -63,19 +63,40 @@ const AuctionTimer = ({ startTime, endTime, status, onTimeUp }) => {
 		return () => clearInterval(interval);
 	}, [startF, endF, status, onTimeUp, calculateTime]);
 
+	const isFinished = timeLeft === "SELESAI";
+
 	return (
 		<div
-			className={`text-xs font-bold px-2 py-1 rounded-full inline-flex items-center gap-1
-      ${
-				status === "active"
-					? "bg-red-100 text-red-600"
-					: "bg-orange-100 text-orange-600"
+			className={`text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg backdrop-blur-sm ${
+				isFinished
+					? "bg-gray-500 text-white border border-gray-400"
+					: status === "active"
+					? "bg-red-600 text-white border border-red-500"
+					: "bg-orange-500 text-white border border-orange-400"
 			}`}
 		>
-			<span className="material-icons text-[10px]">schedule</span>
-			{status === "scheduled"
-				? `Mulai dlm ${timeLeft}`
-				: `Berakhir dlm ${timeLeft}`}
+			{isFinished ? (
+				<div className="flex items-center gap-1.5">
+					<span className="text-sm">✓</span>
+					<span>{timeLeft}</span>
+				</div>
+			) : (
+				<div className="flex items-center gap-1">
+					<svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+						<path
+							fillRule="evenodd"
+							d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+							clipRule="evenodd"
+						/>
+					</svg>
+					<div className="flex flex-col">
+						<span className="text-[10px] opacity-90">
+							{status === "scheduled" ? "Dimulai dalam" : "Berakhir dalam"}
+						</span>
+						<span className="font-mono text-sm">{timeLeft}</span>
+					</div>
+				</div>
+			)}
 		</div>
 	);
 };
