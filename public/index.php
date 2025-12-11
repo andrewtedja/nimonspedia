@@ -82,6 +82,10 @@ $router->addRoute(HTTPMethod::POST, '/api/seller/products/(id)/update', [App\Han
 $router->addRoute(HTTPMethod::POST, '/api/seller/store/update', [App\Handlers\API\SellerStoreHandler::class, 'handleUpdateStore'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET, '/api/seller/store/balance', [App\Handlers\API\SellerStoreHandler::class, 'handleGetStoreBalance'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 
+$router->addRoute(HTTPMethod::POST,'/api/seller/auctions', [App\Handlers\API\AuctionHandler::class, 'handleCreateAuction'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET,'/api/seller/auctions/(id)', [App\Handlers\API\AuctionHandler::class, 'handleGetAuctionById'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET,'/api/seller/auctions-product/(id)', [App\Handlers\API\AuctionHandler::class, 'handleGetAuctionByProductId'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
+
 $router->addRoute(HTTPMethod::GET, '/api/seller/orders', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrders'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET, '/api/seller/orders/(order_id)', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrderDetail'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST, '/api/seller/orders/(order_id)/approve', [App\Handlers\API\SellerOrderHandler::class, 'handleApproveOrder'], [App\Core\Middlewares\SellerAPIMiddleware::class]);

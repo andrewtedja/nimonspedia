@@ -23,8 +23,6 @@ const AuctionTimer = ({ startTime, endTime, status, onTimeUp }) => {
       : endF?.getTime()
 
     const distance = target - now;
-    console.log(new Date());
-    console.log(startF);
 
     if (distance < 0) {
       if (onTimeUp) onTimeUp();

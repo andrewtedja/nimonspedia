@@ -61,6 +61,19 @@ class AuctionBidsRepository
         return $bids;
     }
 
+    public function findLatestByAuctionId(int $id): ?AuctionBids
+    {
+        $sql = "SELECT *
+                FROM {$this->tableName}
+                WHERE auction_id = :id
+                ORDER BY bid_time DESC
+                LIMIT 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        $data = $stmt->fetch();
+        return $data ? new AuctionBids($data) : null;
+    }
+
     public function countAllByAuctionId(int $id): int
     {
         $sql = "SELECT COUNT(*)

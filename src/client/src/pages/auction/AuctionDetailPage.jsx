@@ -71,7 +71,9 @@ export default function AuctionDetailPage() {
                   </h2>
                </div>
                <LiveTimer
-                  lastBidTime={new Date()}
+                  lastBidTime={auction.last_bid_at}
+                  startTime={auction.start_time?.date}
+                  endTime={auction.end_time?.date}
                   status={auction.status}
                   serverTimeOffset={serverOffset}
                />

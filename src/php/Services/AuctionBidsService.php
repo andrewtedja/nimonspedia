@@ -27,6 +27,11 @@ class AuctionBidsService
         return $this->auctionBidsRepository->findAllByAuctionId($auctionId);
     }
 
+    public function getLatestAuctionBidsByAuctionId(int $auctionId): ?AuctionBids
+    {
+        return $this->auctionBidsRepository->findLatestByAuctionId($auctionId);
+    }
+
     public function getAuctionBidsCountByAuctionId(int $auctionId): int
     {
         return $this->auctionBidsRepository->countAllByAuctionId($auctionId);

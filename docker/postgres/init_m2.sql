@@ -6,8 +6,8 @@ CREATE TABLE IF NOT EXISTS auctions (
     current_price INTEGER NOT NULL CHECK (current_price >= starting_price),
     min_increment INTEGER NOT NULL CHECK (min_increment > 0),
     quantity INTEGER NOT NULL CHECK (quantity > 0),
-    start_time TIMESTAMP NOT NULL,
-    end_time TIMESTAMP,
+    start_time TIMESTAMPTZ NOT NULL,
+    end_time TIMESTAMPTZ,
     status VARCHAR(20) NOT NULL CHECK (status IN ('scheduled', 'active', 'ended', 'cancelled')) DEFAULT 'scheduled',
     winner_id INTEGER REFERENCES user_(user_id) ON DELETE SET NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP

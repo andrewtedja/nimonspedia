@@ -12,38 +12,43 @@ import GlobalSettingsPage from "./pages/admin/GlobalSettingsPage";
 import { ProtectedRoute } from "./components/admin/ProtectedRoute";
 import { AdminAuthProvider } from "./contexts/AdminAuthContext";
 import { SocketProvider } from "@/components/common/SocketProvider";
+import { AuthProvider } from "@/components/common/AuthProvider";
 
 import AuctionListPage from "@/pages/auction/AuctionListPage";
+import AuctionDetailPage from "./pages/auction/AuctionDetailPage";
 
 function App() {
 	return (
 		<QueryClientProvider client={queryClient}>
 			<SocketProvider>
 				<AdminAuthProvider>
-					<div className="h-screen bg-gray">
-						<Routes>
-							<Route path="/test" element={<TestHealthPage />} />
-							<Route path="/test2" element={<TestPage />} />
-							<Route path="/auction" element={<AuctionListPage />} />
-							<Route path="/admin/login" element={<AdminLoginPage />} />
-							<Route
-								path="/admin/dashboard"
-								element={
-									<ProtectedRoute>
-										<UserManagementPage />
-									</ProtectedRoute>
-								}
-							/>
-							<Route
-								path="/admin/settings"
-								element={
-									<ProtectedRoute>
-										<GlobalSettingsPage />
-									</ProtectedRoute>
-								}
-							/>
-						</Routes>
-					</div>
+					<AuthProvider>
+						<div className="h-screen bg-gray">
+							<Routes>
+								<Route path="/test" element={<TestHealthPage />} />
+								<Route path="/test2" element={<TestPage />} />
+								<Route path="/auction" element={<AuctionListPage />} />
+								<Route path="/auction/:id" element={<AuctionDetailPage />} />
+								<Route path="/admin/login" element={<AdminLoginPage />} />
+								<Route
+									path="/admin/dashboard"
+									element={
+										<ProtectedRoute>
+											<UserManagementPage />
+										</ProtectedRoute>
+									}
+								/>
+								<Route
+									path="/admin/settings"
+									element={
+										<ProtectedRoute>
+											<GlobalSettingsPage />
+										</ProtectedRoute>
+									}
+								/>
+							</Routes>
+						</div>
+					</AuthProvider>
 				</AdminAuthProvider>
 			</SocketProvider>
 		</QueryClientProvider>

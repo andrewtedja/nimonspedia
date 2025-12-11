@@ -8,7 +8,7 @@ const BidInput = ({ auction, userBalance, onBid, isBidding }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (isValid) onBid({ auctionId: auction.id, amount });
+    if (isValid) onBid({ auctionId: auction.auction_id, amount });
   };
 
   if (auction.status !== 'active') return null;

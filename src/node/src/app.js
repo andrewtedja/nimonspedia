@@ -6,6 +6,7 @@ import routes from './routes/index.js';
 import { initSocket } from './sockets/socketManager.js';
 import { globalErrorHandler } from './middlewares/errorMiddleware.js';
 import cookieParser from 'cookie-parser';
+import { startAuctionScheduler } from './services/auctionScheduler.js';
 
 dotenv.config();
 
@@ -30,5 +31,7 @@ app.use((req, res, next) => {
 });
 
 app.use(globalErrorHandler);
+
+startAuctionScheduler(io);
 
 export default httpServer;

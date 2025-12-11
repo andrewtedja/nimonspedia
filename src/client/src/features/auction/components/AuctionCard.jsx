@@ -8,11 +8,12 @@ const formatRupiah = (number) => {
 };
 
 const AuctionCard = ({ auction, onStatusChange }) => {
-  const _navigate = useNavigate();
+  const navigate = useNavigate();
 
   return (
     <div
       className="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-pointer overflow-hidden flex flex-col h-full"
+      onClick={() => {navigate('/auction/'+auction.auction_id)}}
     >
       <div className="relative aspect-square w-full">
         <img

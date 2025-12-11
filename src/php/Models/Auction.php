@@ -11,7 +11,8 @@ class Auction extends BaseModel
     public int $min_increment;
     public int $quantity;
     public \DateTime $start_time;
-    public ?\DateTime $end_time;
+    public ?\DateTime $end_time = null;
+    public ?\DateTime $last_bid_at = null;
     public string $status;
     public ?int $winner_id;
     public ?int $bidders;

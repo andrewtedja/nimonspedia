@@ -23,6 +23,19 @@ class AuctionService
     public function getAuctionById(int $auctionId): ?Auction
     {
         $auction = $this->auctionRepository->findById($auctionId);
+        if ($auction == null) return null;
+        $auction->product = $this->productService->getProductByID($auction->product_id);
+        $latestBid = $this->auctionBidsService->getLatestAuctionBidsByAuctionId($auctionId);
+        if($latestBid) {
+            $auction->last_bid_at = $latestBid->bid_time;
+        }
+        return $auction;
+    }
+
+    public function getAuctionByProductId(int $productId): ?Auction
+    {
+        $auction = $this->auctionRepository->findByProductId($productId);
+        if ($auction == null) return null;
         $auction->product = $this->productService->getProductByID($auction->product_id);
         return $auction;
     }
@@ -39,6 +52,22 @@ class AuctionService
         }
 
         return [$results, $pagination];
+
+    }
+
+
+    public function createAuction($productId, $startingPrice, $minIncrement, $quantity, $startDateTime): int {
+        $auction = new Auction();
+        $auction->product_id = $productId;
+        $auction->starting_price = $startingPrice;
+        $auction->current_price = $startingPrice;
+        $auction->min_increment = $minIncrement;
+        $auction->quantity = $quantity;
+        $auction->start_time = $startDateTime;
+
+        $auction->status = "scheduled";
+        $id = $this->auctionRepository->save($auction);
+        return $id;
     }
 
 }

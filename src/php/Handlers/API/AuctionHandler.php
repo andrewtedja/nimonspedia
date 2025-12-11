@@ -45,6 +45,34 @@ class AuctionHandler extends AbstractAPIHandler
             }
 
             $auction = $this->auctionService->getAuctionById($auction_id);
+            $auction_r = (array) $auction;
+            $auction_r["server_time"] = date('Y-m-d H:i:s');
+            if(isset($auction_r["last_bid_at"])) {
+                $auction_r["last_bid_at"] = $auction_r["last_bid_at"]->format('Y-m-d H:i:s');
+            }
+            if ($auction) {
+                $this->json(HTTPStatusCode::from(200), "succesfully fetched auctiuon", $auction_r);
+            } else {
+                $this->json(HTTPStatusCode::from(404), "Invalid auction ID");
+            }
+
+        } catch (\Exception $e) {
+
+            $this->json(HTTPStatusCode::InternalServerError, "failed to fetch auction: ". $e->getMessage());
+        }
+    }
+
+    public function handleGetAuctionByProductId(Request $request): void
+    {
+        try {
+            $product_id = $request->params("id", null);
+
+            if ($product_id === null) {
+                $this->json(HTTPStatusCode::InternalServerError, "Invalid product ID: " . $product_id);
+                return;
+            }
+
+            $auction = $this->auctionService->getAuctionByProductId($product_id);
             if ($auction) {
                 $this->json(HTTPStatusCode::from(200), "succesfully fetched auctiuon", $auction);
             } else {
@@ -55,6 +83,31 @@ class AuctionHandler extends AbstractAPIHandler
 
             // response pakai json: status 500 (internal server error), error message, tanpa data
             $this->json(HTTPStatusCode::InternalServerError, "failed to fetch auction: ". $e->getMessage());
+        }
+    }
+
+    public function handleCreateAuction(Request $request): void
+    {
+
+        try {
+            $productId = $request->form("product_id", null);
+            $startingPrice = $request->form("starting_price", null);
+            $minIncrement = $request->form("min_increment", null);
+            $quantity = $request->form("qty", 1);
+            $startTime = $request->form("start_time", null);
+
+            $startDateTime = new \DateTime($startTime);
+
+            if(!$productId) {
+                $this->json(HTTPStatusCode::BadRequest, 'Failed. Product ID is required.');
+            }
+
+            $id = $this->auctionService->createAuction($productId, $startingPrice, $minIncrement, $quantity, $startDateTime);
+
+            $this->json(HTTPStatusCode::Created, 'Success', $id);
+
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::from(500), $e->getMessage());
         }
     }
 

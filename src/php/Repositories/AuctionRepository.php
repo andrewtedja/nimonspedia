@@ -30,6 +30,16 @@ class AuctionRepository
         return $data ? new Auction($data) : null;
     }
 
+    public function findByProductId(int $id): ?Auction
+    {
+        $sql = "SELECT * FROM {$this->tableName} WHERE product_id = :id AND (status = 'scheduled' OR status = 'active')";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        $data = $stmt->fetch();
+
+        return $data ? new Auction($data) : null;
+    }
+
     public function findAll(): array
     {
         $stmt = $this->db->query("SELECT * FROM {$this->tableName}");
@@ -109,5 +119,37 @@ class AuctionRepository
                 'is_forward' => $isForward,
             ]
         ];
+    }
+
+    public function save(Auction $auction): int
+    {
+        $this->db->beginTransaction(); // rollback all transactions if one fails
+
+        try {
+            $sql = "INSERT INTO {$this->tableName}
+                    (product_id, starting_price, current_price, min_increment, quantity, start_time, end_time, status)
+                    VALUES (:product_id, :starting_price, :current_price, :min_increment, :quantity, :start_time, :end_time, :status)
+                    RETURNING auction_id";
+
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute([
+                ':product_id' => $auction->product_id,
+                ':starting_price' => $auction->starting_price,
+                ':current_price' => $auction->current_price,
+                ':min_increment' => $auction->min_increment,
+                ':quantity' => $auction->quantity,
+                ':start_time' => $auction->start_time->format('Y-m-d H:i:s.u'),
+                ':end_time' => $auction->end_time ? $auction->end_time->format('Y-m-d H:i:s.u') : null,
+                ':status' => $auction->status,
+            ]);
+
+            $auctionId = $stmt->fetchColumn();
+            $this->db->commit();
+            return $auctionId;
+
+        } catch (\Exception $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
     }
 }

@@ -2,6 +2,7 @@ import { Server } from 'socket.io';
 import { registerDummyHandler } from './handlers/dummyHandler.js';
 import { socketCookieParser } from '../middlewares/socketCookieParser.js';
 import { requirePhpSessionSocket } from '../middlewares/sessionAuth.js';
+import { registerAuctionHandlers } from "./handlers/auctionHandler.js"
 
 export const initSocket = (httpServer) => {
     const io = new Server(httpServer, {
@@ -21,6 +22,7 @@ export const initSocket = (httpServer) => {
 
         // register socket handlers
         registerDummyHandler(io, socket);
+        registerAuctionHandlers(io, socket);
 
         socket.on('disconnect', () => {
             console.log('User disconnected');
