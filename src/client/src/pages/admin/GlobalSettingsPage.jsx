@@ -106,7 +106,7 @@ function FlagCard({ title, description, isEnabled, onToggle, isLoading }) {
 					onClick={onToggle}
 					disabled={isLoading}
 					className={`relative inline-flex h-6 w-11 items-center rounded-full ${
-						isEnabled ? "bg-[#03AC0E]" : "bg-neutral-300"
+						isEnabled ? "bg-[#03AC0E]" : "bg-red-400"
 					} ${isLoading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
 				>
 					<span
