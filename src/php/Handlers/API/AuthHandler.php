@@ -54,6 +54,12 @@ class AuthHandler extends AbstractAPIHandler
             'store-description' => $request->form('store-description') ?? null,
         ];
 
+        if ($data['role'] === 'SELLER') {
+            if (!isset($_FILES['logo']) || $_FILES['logo']['error'] !== UPLOAD_ERR_OK) {
+                $this->json(HTTPStatusCode::BadRequest, "Logo toko wajib diupload untuk seller.");
+                return;
+            }
+        }
 
         // Logo upload
         if (isset($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
@@ -66,15 +72,15 @@ class AuthHandler extends AbstractAPIHandler
                 return;
             }
 
-            // Upload folder: /uploads/store-logo/
-            $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/store-logo/';
+            // Upload folder: /uploads/store/
+            $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/store/';
             if (!is_dir($uploadDir)) {
                 mkdir($uploadDir, 0755, true);
             }
 
             $slug = preg_replace('/[^a-z0-9]+/i', '-', strtolower($data['store-name'] ?? 'store'));
             $filename = $slug . '-' . uniqid() . '.' . $ext;
-            $filePath = '/uploads/store-logo/' . $filename;
+            $filePath = '/uploads/store/' . $filename;
 
             // Move uploaded file
             if (!move_uploaded_file($file['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . $filePath)) {

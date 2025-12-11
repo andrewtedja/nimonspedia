@@ -22,7 +22,7 @@ class AuctionBidsRepository
      */
     public function findById(int $id): ?AuctionBids
     {
-        $sql = "SELECT * FROM {$this->tableName} WHERE bid_d = :id";
+        $sql = "SELECT * FROM {$this->tableName} WHERE bid_id = :id";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':id' => $id]);
         $data = $stmt->fetch();
@@ -54,8 +54,8 @@ class AuctionBidsRepository
         $data = $stmt->fetchAll();
 
         $bids = [];
-        foreach($bids as $bid) {
-            $bids[] = new AuctionBids($bid);
+        foreach($data as $bidRow) {
+            $bids[] = new AuctionBids($bidRow);
         }
 
         return $bids;

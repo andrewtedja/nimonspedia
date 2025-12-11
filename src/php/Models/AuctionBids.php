@@ -29,7 +29,7 @@ class AuctionBids extends BaseModel
             $this->updated_at = new \DateTime();
         }
         if (!isset($this->bid_time)) {
-            $this->updated_at = new \DateTime();
+            $this->bid_time = new \DateTime();
         }
     }
 }
