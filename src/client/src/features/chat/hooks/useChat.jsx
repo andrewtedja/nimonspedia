@@ -155,8 +155,11 @@ export const useChat = (currentUser) => {
   const markRead = useCallback(
     (messageId) => {
       if (!selectedRoom || !isConnected) return;
-      const roomId = selectedRoom.room_id || selectedRoom.id;
-      socket.emit("read-message", { roomId, messageId });
+      socket.emit("read-message", {
+        storeId: selectedRoom.store_id,
+        buyerId: selectedRoom.buyer_id,
+        messageId,
+      });
     },
     [isConnected, selectedRoom, socket]
   );

@@ -27,6 +27,11 @@
                 </div>
             </div>
         </div>
+        <div class="store-actions">
+            <button class="btn btn-secondary" id="chat-store-btn" data-store-id="<?= $store_id ?>">
+                Chat dengan Penjual
+            </button>
+        </div>
     </header>
 
     <div class="discovery-layout">
