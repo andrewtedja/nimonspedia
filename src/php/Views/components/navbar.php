@@ -63,6 +63,9 @@ $balance = 1234001;
 
         <div class="navbar-right">
             <div class="profile-menu">
+                <a aria-label="auctions" href="/auction" class="nav-link <?= str_starts_with($currentPath, '/auction') ? 'active' : '' ?>">
+                    Lelang
+                </a>
                 <?php if ($loggedIn): ?>
                     <?php if ($role === "BUYER"): ?>
                         <a aria-label="cart" href="/cart" class="nav-link <?= str_starts_with($currentPath, '/cart') ? 'active' : '' ?>">
@@ -115,10 +118,10 @@ $balance = 1234001;
                             <span class="hamburger-line"></span>
                             <span class="hamburger-line"></span>
                         </button>
-                    </div>  
+                    </div>
                 <?php endif; ?>
             </div>
-         
+
         </div>
     </div>
     <?php if ($loggedIn && $role === 'BUYER'): ?>
