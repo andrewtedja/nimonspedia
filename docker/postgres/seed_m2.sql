@@ -18,13 +18,13 @@ ON CONFLICT (email) DO NOTHING;
 INSERT INTO auctions (product_id, starting_price, current_price, min_increment, quantity, start_time, end_time, status, winner_id)
 VALUES
 -- Active
-(1, 500000, 750000, 50000, 1, NOW() - INTERVAL '2 hours', NULL, 'active', NULL),
-(3, 1000000, 1200000, 100000, 2, NOW() - INTERVAL '1 hour', NULL, 'active', NULL),
-(5, 300000, 300000, 25000, 1, NOW() - INTERVAL '30 minutes', NULL, 'active', NULL),
+(1, 500000, 750000, 50000, 1, NOW() - INTERVAL '2 hours', NOW() + INTERVAL '3 hours', 'active', NULL),
+(3, 1000000, 1200000, 100000, 2, NOW() - INTERVAL '1 hour', NOW() + INTERVAL '4 hours', 'active', NULL),
+(5, 300000, 300000, 25000, 1, NOW() - INTERVAL '30 minutes', NOW() + INTERVAL '2 hours', 'active', NULL),
 
 -- Scheduled
-(7, 800000, 800000, 75000, 1, NOW() + INTERVAL '2 hours', NULL, 'scheduled', NULL),
-(9, 1500000, 1500000, 150000, 3, NOW() + INTERVAL '1 day', NULL, 'scheduled', NULL),
+(7, 800000, 800000, 75000, 1, NOW() + INTERVAL '2 hours', NOW() + INTERVAL '5 hours', 'scheduled', NULL),
+(9, 1500000, 1500000, 150000, 3, NOW() + INTERVAL '1 day', NOW() + INTERVAL '1 day 3 hours', 'scheduled', NULL),
 
 -- Ended (winners = buyer_id 4 or 5)
 (2, 600000, 900000, 50000, 1, NOW() - INTERVAL '3 days', NOW() - INTERVAL '1 day', 'ended', 4),
