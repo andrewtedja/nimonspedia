@@ -23,31 +23,40 @@ function App() {
 			<SocketProvider>
 				<AdminAuthProvider>
 					<AuthProvider>
-						<div className="h-screen bg-gray">
-							<Routes>
-								<Route path="/test" element={<TestHealthPage />} />
-								<Route path="/test2" element={<TestPage />} />
-								<Route path="/auction" element={<AuctionListPage />} />
-								<Route path="/auction/:id" element={<AuctionDetailPage />} />
-								<Route path="/admin/login" element={<AdminLoginPage />} />
-								<Route
-									path="/admin/dashboard"
-									element={
-										<ProtectedRoute>
-											<UserManagementPage />
-										</ProtectedRoute>
-									}
-								/>
-								<Route
-									path="/admin/settings"
-									element={
-										<ProtectedRoute>
-											<GlobalSettingsPage />
-										</ProtectedRoute>
-									}
-								/>
-							</Routes>
-						</div>
+						<Routes>
+							<Route path="/admin/login" element={<AdminLoginPage />} />
+							<Route
+								path="/admin/dashboard"
+								element={
+									<ProtectedRoute>
+										<UserManagementPage />
+									</ProtectedRoute>
+								}
+							/>
+							<Route
+								path="/admin/settings"
+								element={
+									<ProtectedRoute>
+										<GlobalSettingsPage />
+									</ProtectedRoute>
+								}
+							/>
+
+							<Route
+								path="/*"
+								element={
+									<div className="min-h-screen bg-gray-50">
+										<Navbar />
+										<Routes>
+											<Route path="/test" element={<TestHealthPage />} />
+											<Route path="/test2" element={<TestPage />} />
+											<Route path="/auction" element={<AuctionListPage />} />
+											<Route path="/auction/:id" element={<AuctionDetailPage />} />
+										</Routes>
+									</div>
+								}
+							/>
+						</Routes>
 					</AuthProvider>
 				</AdminAuthProvider>
 			</SocketProvider>
