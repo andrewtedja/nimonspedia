@@ -72,6 +72,7 @@ $router->addRoute(HTTPMethod::GET, '/api/orders', [App\Handlers\API\BuyerTransac
 $router->addRoute(HTTPMethod::POST,'/api/orders/(id)/receive', [App\Handlers\API\BuyerTransactionHandler::class, 'handleReceiveOrder'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET,'/api/auctions', [App\Handlers\API\AuctionHandler::class, 'handleGetAllAuctionsPaginated']);
 $router->addRoute(HTTPMethod::GET,'/api/auctions/(id)', [App\Handlers\API\AuctionHandler::class, 'handleGetAuctionById']);
+$router->addRoute(HTTPMethod::GET,'/api/auctions/(id)/bids', [App\Handlers\API\AuctionHandler::class, 'handleGetBidHistory']);
 
 // API seller routes
 $router->addRoute(HTTPMethod::GET,'/api/seller/dashboard', [App\Handlers\API\SellerDashboardHandler::class, 'handleDashboard'], [App\Core\Middlewares\SellerAPIMiddleware::class]);

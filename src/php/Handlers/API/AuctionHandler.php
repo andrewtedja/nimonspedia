@@ -111,4 +111,23 @@ class AuctionHandler extends AbstractAPIHandler
         }
     }
 
+    public function handleGetBidHistory(Request $request): void
+    {
+        try {
+            $auctionId = $request->params("id", null);
+
+            if ($auctionId === null) {
+                $this->json(HTTPStatusCode::BadRequest, "Invalid auction ID");
+                return;
+            }
+
+            $bids = $this->auctionService->getBidHistory($auctionId);
+
+            $this->json(HTTPStatusCode::OK, "Successfully fetched bid history", ["bids" => $bids]);
+
+        } catch (\Exception $e) {
+            $this->json(HTTPStatusCode::InternalServerError, "Failed to fetch bid history: " . $e->getMessage());
+        }
+    }
+
 }
