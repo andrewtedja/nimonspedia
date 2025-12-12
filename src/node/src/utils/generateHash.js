@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 
-const plaintext = "Mod123@";
+const plaintext = "Password123@";
 
 const run = async () => {
 	const saltRounds = 10;

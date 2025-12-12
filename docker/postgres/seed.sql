@@ -71,16 +71,16 @@ VALUES
 -- Sellers (10 accounts)
 INSERT INTO user_ (email, password, role, name, address, balance)
 VALUES
-('seller1@example.com',  '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 1',  'Jl. Mawar No. 1', 0),
-('seller2@example.com',  '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 2',  'Jl. Mawar No. 2', 0),
-('seller3@example.com',  '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 3',  'Jl. Mawar No. 3', 0),
-('seller4@example.com',  '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 4',  'Jl. Mawar No. 4', 0),
-('seller5@example.com',  '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 5',  'Jl. Mawar No. 5', 0),
-('seller6@example.com',  '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 6',  'Jl. Mawar No. 6', 0),
-('seller7@example.com',  '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 7',  'Jl. Mawar No. 7', 0),
-('seller8@example.com',  '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 8',  'Jl. Mawar No. 8', 0),
-('seller9@example.com',  '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 9',  'Jl. Mawar No. 9', 0),
-('seller10@example.com', '$2y$10$91VpsA4eLKpbzmQ8jc3SI.V2k39TM7euvPDDtx8W8mgRysTfN5gDC', 'SELLER', 'Seller 10', 'Jl. Mawar No. 10', 0)
+('seller1@example.com',  '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 1',  'Jl. Mawar No. 1', 0),
+('seller2@example.com',  '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 2',  'Jl. Mawar No. 2', 0),
+('seller3@example.com',  '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 3',  'Jl. Mawar No. 3', 0),
+('seller4@example.com',  '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 4',  'Jl. Mawar No. 4', 0),
+('seller5@example.com',  '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 5',  'Jl. Mawar No. 5', 0),
+('seller6@example.com',  '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 6',  'Jl. Mawar No. 6', 0),
+('seller7@example.com',  '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 7',  'Jl. Mawar No. 7', 0),
+('seller8@example.com',  '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 8',  'Jl. Mawar No. 8', 0),
+('seller9@example.com',  '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 9',  'Jl. Mawar No. 9', 0),
+('seller10@example.com', '$2b$10$/l8t44Tb8x36hUH7CbUevOzhV49WrikQJr5q.0JeyDXTcceg9fhmC', 'SELLER', 'Seller 10', 'Jl. Mawar No. 10', 0)
 ON CONFLICT (email) DO NOTHING;
 
 INSERT INTO store (user_id, store_name, store_description, store_logo_path, balance)

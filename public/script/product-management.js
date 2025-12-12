@@ -132,9 +132,11 @@ document.addEventListener("DOMContentLoaded", function () {
 				try {
 					const res = JSON.parse(xhr.responseText);
 
-					if (xhr.status === 200 && res.success) {
+					if (xhr.status === 201 && res.success) {
 						showToast("Auction saved!", "success");
 						modal.classList.add("hidden");
+						form.reset();
+						resultBox.classList.add("hidden");
 					} else {
 						// show reason
 						const message = res.message || "Failed to save auction.";
