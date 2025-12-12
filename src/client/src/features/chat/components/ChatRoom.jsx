@@ -28,6 +28,9 @@ export default function ChatRoom({ currentUser, contextProductId, contextStoreId
 
   const [text, setText] = useState("");
   const messagesEndRef = useRef(null);
+  // console.log("mamamamama")
+  // console.log(contextStoreId);
+  // console.log(createOrSelectRoom);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });

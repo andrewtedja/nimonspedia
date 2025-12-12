@@ -246,7 +246,7 @@ contentDiv.addEventListener("click", function (e) {
         const btn = e.target.classList.contains("store-chat-btn") ? e.target : e.target.closest(".store-chat-btn");
         const storeId = btn.dataset.storeId;
         if (storeId) {
-            window.location.href = `/chat?store=${storeId}`;
+            window.location.href = `/chat?store_id=${storeId}`;
         } else {
             showToast("Gagal membuka chat. Store ID tidak ditemukan.", "error");
         }

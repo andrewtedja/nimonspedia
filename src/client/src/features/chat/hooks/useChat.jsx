@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useSocket, useSocketEvent } from "@/hooks/useSocket";
-import { getRooms, getMessages, sendMessageApi } from "../api/client";
+import { getRooms, getMessages, sendMessageApi, getUserFeatureFlag, createRoom } from "../api/client";
 
 export const useChat = (currentUser) => {
   const { socket, isConnected } = useSocket();
@@ -16,6 +16,8 @@ export const useChat = (currentUser) => {
   useEffect(() => {
     selectedRoomRef.current = selectedRoom;
   }, [selectedRoom]);
+
+
 
   const refreshRooms = useCallback(async () => {
     setIsLoadingRooms(true);
@@ -37,6 +39,32 @@ export const useChat = (currentUser) => {
       setIsLoadingRooms(false);
     }
   }, []);
+
+  const createOrSelectRoom = useCallback(
+    async (storeId) => {
+      const existing = rooms.find((r) => Number(r.store_id) === Number(storeId));
+
+      if (existing) {
+        selectRoom(existing);
+        return existing;
+      }
+
+      try {
+        const newRoom = await createRoom(storeId);
+
+        if (newRoom) {
+          await refreshRooms();
+
+          selectRoom(newRoom);
+          return newRoom;
+        }
+      } catch (err) {
+        console.error("Error creating/selecting room:", err);
+      }
+                return null;
+    },
+    []
+  );
 
   // panggil refreshRooms saat komponen dimount
   useEffect(() => {
@@ -131,7 +159,8 @@ export const useChat = (currentUser) => {
     sendMessage,
     setTyping,
     canSend,
-    refreshRooms
+    refreshRooms,
+    createOrSelectRoom
   };
 };
 
