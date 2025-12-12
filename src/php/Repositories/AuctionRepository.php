@@ -69,6 +69,15 @@ class AuctionRepository
             $params[':cursor_id'] = $beforeCursor;
             $orderByDirection = 'DESC';
         }
+        if ($search) {
+            $search_where[] = "product_name ILIKE :searchproduct";
+            $params[":searchproduct"] = '%' . $search . '%';
+
+            $search_where[] = "store_name ILIKE :searchstore";
+            $params[":searchstore"] = '%' . $search . '%';
+
+            $conditions[] = '(' . implode(' OR ', $search_where) . ')';
+        }
 
         if ($status) {
             $conditions[] = "status = :status";
@@ -76,8 +85,12 @@ class AuctionRepository
         }
 
         $whereClause = empty($conditions) ? '' : ('WHERE ' . implode(' AND ', $conditions));
+        $joinClause = ($search !== '') ? '
+                JOIN (SELECT product_id, store_id, product_name FROM product) AS p ON a.product_id = p.product_id
+                JOIN (SELECT store_id, store_name FROM store) AS s ON s.store_id = p.store_id' : '';
 
-        $sql = "SELECT * FROM {$this->tableName}
+        $sql = "SELECT a.* FROM {$this->tableName} AS a
+                {$joinClause}
                 {$whereClause}
                 ORDER BY auction_id {$orderByDirection}
                 LIMIT :limit";
