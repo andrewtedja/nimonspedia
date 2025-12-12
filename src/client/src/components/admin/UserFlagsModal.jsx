@@ -128,8 +128,8 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 									<textarea
 										value={data.reason}
 										onChange={(e) => updateReason(name, e.target.value)}
-										placeholder="Reason for disabling (min 20 characters)..."
-									minLength={20}
+										placeholder="Reason for disabling (min 10 characters)..."
+										minLength={10}
 										rows={2}
 										required
 										className="w-full px-3 py-2 text-sm border rounded focus:outline-none "

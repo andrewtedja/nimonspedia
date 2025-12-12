@@ -140,7 +140,11 @@ export const getGlobalFeatureFlags = async () => {
 /**
  * Update global feature flag
  */
-export const updateGlobalFeatureFlag = async (featureName, isEnabled) => {
+export const updateGlobalFeatureFlag = async (
+	featureName,
+	isEnabled,
+	reason
+) => {
 	const validFlags = ["checkout_enabled", "chat_enabled", "auction_enabled"];
 
 	if (!validFlags.includes(featureName)) {
@@ -151,7 +155,13 @@ export const updateGlobalFeatureFlag = async (featureName, isEnabled) => {
 		throw new Error("is_enabled must be a boolean");
 	}
 
-	await adminRepository.updateGlobalFeatureFlag(featureName, isEnabled);
+	if (!isEnabled && (!reason || reason.trim().length < 20)) {
+		throw new Error(
+			"Reason must be at least 20 characters when disabling a feature"
+		);
+	}
+
+	await adminRepository.updateGlobalFeatureFlag(featureName, isEnabled, reason);
 
 	const updatedFlags = await adminRepository.getGlobalFeatureFlags();
 	return updatedFlags;
