@@ -27,38 +27,38 @@ Dibangun menggunakan **HTML, CSS, dan JavaScript vanilla** di sisi client dan PH
 
 ### **Multi-Role System**
 
--   **Guest**: Dapat melihat katalog produk dan detail toko tanpa login
--   **Buyer**: Dapat berbelanja, mengelola keranjang, dan melacak pesanan
--   **Seller**: Dapat mengelola toko, produk, dan pesanan pelanggan
+- **Guest**: Dapat melihat katalog produk dan detail toko tanpa login
+- **Buyer**: Dapat berbelanja, mengelola keranjang, dan melacak pesanan
+- **Seller**: Dapat mengelola toko, produk, dan pesanan pelanggan
 
 ### **Shopping Experience**
 
--   Product discovery dengan search, filter kategori, dan range harga
--   Shopping cart dengan persistent storage
--   Checkout system dengan balance management
--   Order tracking dengan multiple status (waiting approval, approved, on delivery, received, rejected)
+- Product discovery dengan search, filter kategori, dan range harga
+- Shopping cart dengan persistent storage
+- Checkout system dengan balance management
+- Order tracking dengan multiple status (waiting approval, approved, on delivery, received, rejected)
 
 ### **Seller Dashboard**
 
--   Product management (CRUD operations)
--   Order management dengan approval system
--   Store profile customization
--   Balance tracking
+- Product management (CRUD operations)
+- Order management dengan approval system
+- Store profile customization
+- Balance tracking
 
 ### **Security Features**
 
--   Password hashing untuk keamanan akun
--   Session-based authentication
--   Role-based access control
--   Input validation (client-side & server-side)
+- Password hashing untuk keamanan akun
+- Session-based authentication
+- Role-based access control
+- Input validation (client-side & server-side)
 
 ### **Advanced Features**
 
--   Rich text editor untuk deskripsi produk dan toko (Quill.js)
--   Server-side pagination
--   Responsive design (minimal untuk home & product detail)
--   File upload untuk foto produk dan logo toko
--   State indicators dan error handling
+- Rich text editor untuk deskripsi produk dan toko (Quill.js)
+- Server-side pagination
+- Responsive design (minimal untuk home & product detail)
+- File upload untuk foto produk dan logo toko
+- State indicators dan error handling
 
 ---
 
@@ -66,9 +66,9 @@ Dibangun menggunakan **HTML, CSS, dan JavaScript vanilla** di sisi client dan PH
 
 Sebelum memulai, pastikan sistem Anda telah terinstall:
 
--   Docker Desktop
--   Docker Compose
--   Git
+- Docker Desktop
+- Docker Compose
+- Git
 
 ---
 
@@ -137,27 +137,28 @@ docker compose down
 
 ### Teknologi yang Digunakan
 
--   **Backend**: PHP murni tanpa framework
--   **Frontend**: Vanilla JavaScript, HTML5, CSS3
--   **Database**: PostgreSQL/MySQL
--   **Rich Text Editor**: Quill.js
--   **Authentication**: Session-based authentication
--   **File Storage**: Local file system (bukan database)
--   **Templating & Autoloading**
+- **Backend**: PHP murni tanpa framework
+- **Frontend**: Vanilla JavaScript, HTML5, CSS3
+- **Database**: PostgreSQL/MySQL
+- **Rich Text Editor**: Quill.js
+- **Authentication**: Session-based authentication
+- **File Storage**: Local file system (bukan database)
+- **Templating & Autoloading**
 
 ### Best Practices yang Diterapkan
 
--   Separation of concerns & MVC N-tier Architecture (Model->Repo->Service->Handler->UI)
--   RESTful API principles
--   SEO, Performance, Accesibility best practices
--   Secure password hashing
--   SQL injection prevention
--   XSS protection
--   Input validation (client & server side)
+- Separation of concerns & MVC N-tier Architecture (Model->Repo->Service->Handler->UI)
+- RESTful API principles
+- SEO, Performance, Accesibility best practices
+- Secure password hashing
+- SQL injection prevention
+- XSS protection
+- Input validation (client & server side)
 
 ---
 
 ## Tangkapan Layar Tampilan Aplikasi
+
 <table>
   <tr>
     <td align="center">
@@ -261,6 +262,9 @@ docker compose down
 | Add Product        | Dev 2, Dev 3 |
 | Edit Product       | Dev 2, Dev 3 |
 | Order Management   | Dev 2        |
+| Auction            | Dev 3        |
+| Admin              | Dev 2        |
+| Chat               | Dev 1, Dev 3 |
 
 #### Client-Side (HTML, CSS, JavaScript)
 
@@ -280,6 +284,9 @@ docker compose down
 | Add Product        | Dev 2        |
 | Edit Product       | Dev 2        |
 | Order Management   | Dev 2        |
+| Auction            | Dev 3        |
+| Admin              | Dev 2        |
+| Chat               | Dev 1, Dev 3 |
 
 ---
 
@@ -291,33 +298,33 @@ Untuk meningkatkan kualitas website, kami mengimplementasikan Google Lighthouse 
 
 1. **Performance**
 
-    - Implementasi lazy loading untuk gambar produk
-    - Minifikasi CSS dan JavaScript
-    - Optimasi query database dengan indexing
-    - Implementasi caching untuk static assets
+   - Implementasi lazy loading untuk gambar produk
+   - Minifikasi CSS dan JavaScript
+   - Optimasi query database dengan indexing
+   - Implementasi caching untuk static assets
 
 2. **Best Practices**
 
-    - Implementasi HTTPS (production)
-    - Penggunaan secure headers
-    - Validasi input yang ketat
+   - Implementasi HTTPS (production)
+   - Penggunaan secure headers
+   - Validasi input yang ketat
 
 3. **Accessibility**
 
-    - Penggunaan semantic HTML
-    - Implementasi proper ARIA labels
-    - Contrast ratio yang memadai untuk teks
+   - Penggunaan semantic HTML
+   - Implementasi proper ARIA labels
+   - Contrast ratio yang memadai untuk teks
 
 4. **SEO**
-    - Meta tags yang lengkap
-    - Proper heading hierarchy
-    - Alt text untuk semua gambar
+   - Meta tags yang lengkap
+   - Proper heading hierarchy
+   - Alt text untuk semua gambar
 
 Result: seluruh halaman berhasil mencapai
 
--   **`Performance`** > 90
--   **`Accessibility`** > 90
--   **`Best Practices`** > 90
+- **`Performance`** > 90
+- **`Accessibility`** > 90
+- **`Best Practices`** > 90
 
 > Semua skor diukur dengan koneksi normal dan hasil konsisten di tiap halaman utama aplikasi.
 
