@@ -143,6 +143,30 @@ class AuctionHandler extends AbstractAPIHandler
         }
     }
 
+    public function handleStopAuctionById(Request $request): void
+    {
+        try {
+            $auction_id = $request->params("id", null);
+
+            if ($auction_id === null) {
+                $this->json(HTTPStatusCode::InternalServerError, "Invalid auction ID: " . $auction_id);
+                return;
+            }
+
+            $res = $this->auctionService->cancelAuctionById($auction_id);
+            if ($res) {
+                $this->json(HTTPStatusCode::from(200), "succesfully cancelled auctiuon");
+            } else {
+                $this->json(HTTPStatusCode::from(404), "Invalid auction ID");
+            }
+
+        } catch (\Exception $e) {
+
+            // response pakai json: status 500 (internal server error), error message, tanpa data
+            $this->json(HTTPStatusCode::InternalServerError, "failed to cancel auction: ". $e->getMessage());
+        }
+    }
+
 
     public function handleGetBidHistory(Request $request): void
     {

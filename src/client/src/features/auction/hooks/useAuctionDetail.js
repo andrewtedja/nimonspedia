@@ -1,6 +1,6 @@
 import { useState, useEffect, useEffectEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { getAuctionDetail, stopAuction } from '../api';
+import { getAuctionDetail, stopAuction, cancelAuction } from '../api';
 import { useSocketEvent, useSocket } from '@/hooks/useSocket';
 
 export const useAuctionDetail = (auctionId) => {
@@ -38,12 +38,29 @@ export const useAuctionDetail = (auctionId) => {
     }
   }, [data]);
 
+  useEffect(() => {
+    if (!auctionId || !isConnected) return;
+
+    const roomName = `auction_${auctionId}`;
+
+    socket.emit('join_auction', roomName);
+    console.log(`joining socket room: ${roomName}`);
+
+    // cleanup
+    // return () => {
+    //   socket.emit('leave_auction', roomName);
+    //   console.log(`leaving socket room: ${roomName}`);
+    // };
+
+  }, [auctionId, isConnected, socket]);
+
   useSocketEvent(`auction_${auctionId}_bid`, (payload) => {
+    alert("dumbass");
+    console.log(payload)
     setRealtimeAuction((prev) => ({
       ...prev,
       current_price: payload.amount,
-      last_bid_at: payload.timestamp, // Ini akan mereset timer di UI
-      bidder_count: (prev?.bidder_count || 0) + 1
+      bidders: (prev?.bidders || 0) + 1
     }));
     // invalidate history bids agar tabel update
     queryClient.invalidateQueries(['auction_bids', auctionId]);
@@ -52,6 +69,12 @@ export const useAuctionDetail = (auctionId) => {
   useSocketEvent(`auction_${auctionId}_status`, (payload) => {
     setRealtimeAuction((prev) => ({ ...prev, status: payload.status }));
     queryClient.invalidateQueries(['auction', auctionId]);
+
+    if (payload.status === 'ended') {
+      alert("exit")
+      const roomName = `auction_${auctionId}`;
+      socket.emit(`leave_auction`, roomName);
+    }
   });
 
   const placeBidSocket = (payload) => {
@@ -89,6 +112,11 @@ export const useAuctionDetail = (auctionId) => {
     onSuccess: () => queryClient.invalidateQueries(['auction', auctionId])
   });
 
+  const cancelMutation = useMutation({
+    mutationFn: cancelAuction,
+    onSuccess: () => queryClient.invalidateQueries(['auction', auctionId])
+  });
+
   return {
     auction: realtimeAuction,
     serverOffset,
@@ -96,6 +124,7 @@ export const useAuctionDetail = (auctionId) => {
     error,
     placeBid: bidMutation.mutate,
     isBidding: bidMutation.isPending,
-    stopAuction: stopMutation.mutate
+    stopAuction: stopMutation.mutate,
+    cancelAuction: cancelMutation.mutate
   };
 };

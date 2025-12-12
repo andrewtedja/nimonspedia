@@ -1,10 +1,20 @@
 import db from "../../config/db.js";
+import { placeBidTransaction, finalizeAuctionOrder } from "../../services/auctionOrderService.js"
 
 const auctionTimers = {};
 export const registerAuctionHandlers = (io, socket) => {
-    socket.on('join_auction', (auctionId) => {
-        socket.join(`auction_${auctionId}`);
-        console.log(`Socket ${socket.id} joined auction_${auctionId}`);
+    socket.on('join_auction', (roomName) => {
+        if (roomName.startsWith('auction_')) {
+            socket.join(roomName);
+            console.log(`User ${socket.user.id} joined room: ${roomName}`);
+        } else {
+            console.warn(`Invalid room name requested: ${roomName}`);
+        }
+    });
+
+    socket.on('leave_auction', (roomName) => {
+        socket.leave(roomName);
+        console.log(`[Socket] User ${socket.user.id} left room: ${roomName}`);
     });
 
     socket.on('place_bid', async (payload, callback) => {
@@ -19,64 +29,96 @@ export const registerAuctionHandlers = (io, socket) => {
                 return socket.emit('error_message', 'Only buyers can bid');
             }
             const auctionId = payload.auctionId;
+            const roomName = `auction_${auctionId}`;
 
             // validasi & insert bid ke db
-            const result = await db.tx(async t => {
+            // const result = await db.tx(async t => {
 
-                //  TODO: (Logic potong saldo, insert bid)
-                return t.one(`
-                    UPDATE auctions
-                    SET current_price = $1,
-                        end_time = NOW() + INTERVAL '15 seconds'
-                    WHERE auction_id = $2
-                    RETURNING *
-                `, [payload.amount, auctionId]);
-            });
-            const result2 = await db.tx(async t => {
-                return t.one(`
-                    INSERT INTO
-                    auction_bids (auction_id,bidder_id, bid_amount, bid_time)
-                    VALUES ($1, $2, $3, $4)
-                    RETURNING *
-                `, [auctionId, userId, payload.amount, new Date()]);
-            });
-
-            console.log(`User ${userId} melakukan bid sebesar ${payload.amount} dengan idd ${result2.bid_id}`);
+            //     //  TODO: (Logic potong saldo, insert bid)
+            //     return t.one(`
+            //         UPDATE auctions
+            //         SET current_price = $1,
+            //             end_time = NOW() + INTERVAL '15 seconds'
+            //         WHERE auction_id = $2
+            //         RETURNING *
+            //     `, [payload.amount, auctionId]);
+            // });
+            // const result2 = await db.tx(async t => {
+            //     return t.one(`
+            //         INSERT INTO
+            //         auction_bids (auction_id,bidder_id, bid_amount, bid_time)
+            //         VALUES ($1, $2, $3, $4)
+            //         RETURNING *
+            //     `, [auctionId, userId, payload.amount, new Date()]);
+            // });
+            const result = await placeBidTransaction(auctionId, userId, payload.amount);
 
             // broadcast bid baru
             io.to(`auction_${auctionId}`).emit(`auction_${auctionId}_bid`, {
-                amount: result.current_price,
-                timestamp: result2.last_bid_at,
-                // kirim deadline baru ke client
-                new_deadline: new Date(new Date(result2.bid_time).getTime() + 15000).toISOString()
+                amount: result.auction.current_price,
+                timestamp: result.bid.bid_time,
+                bidder_id: userId,
             });
+
+            if (result.previous_winner_id && result.previous_winner_id !== userId) {
+                //TODO: notif
+            }
+
+            // console.log(`User ${userId} melakukan bid sebesar ${payload.amount} dengan idd ${result2.bid_id}`);
+
+            // io.to(roomName).emit(`auction_${auctionId}_bid`, {
+            //     amount: result.current_price,
+            //     timestamp: result2.last_bid_at,
+            //     // kirim deadline baru ke client
+            //     new_deadline: new Date(new Date(result2.bid_time).getTime() + 15000).toISOString()
+            // });
 
             if (auctionTimers[auctionId]) {
                 clearTimeout(auctionTimers[auctionId]);
             }
 
-            // Set timer baru
             auctionTimers[auctionId] = setTimeout(async () => {
                 console.log(`Auction ${auctionId} Time's Up! Closing...`);
 
-                // finalize auction di db
-                await db.none(`
-                    UPDATE auctions SET status = 'ended', winner_id = $1 WHERE auction_id = $2
-                `, [userId, auctionId]);
+                try {
+                    const lastBid = await db.one(`
+                        SELECT bidder_id, bid_amount
+                        FROM auction_bids
+                        WHERE auction_id = $1
+                        ORDER BY bid_time DESC LIMIT 1
+                    `, [auctionId]);
 
-                io.to(`auction_${auctionId}`).emit(`auction_${auctionId}_status`, {
-                    status: 'ended',
-                    winner_id: userId
-                });
+                    const winnerId = lastBid.bidder_id;
+                    const finalPrice = lastBid.bid_amount;
 
-                delete auctionTimers[auctionId];
+                    const { orderId } = await finalizeAuctionOrder(
+                        auctionId,
+                        winnerId,
+                        finalPrice
+                    );
+
+                    console.log(`Order ${orderId} created for Auction ${auctionId}`);
+
+                    // broadcast
+                    io.to(roomName).emit(`auction_${auctionId}_status`, {
+                        status: 'ended',
+                        winner_id: winnerId,
+                        order_id: orderId
+                    });
+
+                } catch (error) {
+                    console.error(`FATAL ERROR creating order for Auction ${auctionId}:`, error);
+                    // todo: balikin uang?
+                } finally {
+                    delete auctionTimers[auctionId];
+                }
 
             }, 15000);
 
             if (callback) {
                 callback({
                     status: 'success',
-                    message: `User ${userId} melakukan bid sebesar ${payload.amount} dengan idd ${result2.bid_id}, `,
+                    message: `User ${userId} melakukan bid sebesar ${payload.amount}, `,
                     data: result
                 });
             }

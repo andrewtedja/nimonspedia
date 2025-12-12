@@ -9,7 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 export default function AuctionDetailPage() {
 	const { id } = useParams();
 	const { user } = useAuth();
-	const { auction, serverOffset, isLoading, placeBid, isBidding, stopAuction } =
+	const { auction, serverOffset, isLoading, placeBid, isBidding, cancelAuction, stopAuction } =
 		useAuctionDetail(id);
 
 	if (isLoading || !auction)
@@ -21,6 +21,7 @@ export default function AuctionDetailPage() {
 	const handleToStore = () => {
 		window.location.href = '/store/' + auction.product.store.store_id;
 	  };
+
 
 	return (
 		<div className="min-h-screen bg-gray-50 py-8">
@@ -122,17 +123,27 @@ export default function AuctionDetailPage() {
 									(<p>
 										Lelang Dibatalkan
 									</p>)
-										:
+										: (!auction.bidders || auction.bidders === 0) ?
 									(
 										<button
 											onClick={() => {
 												if (confirm("Yakin batalkan lelang?"))
-													stopAuction({ auctionId: id, action: "cancel" });
+													cancelAuction({ auctionId: id, action: "cancel" });
 											}}
 											disabled={auction.bidders && auction.bidders > 0}
 											className="w-full disabled:opacity-50 disabled:bg-orange-400 disabled:cursor-not-allowed bg-red-500 text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition-colors"
 											>
 											Batalkan Lelang
+										</button>
+									) : (
+										<button
+											onClick={() =>
+												stopAuction({ auctionId: id, action: "stop" })
+											}
+											className="w-full bg-orange-500 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors disabled:opacity-50"
+											disabled={auction.status !== "active"}
+										>
+											Hentikan Lelang Sekarang
 										</button>
 									)}
 								</div>

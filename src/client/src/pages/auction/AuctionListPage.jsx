@@ -103,7 +103,7 @@ const AuctionListPage = () => {
 							<AuctionCard
 								key={auction.auction_id}
 								auction={auction}
-								onStatusChange={() => console.log("aaaaa")}
+								onStatusChange={actions.handleAuctionStatusChange}
 							/>
 						))}
 					</div>

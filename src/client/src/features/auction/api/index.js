@@ -35,6 +35,13 @@ export const placeBid = async ({ auctionId, amount }) => {
 };
 
 export const stopAuction = async ({ auctionId, action }) => {
+	const { data } = await axiosPhp.post(`/seller/auctions/${auctionId}/stop`, {
+		action,
+	});
+	return data;
+};
+
+export const cancelAuction = async ({ auctionId, action }) => {
 	const { data } = await axiosPhp.post(`/seller/auctions/${auctionId}/cancel`, {
 		action,
 	});

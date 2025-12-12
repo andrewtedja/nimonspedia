@@ -17,11 +17,11 @@ const AuctionTimer = ({ startTime, endTime, status, onTimeUp }) => {
 	const endF = convertDate(endTime);
 
 	//tes
-	console.log("Raw startTime:", startTime);
-	console.log("Raw endTime:", endTime);
-	console.log("Parsed startF:", startF);
-	console.log("Parsed endF:", endF);
-	console.log("Now:", new Date());
+	// console.log("Raw startTime:", startTime);
+	// console.log("Raw endTime:", endTime);
+	// console.log("Parsed startF:", startF);
+	// console.log("Parsed endF:", endF);
+	// console.log("Now:", new Date());
 
 	const calculateTime = useCallback(() => {
 		const now = new Date().getTime();
