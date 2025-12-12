@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Models\Category;
 use App\Models\Product;
-use App\Core\Paginator;
+use App\Core\Pagination\Paginator;
 use App\Repositories\ProductRepository;
 use App\Repositories\StoreRepository;
 use App\Repositories\CategoryRepository;

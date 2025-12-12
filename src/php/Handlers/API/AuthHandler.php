@@ -31,6 +31,21 @@ class AuthHandler extends AbstractAPIHandler
         }
     }
 
+    public function handleSelf(Request $request): void
+    {
+        $userId = $_SESSION['user_id'] ?? null;
+        if (!$userId) {
+            $this->json(HTTPStatusCode::Unauthorized, "tidak ada sesi aktif", null);
+            return;
+        }
+        $user = $this->authService->getSelf($userId);
+        if ($user) {
+            $this->json(HTTPStatusCode::OK, "berhasil mendapatkan balance", $user);
+        } else {
+            $this->json(HTTPStatusCode::BadRequest, "gagal mendapatkan balance");
+        }
+    }
+
     public function handleRegister(Request $request): void
     {
         $data = [
@@ -43,6 +58,12 @@ class AuthHandler extends AbstractAPIHandler
             'store-description' => $request->form('store-description') ?? null,
         ];
 
+        if ($data['role'] === 'SELLER') {
+            if (!isset($_FILES['logo']) || $_FILES['logo']['error'] !== UPLOAD_ERR_OK) {
+                $this->json(HTTPStatusCode::BadRequest, "Logo toko wajib diupload untuk seller.");
+                return;
+            }
+        }
 
         // Logo upload
         if (isset($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
@@ -55,15 +76,15 @@ class AuthHandler extends AbstractAPIHandler
                 return;
             }
 
-            // Upload folder: /uploads/store-logo/
-            $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/store-logo/';
+            // Upload folder: /uploads/store/
+            $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/store/';
             if (!is_dir($uploadDir)) {
                 mkdir($uploadDir, 0755, true);
             }
 
             $slug = preg_replace('/[^a-z0-9]+/i', '-', strtolower($data['store-name'] ?? 'store'));
             $filename = $slug . '-' . uniqid() . '.' . $ext;
-            $filePath = '/uploads/store-logo/' . $filename;
+            $filePath = '/uploads/store/' . $filename;
 
             // Move uploaded file
             if (!move_uploaded_file($file['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . $filePath)) {

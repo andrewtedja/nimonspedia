@@ -114,6 +114,18 @@ export default function AdminLoginPage() {
 						admin@example.com / Admin123@
 					</p>
 				</div>
+
+				<div className="mt-4 pt-4 border-t border-gray-200 text-center">
+					<p className="text-sm text-gray-500">
+						Bukan admin?{" "}
+						<a
+							href="/login"
+							className="text-[#03AC0E] hover:text-[#02940C] font-semibold hover:underline"
+						>
+							Login sebagai Pembeli/Penjual
+						</a>
+					</p>
+				</div>
 			</div>
 		</div>
 	);

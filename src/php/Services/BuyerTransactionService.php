@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Core\Paginator;
+use App\Core\Pagination\Paginator;
 use App\Models\Order;
 use App\Models\OrderItems;
 use App\Repositories\CartItemRepository;
