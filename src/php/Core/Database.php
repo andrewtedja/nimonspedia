@@ -26,7 +26,7 @@ class Database
 
         try {
             $this->connection = new PDO($dsn, $user, $password, self::PDO_OPTIONS);
-            $this->connection->exec("SET timezone = 'Asia/Jakarta'");
+            // $this->connection->exec("SET timezone = 'Asia/Jakarta'");
         } catch (PDOException $e) {
             throw new \Exception("Database connection failed: " . $e->getMessage());
         }

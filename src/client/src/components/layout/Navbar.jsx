@@ -22,7 +22,7 @@ function Navbar() {
 	const handleSearch = (e) => {
 		e.preventDefault();
 		if (searchQuery.trim()) {
-			window.location.href = `/products?search=${encodeURIComponent(
+			window.location.href = `/?search=${encodeURIComponent(
 				searchQuery
 			)}`;
 		}
@@ -64,6 +64,7 @@ function Navbar() {
 				showToast(res.data.message || "Gagal melakukan top up", "error");
 			}
 		} catch (error) {
+			console.error(error);
 			showToast("Terjadi kesalahan saat top up", "error");
 		}
 	};

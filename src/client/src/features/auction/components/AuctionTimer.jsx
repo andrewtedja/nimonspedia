@@ -9,7 +9,7 @@ const AuctionTimer = ({ startTime, endTime, status, onTimeUp }) => {
 			typeof dateString === "string" ? dateString : dateString.date;
 		if (!dateStr) return null;
 
-		const iso = dateStr.includes("T") ? dateStr : dateStr.replace(" ", "T");
+		const iso = dateStr.includes("T") ? dateStr : dateStr.replace(" ", "T") + "Z";
 		return new Date(iso);
 	};
 

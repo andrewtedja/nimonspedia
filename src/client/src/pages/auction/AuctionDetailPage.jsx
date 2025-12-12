@@ -17,6 +17,11 @@ export default function AuctionDetailPage() {
 
 	const isSeller = user ? auction?.product?.seller_id === user?.user_id : false;
 
+	const handleToStore = () => {
+		console.log("babi")
+		window.location.href = '/store/' + auction.product.store.store_id;
+	  };
+
 	return (
 		<div className="min-h-screen bg-gray-50 py-8">
 			<div className="container mx-auto max-w-6xl px-4">
@@ -44,7 +49,9 @@ export default function AuctionDetailPage() {
 									<p className="font-semibold text-gray-900">
 										{auction.product.store.store_name}
 									</p>
-									<p className="text-sm text-green-600 cursor-pointer hover:underline">
+									<p
+									className="text-sm text-green-600 cursor-pointer hover:underline"
+									onClick={handleToStore}>
 										Kunjungi Toko →
 									</p>
 								</div>

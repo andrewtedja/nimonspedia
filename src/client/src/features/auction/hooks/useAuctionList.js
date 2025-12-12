@@ -24,7 +24,7 @@ export const useAuctionList = () => {
   const { data, isLoading, isError, _refetch } = useQuery({
     queryKey: ['auctions', status, debouncedSearch, limit, afterId, beforeId],
     queryFn: () => getAuctions({ status, search: debouncedSearch, limit, after_id: afterId, before_id: beforeId }),
-    keepPreviousData: true // data lama tetap tampil saat loading page baru
+    keepPreviousData: false // data lama tetap tampil saat loading page baru
   });
 
   useSocketEvent('auction_update', (updatedAuction) => {
