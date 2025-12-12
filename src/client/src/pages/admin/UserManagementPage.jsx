@@ -4,6 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { UserFlagsModal } from "@/components/admin/UserFlagsModal";
 import { useUsers } from "../../features/admin/hooks/useUsers";
+import Toast from "@/components/ui/Toast";
+import { useToast } from "@/hooks/useToast";
 
 export default function UserManagementPage() {
 	const [searchInput, setSearchInput] = useState("");
@@ -13,6 +15,8 @@ export default function UserManagementPage() {
 	const [selectedUser, setSelectedUser] = useState(null);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const limit = 8;
+
+	const { toast, showToast, hideToast } = useToast();
 
 	useEffect(() => {
 		const timer = setTimeout(() => {
@@ -174,7 +178,7 @@ export default function UserManagementPage() {
 														onClick={() => handleOpenModal(user)}
 														className="px-4 py-2 bg-[#03AC0E] hover:bg-[#02940C] text-white text-sm font-medium rounded"
 													>
-														Manage Flags
+														Kelola Flags
 													</button>
 												</td>
 											</tr>
@@ -229,8 +233,14 @@ export default function UserManagementPage() {
 				isOpen={isModalOpen}
 				onClose={() => setIsModalOpen(false)}
 				user={selectedUser}
-				onSuccess={() => refetch()}
+				onSuccess={() => {
+				showToast("Feature flags updated successfully", "success");
+				refetch();
+			}}
 			/>
+			{toast && (
+				<Toast message={toast.message} type={toast.type} onClose={hideToast} />
+			)}
 		</AdminLayout>
 	);
 }
