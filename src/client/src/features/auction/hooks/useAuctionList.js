@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getAuctions } from '../api';
-import { useSocketEvent } from '@/hooks/useSocket';
+import { useSocket, useSocketEvent } from '@/hooks/useSocket';
 
 const useDebounce = (value, delay) => {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -19,7 +19,17 @@ export const useAuctionList = () => {
   const [afterId, setAfterId] = useState(null);
   const [beforeId, setBeforeId] = useState(null);
   const debouncedSearch = useDebounce(search, 500);
+  const { socket, isConnected } = useSocket();
   const queryClient = useQueryClient();
+
+  useEffect(() => {
+    if (isConnected) {
+        socket.emit('join_auction', 'auction_lobby');
+    }
+    return () => {
+        if (isConnected) socket.emit('leave_auction', 'auction_lobby');
+    };
+}, [isConnected, socket]);
 
   const { data, isLoading, isError, _refetch } = useQuery({
     queryKey: ['auctions', status, debouncedSearch, limit, afterId, beforeId],
@@ -27,7 +37,7 @@ export const useAuctionList = () => {
     keepPreviousData: false // data lama tetap tampil saat loading page baru
   });
 
-  useSocketEvent('auction_update', (updatedAuction) => {
+  useSocketEvent('auction_update_active', (updatedAuction) => {
     // optimistic update
     queryClient.setQueryData(['auctions', status, debouncedSearch, afterId, beforeId], (oldData) => {
       if (!oldData) return oldData;
@@ -46,6 +56,36 @@ export const useAuctionList = () => {
       };
     });
   });
+
+  useSocketEvent('auction_list_update', (event) => {
+
+    console.log("update auctions:", event);
+    queryClient.invalidateQueries(['auctions']);
+});
+
+useSocketEvent('auction_update_bid', (_payload) => {
+    // Payload: { auction_id, current_price, last_bid_at, ... }
+      queryClient.invalidateQueries(['auctions']);
+
+    // queryClient.setQueryData(['auctions', status, debouncedSearch, afterId, beforeId], (oldData) => {
+    //     if (!oldData) return oldData;
+
+    //     return {
+    //         ...oldData,
+    //         auctions: oldData.auctions.map(auc => {
+    //             if (auc.auction_id === payload.auction_id) {
+    //                 return {
+    //                     ...auc,
+    //                     current_price: payload.amount,
+    //                     last_bid_at: payload.timestamp,
+    //                     bidder_count: (auc.bidder_count || 0) + 1
+    //                 };
+    //             }
+    //             return auc;
+    //         })
+    //     };
+    // });
+});
 
   const handleAuctionStatusChange = () => {
       // invalidate data, refetch

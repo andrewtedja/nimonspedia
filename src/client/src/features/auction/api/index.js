@@ -11,7 +11,7 @@ export const getAuctions = async ({
 	if (search) params.search = search;
 
 	const { data } = await axiosPhp.get("/auctions", { params });
-	console.log("WOYWOY", data);
+	// console.log("WOYWOY", data);
 	return data; // {auction pagination}
 };
 

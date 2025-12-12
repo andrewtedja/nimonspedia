@@ -55,11 +55,9 @@ export const useAuctionDetail = (auctionId) => {
   }, [auctionId, isConnected, socket]);
 
   useSocketEvent(`auction_${auctionId}_bid`, (payload) => {
-    alert("dumbass");
-    console.log(payload)
     setRealtimeAuction((prev) => ({
       ...prev,
-      current_price: payload.amount,
+      current_price: (payload.amount || prev?.current_price),
       bidders: (prev?.bidders || 0) + 1
     }));
     // invalidate history bids agar tabel update

@@ -48,6 +48,12 @@ export const registerAuctionHandlers = (io, socket) => {
                         order_id: orderId
                     });
 
+                    io.to('auction_lobby').emit('auction_list_update', {
+                        type: 'STATUS_CHANGE',
+                        auction_id: auctionId,
+                        status: 'ended'
+                    });
+
                     if (callback) {
                         callback({
                             status: 'success',
@@ -110,6 +116,15 @@ export const registerAuctionHandlers = (io, socket) => {
                 timestamp: result.bid.bid_time,
                 bidder_id: userId,
             });
+
+            console.log("kintil");
+            io.emit(`auction_update_bid`, {
+                auction_id: auctionId,
+                current_price: result.auction.current_price,
+                amount: result.auction.current_price,
+                timestamp: result.bid.bid_time
+            });
+            console.log("kintil2");
 
             if (result.previous_winner_id && result.previous_winner_id !== userId) {
                 //TODO: notif

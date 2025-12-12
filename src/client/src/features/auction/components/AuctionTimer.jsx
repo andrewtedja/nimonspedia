@@ -25,9 +25,12 @@ const AuctionTimer = ({ startTime, endTime, status, onTimeUp }) => {
 
 	const calculateTime = useCallback(() => {
 		const now = new Date().getTime();
-		const target = status === "scheduled" ? startF?.getTime() : endF?.getTime();
+		const target = status === "scheduled" ? startF?.getTime() : (endF?.getTime() || null);
 
 		// Handle invalid dates
+		if (!target) {
+			return "15:00:00";
+		}
 		if (!target || isNaN(target)) {
 			return "SELESAI";
 		}

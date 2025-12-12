@@ -12,16 +12,26 @@ export const startAuctionScheduler = (io) => {
 
             if (auctionsToStart.length > 0) {
                 // broadcast
+                io.to('auction_lobby').emit('auction_list_update', {
+                    type: 'BATCH_START',
+                    auction_ids: auctionsToStart.map(a => a.auction_id)
+                });
+
                 auctionsToStart.forEach(auc => {
-                    io.emit('auction_update', {
+                    io.to('auction_lobby').emit('auction_update_active', {
                         auction_id: auc.auction_id,
                         status: 'active',
                         end_time: null
                     });
+
+                    io.to(`auction_${auc.auction_id}`).emit(`auction_${auc.auction_id}_status`, {
+                       status: 'active'
+                    });
                 });
+
             }
         } catch (error) {
             console.error('Scheduler Error:', error);
         }
-    }, 10000);
+    }, 5000);
 };
