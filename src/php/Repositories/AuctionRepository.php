@@ -153,5 +153,42 @@ class AuctionRepository
         }
     }
 
+    public function update(Auction $auction): bool
+    {
+
+        try {
+            $sql = "UPDATE {$this->tableName} SET
+                    product_id = :product_id,
+                    starting_price = :starting_price,
+                    current_price = :current_price,
+                    min_increment = :min_increment,
+                    quantity = :quantity,
+                    start_time = :start_time,
+                    end_time = :end_time,
+                    status = :status
+                    WHERE auction_id = :auction_id";
+
+            $stmt = $this->db->prepare($sql);
+            $success = $stmt->execute([
+                ':product_id' => $auction->product_id,
+                ':starting_price' => $auction->starting_price,
+                ':current_price' => $auction->current_price,
+                ':min_increment' => $auction->min_increment,
+                ':quantity' => $auction->quantity,
+                ':start_time' => $auction->start_time->format('Y-m-d H:i:s.u'),
+                ':end_time' => $auction->end_time ? $auction->end_time->format('Y-m-d H:i:s.u') : null,
+                ':status' => $auction->status,
+                ':auction_id' => $auction->auction_id,
+            ]);
+
+            if (!$success) {
+                throw new \Exception("Failed to update auction");
+            }
+
+            return true;
+        } catch (\Exception $e) {
+            throw $e;
+        }
+    }
 
 }

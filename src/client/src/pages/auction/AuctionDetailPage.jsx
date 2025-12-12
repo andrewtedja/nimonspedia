@@ -15,10 +15,10 @@ export default function AuctionDetailPage() {
 	if (isLoading || !auction)
 		return <div className="p-10 text-center">Loading Auction...</div>;
 
-	const isSeller = user ? auction?.product?.seller_id === user?.user_id : false;
+	const isSeller = user ? user.role === "SELLER" : false;
+	const isSellersProduct = isSeller ? auction?.product?.store?.user_id === user?.user_id : false;
 
 	const handleToStore = () => {
-		console.log("babi")
 		window.location.href = '/store/' + auction.product.store.store_id;
 	  };
 
@@ -43,7 +43,9 @@ export default function AuctionDetailPage() {
 						<div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
 							<div className="flex items-center gap-3">
 								<div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-									<span className="material-icons text-green-600">store</span>
+									<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z" />
+									</svg>
 								</div>
 								<div>
 									<p className="font-semibold text-gray-900">
@@ -88,7 +90,7 @@ export default function AuctionDetailPage() {
 											Rp {auction.current_price.toLocaleString("id-ID")}
 										</h2>
 										<p className="text-xs text-gray-500 mt-1">
-											{auction.bidders} penawaran
+											{auction.bidders || 0} penawaran
 										</p>
 									</div>
 									<LiveTimer
@@ -108,31 +110,29 @@ export default function AuctionDetailPage() {
 									onBid={placeBid}
 									isBidding={isBidding}
 								/>
-							) : (
+							) : (!isSellersProduct) ? (<></>) : (
 								<div className="p-4 bg-amber-50 rounded-xl border border-amber-200">
 									<p className="font-semibold text-amber-900 mb-3 flex items-center gap-2">
-										<span className="material-icons text-sm">shield</span>
+										<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.25-8.25-3.286Zm0 13.036h.008v.008H12v-.008Z" />
+										</svg>
 										Panel Penjual
 									</p>
-									{auction.bidders === 0 ? (
+									{auction?.status === 'cancelled' ?
+									(<p>
+										Lelang Dibatalkan
+									</p>)
+										:
+									(
 										<button
 											onClick={() => {
 												if (confirm("Yakin batalkan lelang?"))
 													stopAuction({ auctionId: id, action: "cancel" });
 											}}
-											className="w-full bg-red-500 text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition-colors"
-										>
+											disabled={auction.bidders && auction.bidders > 0}
+											className="w-full disabled:opacity-50 disabled:bg-orange-400 disabled:cursor-not-allowed bg-red-500 text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition-colors"
+											>
 											Batalkan Lelang
-										</button>
-									) : (
-										<button
-											onClick={() =>
-												stopAuction({ auctionId: id, action: "stop" })
-											}
-											className="w-full bg-orange-500 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors disabled:opacity-50"
-											disabled={auction.status !== "active"}
-										>
-											Hentikan Lelang Sekarang
 										</button>
 									)}
 								</div>

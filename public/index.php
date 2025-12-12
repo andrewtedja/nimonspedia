@@ -85,6 +85,7 @@ $router->addRoute(HTTPMethod::GET, '/api/seller/store/balance', [App\Handlers\AP
 
 $router->addRoute(HTTPMethod::POST,'/api/seller/auctions', [App\Handlers\API\AuctionHandler::class, 'handleCreateAuction'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET,'/api/seller/auctions/(id)', [App\Handlers\API\AuctionHandler::class, 'handleGetAuctionById'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST,'/api/seller/auctions/(id)/cancel', [App\Handlers\API\AuctionHandler::class, 'handleCancelAuctionById'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET,'/api/seller/auctions-product/(id)', [App\Handlers\API\AuctionHandler::class, 'handleGetAuctionByProductId'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 
 $router->addRoute(HTTPMethod::GET, '/api/seller/orders', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrders'], [App\Core\Middlewares\SellerAPIMiddleware::class]);

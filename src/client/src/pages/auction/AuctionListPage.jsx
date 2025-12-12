@@ -95,7 +95,6 @@ const AuctionListPage = () => {
 					</div>
 				) : auctions.length === 0 ? (
 					<div className="text-center py-20 text-gray-500">
-						<span className="material-icons text-6xl mb-2">:(</span>
 						<p>Tidak ada lelang ditemukan.</p>
 					</div>
 				) : (

@@ -28,8 +28,17 @@ class AuctionService
         $latestBid = $this->auctionBidsService->getLatestAuctionBidsByAuctionId($auctionId);
         if($latestBid) {
             $auction->last_bid_at = $latestBid->bid_time;
+            $auction->bidders = $this->auctionBidsService->getAuctionBidsCountByAuctionId($auction->auction_id);
         }
         return $auction;
+    }
+
+    public function cancelAuctionById(int $auctionId): ?int
+    {
+        $auction = $this->auctionRepository->findById($auctionId);
+        if ($auction == null) return null;
+        $auction->status = 'cancelled';
+        return $this->auctionRepository->update($auction);
     }
 
     public function getAuctionByProductId(int $productId): ?Auction
