@@ -15,6 +15,15 @@ class ChatHandler extends AbstractAPIHandler
         parent::__construct();
     }
 
+    private function checkFeatureFlag(int $userId): void
+    {
+        $flag = \App\Services\FeatureFlagService::checkChat($userId);
+        if (!$flag['is_enabled']) {
+            $this->json(HTTPStatusCode::Forbidden, 'Chat feature is disabled: ' . $flag['reason']);
+            exit; // Stop execution
+        }
+    }
+
     public function handleGetRooms(Request $request): void
     {
         $userId = $_SESSION['user_id'] ?? null;
@@ -22,6 +31,8 @@ class ChatHandler extends AbstractAPIHandler
         if (!$userId) {
             Response::json(HTTPStatusCode::Unauthorized, 'Unauthorized', null, null);
         }
+
+        $this->checkFeatureFlag((int)$userId);
 
         $rooms = $this->chatService->getRoomsForUser((int)$userId, $role);
         $this->json(HTTPStatusCode::OK, 'rooms fetched', $rooms);
@@ -41,6 +52,8 @@ class ChatHandler extends AbstractAPIHandler
             return;
         }
 
+        $this->checkFeatureFlag((int)$userId);
+
         try {
             $room = $this->chatService->getOrCreateRoom((int)$storeId, (int)$userId);
             $this->json(HTTPStatusCode::OK, 'room created or fetched', $room);
@@ -58,6 +71,13 @@ class ChatHandler extends AbstractAPIHandler
             $this->json(HTTPStatusCode::BadRequest, 'store_id and buyer_id are required');
             return;
         }
+
+        $userId = $_SESSION['user_id'] ?? null;
+        if (!$userId) {
+             $this->json(HTTPStatusCode::Unauthorized, 'Unauthorized');
+             return;
+        }
+        $this->checkFeatureFlag((int)$userId);
 
         $messages = $this->chatService->getMessages((int)$storeId, (int)$buyerId);
         $this->json(HTTPStatusCode::OK, 'messages fetched', $messages);
@@ -78,6 +98,8 @@ class ChatHandler extends AbstractAPIHandler
             $this->json(HTTPStatusCode::Unauthorized, 'Unauthorized');
             return;
         }
+
+        $this->checkFeatureFlag((int)$senderId);
 
         $content = $request->form('content') ?? '';
         $messageType = $request->form('message_type') ?? 'text';
@@ -131,6 +153,8 @@ class ChatHandler extends AbstractAPIHandler
             $this->json(HTTPStatusCode::BadRequest, 'store_id, buyer_id required');
             return;
         }
+
+        $this->checkFeatureFlag((int)$userId);
 
         $ok = $this->chatService->markRoomRead((int)$storeId, (int)$buyerId, (int)$userId);
         $this->json(HTTPStatusCode::OK, 'marked read', ['ok' => $ok]);
