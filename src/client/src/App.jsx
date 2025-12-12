@@ -51,6 +51,7 @@ function App() {
 										<Routes>
 											<Route path="/test" element={<TestHealthPage />} />
 											<Route path="/test2" element={<TestPage />} />
+											<Route path="/chat" element={<ChatPage />} />
 											<Route path="/auction" element={<AuctionListPage />} />
 											<Route path="/auction/:id" element={<AuctionDetailPage />} />
 										</Routes>

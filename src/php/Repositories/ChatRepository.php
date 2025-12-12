@@ -18,49 +18,65 @@ class ChatRepository
 
     public function getRoomsByUser(int $userId): array
     {
-        $sql = "SELECT 
+        $sql = "SELECT
                     cr.store_id,
                     cr.buyer_id,
                     cr.last_message_at,
-                    cr.created_at,
-                    cr.updated_at,
                     s.store_name,
                     s.store_logo_path,
-                    u.name as seller_name,
-                    (SELECT content FROM chat_messages 
-                     WHERE store_id = cr.store_id AND buyer_id = cr.buyer_id 
-                     ORDER BY created_at DESC LIMIT 1) as last_message
+                    s.store_name as chat_partner_name,
+                    'SELLER' as partner_role,
+                    (SELECT content FROM chat_messages
+                     WHERE store_id = cr.store_id AND buyer_id = cr.buyer_id
+                     ORDER BY created_at DESC LIMIT 1) as last_message,
+                    (SELECT COUNT(*) FROM chat_messages
+                     WHERE store_id = cr.store_id AND buyer_id = cr.buyer_id
+                     AND is_read = FALSE AND sender_id != :user_id) as unread_count
                 FROM chat_room cr
                 JOIN store s ON s.store_id = cr.store_id
-                JOIN user_ u ON u.user_id = s.user_id
                 WHERE cr.buyer_id = :user_id
-                ORDER BY cr.last_message_at DESC NULLS LAST, cr.created_at DESC";
+                ORDER BY cr.last_message_at DESC NULLS LAST";
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':user_id' => $userId]);
-        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $rooms = [];
-        foreach ($rows as $r) {
-            $rooms[] = new ChatRoom($r);
-        }
-
-        return $rooms;
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getRoomsByStoreUserId(int $userId): array
+    {
+        $sql = "SELECT
+                    cr.store_id,
+                    cr.buyer_id,
+                    cr.last_message_at,
+                    u.name as buyer_name,
+                    u.name as chat_partner_name,
+                    'BUYER' as partner_role,
+                    (SELECT content FROM chat_messages
+                     WHERE store_id = cr.store_id AND buyer_id = cr.buyer_id
+                     ORDER BY created_at DESC LIMIT 1) as last_message,
+                     (SELECT COUNT(*) FROM chat_messages
+                      WHERE store_id = cr.store_id AND buyer_id = cr.buyer_id
+                      AND is_read = FALSE AND sender_id != :user_id) as unread_count
+                FROM chat_room cr
+                JOIN store s ON s.store_id = cr.store_id
+                JOIN user_ u ON u.user_id = cr.buyer_id
+                WHERE s.user_id = :user_id
+                ORDER BY cr.last_message_at DESC NULLS LAST";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':user_id' => $userId]);
+
+        // Return array asosiatif langsung
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
 
     public function getMessages(int $storeId, int $buyerId): array
     {
-        $sql = "SELECT 
-                    cm.*,
-                    u.name as sender_name,
-                    p.product_name,
-                    p.main_image_path as product_image,
-                    p.price as product_price
-                FROM chat_messages cm
-                LEFT JOIN user_ u ON u.user_id = cm.sender_id
-                LEFT JOIN product p ON p.product_id = cm.product_id
-                WHERE cm.store_id = :store_id AND cm.buyer_id = :buyer_id
-                ORDER BY cm.created_at ASC";
+        $sql = "SELECT * FROM chat_messages
+                WHERE store_id = :store_id AND buyer_id = :buyer_id
+                ORDER BY created_at ASC";
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute([':store_id' => $storeId, ':buyer_id' => $buyerId]);
@@ -84,7 +100,7 @@ class ChatRepository
             return $room;
         }
 
-        $sql = "INSERT INTO chat_room (store_id, buyer_id, created_at, updated_at) 
+        $sql = "INSERT INTO chat_room (store_id, buyer_id, created_at, updated_at)
                 VALUES (:store_id, :buyer_id, NOW(), NOW())
                 RETURNING store_id, buyer_id, created_at, updated_at";
         $stmt = $this->db->prepare($sql);
@@ -130,8 +146,8 @@ class ChatRepository
     public function markRoomRead(int $storeId, int $buyerId, int $userId): bool
     {
         try {
-            $sql = "UPDATE chat_messages 
-                    SET is_read = TRUE 
+            $sql = "UPDATE chat_messages
+                    SET is_read = TRUE
                     WHERE store_id = :store_id AND buyer_id = :buyer_id AND sender_id != :user_id";
             $stmt = $this->db->prepare($sql);
             $stmt->execute([

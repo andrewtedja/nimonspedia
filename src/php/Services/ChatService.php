@@ -9,8 +9,11 @@ class ChatService
 {
     public function __construct(private ChatRepository $repo) {}
 
-    public function getRoomsForUser(int $userId): array
+    public function getRoomsForUser(int $userId, $role): array
     {
+        if ($role === 'SELLER') {
+            return $this->repo->getRoomsByStoreUserId($userId);
+        }
         return $this->repo->getRoomsByUser($userId);
     }
 

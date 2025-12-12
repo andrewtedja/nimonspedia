@@ -18,11 +18,12 @@ class ChatHandler extends AbstractAPIHandler
     public function handleGetRooms(Request $request): void
     {
         $userId = $_SESSION['user_id'] ?? null;
+        $role = $_SESSION['role'] ?? null;
         if (!$userId) {
             Response::json(HTTPStatusCode::Unauthorized, 'Unauthorized', null, null);
         }
 
-        $rooms = $this->chatService->getRoomsForUser((int)$userId);
+        $rooms = $this->chatService->getRoomsForUser((int)$userId, $role);
         $this->json(HTTPStatusCode::OK, 'rooms fetched', $rooms);
     }
 
@@ -50,9 +51,9 @@ class ChatHandler extends AbstractAPIHandler
 
     public function handleGetMessages(Request $request): void
     {
-        $storeId = $request->params('store_id');
-        $buyerId = $request->params('buyer_id');
-        
+        $storeId = $request->params('storeid');
+        $buyerId = $request->params('buyerid');
+
         if (!$storeId || !$buyerId) {
             $this->json(HTTPStatusCode::BadRequest, 'store_id and buyer_id are required');
             return;
@@ -64,9 +65,9 @@ class ChatHandler extends AbstractAPIHandler
 
     public function handlePostMessage(Request $request): void
     {
-        $storeId = $request->params('store_id');
-        $buyerId = $request->params('buyer_id');
-        
+        $storeId = $request->params('ayam');
+        $buyerId = $request->params('bebek');
+
         if (!$storeId || !$buyerId) {
             $this->json(HTTPStatusCode::BadRequest, 'store_id and buyer_id are required');
             return;
@@ -122,10 +123,10 @@ class ChatHandler extends AbstractAPIHandler
 
     public function handleMarkRead(Request $request): void
     {
-        $storeId = $request->params('store_id');
-        $buyerId = $request->params('buyer_id');
+        $storeId = $request->params('anjing');
+        $buyerId = $request->params('kucing');
         $userId = $_SESSION['user_id'] ?? null;
-        
+
         if (!$storeId || !$buyerId || !$userId) {
             $this->json(HTTPStatusCode::BadRequest, 'store_id, buyer_id required');
             return;

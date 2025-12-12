@@ -1,16 +1,12 @@
 import ChatRoom from "@/features/chat/components/ChatRoom";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function ChatPage() {
-  const currentUser = {
-    user_id: 1,
-    id: 1,
-    name: "Test User",
-    email: "user@example.com",
-  };
+  const { user } = useAuth();
 
   return (
     <div className="h-screen w-screen flex flex-col">
-      <ChatRoom currentUser={currentUser} />
+      <ChatRoom currentUser={user} />
     </div>
   );
 }

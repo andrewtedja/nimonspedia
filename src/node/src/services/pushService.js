@@ -1,5 +1,6 @@
 import webpush from "web-push";
 import * as pushRepository from "../repositories/pushRepository.js";
+import pushConfig from "../config/push.js";
 
 webpush.setVapidDetails(pushConfig.vapid.subject, pushConfig.vapid.publicKey, pushConfig.vapid.privateKey);
 

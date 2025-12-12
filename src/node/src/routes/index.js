@@ -18,9 +18,9 @@ router.use("/admin", adminRoutes);
 router.use("/features", featureRoutes);
 
 // Push notification routes
-router.get("/api/push/vapid", pushController.getVapidPublicKey);
-router.post("/api/push/subscribe", requirePhpSessionHTTP, pushController.subscribe);
-router.delete("/api/push/unsubscribe", requirePhpSessionHTTP, pushController.unsubscribe);
+router.get("/push/vapid", pushController.getVapidPublicKey);
+router.post("/push/subscribe", requirePhpSessionHTTP, pushController.subscribe);
+router.delete("/push/unsubscribe", requirePhpSessionHTTP, pushController.unsubscribe);
 
 // Health Check Route
 router.get("/health", checkHealth);
