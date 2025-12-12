@@ -1,4 +1,5 @@
 import { useAuth } from "@/hooks/useAuth";
+import { useAdminAuth } from "@/contexts/AdminAuthContext";
 import { useState, useRef, useEffect } from "react";
 import { useToast } from "@/hooks/useToast";
 import Toast from "@/components/ui/Toast";
@@ -8,6 +9,11 @@ import { useQueryClient } from "@tanstack/react-query";
 
 function Navbar() {
 	const { user, isAuthenticated, logout } = useAuth();
+	const {
+		admin,
+		isAuthenticated: isAdminAuthenticated,
+		logout: adminLogout,
+	} = useAdminAuth();
 	const [searchQuery, setSearchQuery] = useState("");
 	const [dropdownOpen, setDropdownOpen] = useState(false);
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -29,8 +35,13 @@ function Navbar() {
 	};
 
 	const handleLogout = async () => {
-		await logout();
-		window.location.href = "/login";
+		if (isAdminAuthenticated) {
+			adminLogout();
+			window.location.href = "/admin/login";
+		} else {
+			await logout();
+			window.location.href = "/login";
+		}
 	};
 
 	const handleTopup = async () => {
@@ -78,6 +89,14 @@ function Navbar() {
 		document.addEventListener("mousedown", handleClickOutside);
 		return () => document.removeEventListener("mousedown", handleClickOutside);
 	}, []);
+
+	// modular func
+	const handleAdminAuthRoute = (e, target) => {
+		if (isAdminAuthenticated) {
+			e.preventDefault();
+			window.location.href = "/admin/dashboard";
+		} else window.location.href = target;
+	};
 
 	return (
 		<>
@@ -284,12 +303,14 @@ function Navbar() {
 								<>
 									<a
 										href="/login"
+										onClick={(e) => handleAdminAuthRoute(e, "/login")}
 										className="hover:opacity-80 px-4 py-2 rounded-lg bg-green-600 text-white font-semibold"
 									>
 										Login
 									</a>
 									<a
 										href="/register"
+										onClick={(e) => handleAdminAuthRoute(e, "/register")}
 										className="hover:opacity-80 px-4 py-2 rounded-lg border-2 border-green-600 font-semibold"
 									>
 										Register
@@ -307,6 +328,7 @@ function Navbar() {
 							) : (
 								<a
 									href="/login"
+									onClick={(e) => handleAdminAuthRoute(e, "/login")}
 									className="px-3 py-1.5 text-sm rounded-lg bg-green-600 text-white font-semibold"
 								>
 									Login
@@ -433,12 +455,14 @@ function Navbar() {
 								<>
 									<a
 										href="/login"
+										onClick={(e) => handleAdminAuthRoute(e, "/login")}
 										className="block w-full text-center py-2 rounded-lg bg-green-600 text-white font-semibold"
 									>
 										Login
 									</a>
 									<a
 										href="/register"
+										onClick={(e) => handleAdminAuthRoute(e, "/register")}
 										className="block w-full text-center py-2 rounded-lg border-2 border-green-600 font-semibold"
 									>
 										Register
