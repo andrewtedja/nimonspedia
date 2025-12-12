@@ -7,7 +7,7 @@ use App\Core\HTTPStatusCode;
 use App\Handlers\AbstractAPIHandler;
 use App\Services\ProductService;
 
-use App\Core\Paginator;
+use App\Core\Pagination\Paginator;
 use App\Core\Validator;
 
 class SellerProductHandler extends AbstractAPIHandler
@@ -128,7 +128,7 @@ class SellerProductHandler extends AbstractAPIHandler
             $sellerId = $_SESSION['user_id'];
             try {
                 $success = $this->productService->deleteProduct($productId, $sellerId);
-                
+
                 if ($success) {
                     $this->json(HTTPStatusCode::from(200), 'Product deleted successfully');
                 } else {
@@ -137,7 +137,7 @@ class SellerProductHandler extends AbstractAPIHandler
             } catch (\Exception $serviceException) {
                 // Error dari service (misal: unauthorized, pending orders, dll)
                 $this->json(
-                    HTTPStatusCode::from(400), 
+                    HTTPStatusCode::from(400),
                     $serviceException->getMessage()
                 );
             }

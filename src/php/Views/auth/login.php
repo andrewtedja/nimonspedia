@@ -53,6 +53,11 @@
           <span class="fake-link">Kebijakan Privasi</span> Nimonspedia
         </p>
       </div>
+      <div style="text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+        <p style="font-size: 0.875rem; color: #6b7280;">
+          Admin? <a href="/admin/login" style="color: #03AC0E; font-weight: 600; text-decoration: none;">Login sebagai Admin</a>
+        </p>
+      </div>
     </div>
     <script src="script/auth.js"></script>
     <script>

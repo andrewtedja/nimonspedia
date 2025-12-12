@@ -18,7 +18,6 @@ export default function Toast({ message, type = "success", onClose, duration = 3
 					onClick={onClose}
 					className="text-white hover:text-gray-200 font-bold"
 				>
-					×
 				</button>
 			</div>
 		</div>

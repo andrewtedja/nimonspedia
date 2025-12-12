@@ -86,4 +86,8 @@ class AuthService
         }
         return true;
     }
+
+    public function getSelf(int $id): User {
+        return $this->userRepository->findById($id);
+    }
 }

@@ -21,6 +21,7 @@ db.connect()
     .then(obj => {
         console.log('Database Connected');
         obj.done();
+        return db.none("SET TIME ZONE 'UTC';");
     })
     .catch(error => {
         console.error('Database Connection Error:', error.message || error);

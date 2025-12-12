@@ -13,17 +13,18 @@ import GlobalSettingsPage from "./pages/admin/GlobalSettingsPage";
 import { ProtectedRoute } from "./components/admin/ProtectedRoute";
 import { AdminAuthProvider } from "./contexts/AdminAuthContext";
 import { SocketProvider } from "@/components/common/SocketProvider";
+import { AuthProvider } from "@/components/common/AuthProvider";
+
+import AuctionListPage from "@/pages/auction/AuctionListPage";
+import AuctionDetailPage from "./pages/auction/AuctionDetailPage";
 
 function App() {
 	return (
 		<QueryClientProvider client={queryClient}>
 			<SocketProvider>
 				<AdminAuthProvider>
-					<div className="h-screen bg-gray">
+					<AuthProvider>
 						<Routes>
-							<Route path="/test" element={<TestHealthPage />} />
-							<Route path="/test2" element={<TestPage />} />
-              				<Route path="/chat" element={<ChatPage />} />
 							<Route path="/admin/login" element={<AdminLoginPage />} />
 							<Route
 								path="/admin/dashboard"
@@ -41,8 +42,23 @@ function App() {
 									</ProtectedRoute>
 								}
 							/>
+
+							<Route
+								path="/*"
+								element={
+									<div className="min-h-screen bg-gray-50">
+										<Navbar />
+										<Routes>
+											<Route path="/test" element={<TestHealthPage />} />
+											<Route path="/test2" element={<TestPage />} />
+											<Route path="/auction" element={<AuctionListPage />} />
+											<Route path="/auction/:id" element={<AuctionDetailPage />} />
+										</Routes>
+									</div>
+								}
+							/>
 						</Routes>
-					</div>
+					</AuthProvider>
 				</AdminAuthProvider>
 			</SocketProvider>
 		</QueryClientProvider>

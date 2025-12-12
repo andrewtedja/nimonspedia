@@ -117,7 +117,7 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 										className={`h-6 w-11 rounded-full flex items-center ${
 											data.enabled
 												? "bg-green-500 justify-end"
-												: "bg-slate-300 justify-start"
+												: "bg-red-400 justify-start"
 										}`}
 									>
 										<span className="h-4 w-4 rounded-full bg-white mx-1" />
@@ -128,7 +128,8 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 									<textarea
 										value={data.reason}
 										onChange={(e) => updateReason(name, e.target.value)}
-										placeholder="Reason for disabling..."
+										placeholder="Reason for disabling (min 20 characters)..."
+									minLength={20}
 										rows={2}
 										required
 										className="w-full px-3 py-2 text-sm border rounded focus:outline-none "

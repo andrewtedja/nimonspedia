@@ -2,6 +2,7 @@
 
 namespace App\Core;
 
+use App\Core\Pagination\PaginatorInterface;
 
 // response helper
 class Response
@@ -9,7 +10,7 @@ class Response
     protected const VIEW_BASE_PATH = __DIR__ . '/../Views/';
 
     // send response JSON
-    public static function json(HTTPStatusCode $statusCode, string $message, mixed $data, ?Paginator $pagination): void
+    public static function json(HTTPStatusCode $statusCode, string $message, mixed $data, ?PaginatorInterface $pagination): void
     {
         http_response_code($statusCode->value);
         header('Content-Type: application/json');
