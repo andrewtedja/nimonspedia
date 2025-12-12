@@ -112,6 +112,14 @@
                                         <path d="M10 11v6M14 11v6M9 6V4h6v2" />
                                     </svg>
                                 </button>
+                                <button class="auction-btn"
+                                    data-id="<?= $p->product_id ?>"
+                                    data-name="<?= htmlspecialchars($p->product_name) ?>"
+                                    title="Auction">
+                                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/>
+                                    </svg>
+                                </button>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -128,25 +136,54 @@
                 </div>
             </div>
         </div>
+        <!-- Auction Modal -->
+<div id="auctionModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>Set Auction for Product</h2>
 
-        <!-- TOAST -->
-        <?php if (isset($_GET['success'])): ?>
-        <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            showToast("Produk berhasil ditambahkan!", "success");
-        });
-        </script>
-        <?php elseif (isset($_GET['error'])): ?>
-        <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            showToast("Gagal menambahkan produk.", "error");
-        });
-        </script>
-        <?php endif; ?>
+        <form id="auctionForm">
+            <input type="hidden" id="auctionProductId">
+
+            <label>Jam Mulai Lelang</label>
+            <input type="datetime-local" id="auctionStartTime" required>
+
+            <label>Kuantitas Barang</label>
+            <input type="number" id="auctionQty" min="1" required>
+
+            <label>Minimum Increment</label>
+            <input type="number" id="auctionIncrement" min="1" required>
+
+            <label>Starting Price</label>
+            <input type="number" id="auctionStartPrice" min="1" required>
+
+            <button type="submit" class="save-auction-btn">Simpan</button>
+            <button type="button" id="auctionCancelBtn">Batal</button>
+        </form>
+
+        <div id="auctionResult" class="hidden">
+            <h3>Lelang sedang berlangsung</h3>
+            <button type="button" id="closeBtn" class="close-auction-btn">Tutup</button>
+            <!-- <p><strong>Pemenang:</strong> <span id="auctionWinner"></span></p>
+            <p><strong>Harga Akhir:</strong> <span id="auctionFinalPrice"></span></p>
+
+            <button type="new" class="save-auction-btn">Simpan</button>
+            <button type="button" id="auctionCancelBtn">Batal</button> -->
+        </div>
+    </div>
+</div>
+
 
     </main>
-
     <script src="/script/toast.js"></script>
     <script src="/script/product-management.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            <?php if (isset($_GET['success'])): ?>
+                showToast("Produk berhasil ditambahkan!", "success");
+            <?php elseif (isset($_GET['error'])): ?>
+                showToast("Gagal menambahkan produk.", "error");
+            <?php endif; ?>
+        });
+    </script>
 </body>
 </html>

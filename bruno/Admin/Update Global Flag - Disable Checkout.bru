@@ -1,0 +1,22 @@
+meta {
+  name: Update Global Flag - Disable Checkout
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{BASE_URL}}/api/node/admin/global-flags/checkout_enabled
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{admin_token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "is_enabled": false
+  }
+}

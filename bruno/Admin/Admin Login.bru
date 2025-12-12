@@ -1,0 +1,23 @@
+meta {
+  name: Admin Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/api/node/admin/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "admin@example.com",
+    "password": "Admin123@"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

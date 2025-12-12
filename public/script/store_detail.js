@@ -261,3 +261,23 @@ function addToCart(productId) {
 function handleProductClick(productId) {
     window.location.href = "/products/" + productId.toString();
 }
+
+document.addEventListener("click", function (e) {
+    if (e.target.id === "chat-store-btn" || e.target.closest("#chat-store-btn")) {
+        e.preventDefault();
+
+        if (!IS_LOGGED_IN) {
+            showToast("Silakan login terlebih dahulu untuk chat dengan penjual.", "error");
+            window.location.href = "/login";
+            return;
+        }
+
+        const btn = e.target.id === "chat-store-btn" ? e.target : e.target.closest("#chat-store-btn");
+        const storeId = btn.dataset.storeId;
+        if (storeId) {
+            window.location.href = `/chat?store=${storeId}`;
+        } else {
+            showToast("Gagal membuka chat. Store ID tidak ditemukan.", "error");
+        }
+    }
+});

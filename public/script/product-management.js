@@ -31,7 +31,12 @@ document.addEventListener("DOMContentLoaded", function () {
 						showToast("Produk berhasil dihapus!", "success");
 						setTimeout(() => window.location.reload(), 1000);
 					} else {
-						showToast("Gagal menghapus produk.", "error");
+                        try {
+                            const res = JSON.parse(xhr.responseText);
+						    showToast(res.data || res.message || "Gagal menghapus produk.", "error");
+                        } catch(e) {
+						    showToast("Gagal menghapus produk.", "error");
+                        }
 						btn.classList.remove("disabled");
 					}
 				};
@@ -43,6 +48,113 @@ document.addEventListener("DOMContentLoaded", function () {
 				modal.classList.add("hidden");
 			};
 		});
+	});
+	const auctionButtons = document.querySelectorAll(".auction-btn");
+	const modal = document.getElementById("auctionModal");
+	const form = document.getElementById("auctionForm");
+	const cancelBtn = document.getElementById("auctionCancelBtn");
+
+	const closeBtn = document.getElementById("closeBtn");
+	closeBtn.addEventListener("click", () => {
+		modal.classList.add("hidden");
+		form.classList.remove("hidden");
+		resultBox.classList.add("hidden");
+	});
+
+	const resultBox = document.getElementById("auctionResult");
+
+	auctionButtons.forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const id = btn.dataset.id;
+
+			document.getElementById("auctionProductId").value = id;
+
+			// reset form
+			form.reset();
+			resultBox.classList.add("hidden");
+
+			const xhr = new XMLHttpRequest();
+			xhr.open("GET", "/api/seller/auctions-product/" + id, true);
+			xhr.onreadystatechange = function () {
+				if (xhr.readyState === 4) {
+					if (xhr.status === 200) {
+						try {
+							const data = JSON.parse(xhr.responseText);
+
+							// if (data.exists) {
+							// document.getElementById("auctionWinner").textContent = data.winner_id;
+							// document.getElementById("auctionFinalPrice").textContent = data.current_price;
+							form.classList.add("hidden");
+							resultBox.classList.remove("hidden");
+							// }
+						} catch (err) {
+							console.error("Invalid JSON response", err);
+						}
+					} else if (xhr.status == 404) {
+						console.log("gaada");
+					} else {
+						console.log("error");
+					}
+				}
+			};
+			xhr.send();
+
+			modal.classList.remove("hidden");
+		});
+	});
+
+	// Close modal
+	cancelBtn.onclick = () => {
+		modal.classList.add("hidden");
+		form.classList.remove("hidden");
+		resultBox.classList.add("hidden");
+	};
+
+	// Submit auction form
+	form.addEventListener("submit", function (e) {
+		e.preventDefault();
+
+		var time = document.getElementById("auctionStartTime").value;
+		var dt = new Date(time);
+		const payload = {
+			product_id: document.getElementById("auctionProductId").value,
+			start_time: dt.toISOString(),
+			qty: document.getElementById("auctionQty").value,
+			min_increment: document.getElementById("auctionIncrement").value,
+			starting_price: document.getElementById("auctionStartPrice").value,
+		};
+
+		// console.log(time);
+		// console.log(dt);
+		// console.log(dt.toISOString());
+
+		const xhr = new XMLHttpRequest();
+		xhr.open("POST", "/api/seller/auctions", true);
+		xhr.setRequestHeader("Content-Type", "application/json");
+
+		xhr.onreadystatechange = function () {
+			if (xhr.readyState === 4) {
+				try {
+					const res = JSON.parse(xhr.responseText);
+
+					if (xhr.status === 201 && res.success) {
+						showToast("Auction saved!", "success");
+						modal.classList.add("hidden");
+						form.reset();
+						resultBox.classList.add("hidden");
+					} else {
+						// show reason
+						const message = res.data || res.message || "Failed to save auction.";
+						showToast(message, "error");
+					}
+				} catch (err) {
+					console.error("Invalid JSON", err);
+					showToast("Error saving auction.", "error");
+				}
+			}
+		};
+
+		xhr.send(JSON.stringify(payload));
 	});
 });
 

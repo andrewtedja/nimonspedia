@@ -72,6 +72,9 @@
                     <a href="/api/seller/export" class="btn btn-success" id="export-csv-link">
                         Export Data CSV
                     </a>
+                    <a href="/chat" class="btn btn-secondary">
+                        Chat
+                    </a>
                 </div>
             </div>
         </section>
