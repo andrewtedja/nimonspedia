@@ -7,6 +7,7 @@ use App\Core\HTTPStatusCode;
 use App\Handlers\AbstractAPIHandler;
 use App\Services\BuyerTransactionService;
 use App\Services\CartService;
+use App\Services\FeatureFlagService;
 
 class BuyerTransactionHandler extends AbstractAPIHandler
 {
@@ -146,8 +147,29 @@ class BuyerTransactionHandler extends AbstractAPIHandler
             return;
         }
 
+        $buyerId = $_SESSION['user_id'];
+
         try {
-            $buyerId = $_SESSION['user_id'];
+            $featureCheck = FeatureFlagService::checkCheckout($buyerId);
+        } catch (\Throwable $e) {
+            $this->json(HTTPStatusCode::from(500), 'Internal error: ' . $e->getMessage());
+            return;
+        }
+
+        if (!$featureCheck['is_enabled']) {
+            $message = 'Checkout feature is currently disabled';
+
+            if ($featureCheck['reason']) {
+                $blockedBy = $featureCheck['blocked_by'] === 'global' ? 'globally' : 'for your account';
+                $message .= " {$blockedBy}, Reason: {$featureCheck['reason']}";
+            }
+
+            $this->json(HTTPStatusCode::from(403), $message);
+            return;
+        }
+
+        error_log("DEBUG: Proceeding with checkout");
+        try {
             $address = $request->form("shipping_address");
             $grandTotal = $request->form("grand_total");
             [$success, $errorMsg] = $this->buyerTransactionService->checkout($buyerId, $address, $grandTotal);

@@ -1,0 +1,38 @@
+meta {
+  name: Update User Flags - Enable All
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{BASE_URL}}/api/node/admin/users/1/flags
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{admin_token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "flags": [
+      {
+        "feature_name": "checkout_enabled",
+        "is_enabled": true,
+        "reason": null
+      },
+      {
+        "feature_name": "chat_enabled",
+        "is_enabled": true,
+        "reason": null
+      },
+      {
+        "feature_name": "auction_enabled",
+        "is_enabled": true,
+        "reason": null
+      }
+    ]
+  }
+}

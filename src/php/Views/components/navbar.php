@@ -63,8 +63,21 @@ $balance = 1234001;
 
         <div class="navbar-right">
             <div class="profile-menu">
-                <?php if ($loggedIn): ?>
+                <?php
+                $userId = $_SESSION['user_id'] ?? 0;
+                $auctionFlag = \App\Services\FeatureFlagService::checkAuction($userId);
+                if ($auctionFlag['is_enabled']):
+                ?>
+                <a aria-label="auctions" href="/auction" class="nav-link <?= str_starts_with($currentPath, '/auction') ? 'active' : '' ?>">
+                    Lelang
+                </a>
+                <?php endif; ?>
+                <?php
+                $checkoutFlag = \App\Services\FeatureFlagService::checkCheckout($userId);
+                if ($loggedIn):
+                ?>
                     <?php if ($role === "BUYER"): ?>
+                        <?php if ($checkoutFlag['is_enabled']): ?>
                         <a aria-label="cart" href="/cart" class="nav-link <?= str_starts_with($currentPath, '/cart') ? 'active' : '' ?>">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
@@ -76,6 +89,7 @@ $balance = 1234001;
                             </svg>
                                 <span id='cartBadge' class="cart-badge"></span>
                         </a>
+                        <?php endif; ?>
                         <button aria-label="profile balance" class="profile-balance" id="profileBalance"></button>
                     <?php elseif($role === "SELLER"): ?>
                         <button aria-label="store balance" class="profile-balance" id="storeBalance">
@@ -103,7 +117,9 @@ $balance = 1234001;
                 <div class="dropdown hidden" id="profileDropdown">
                     <?php if ($loggedIn && $role === 'BUYER'): ?>
                         <a href="/profile" class="profile" aria-label="profile">Profile</a>
+                        <?php if ($checkoutFlag['is_enabled']): ?>
                         <a href="/orders" class="profile" aria-label="orders">Pembelian</a>
+                        <?php endif; ?>
                     <?php else: ?>
                     <?php endif; ?>
                     <a href="#" onclick="return handleLogout()" class="logout" aria-label="logout">Logout</a>
@@ -115,10 +131,10 @@ $balance = 1234001;
                             <span class="hamburger-line"></span>
                             <span class="hamburger-line"></span>
                         </button>
-                    </div>  
+                    </div>
                 <?php endif; ?>
             </div>
-         
+
         </div>
     </div>
     <?php if ($loggedIn && $role === 'BUYER'): ?>

@@ -85,8 +85,7 @@ function validateEmail() {
 	}
 
 	if (/@/.test(afterAt)) {
-		errorText.textContent =
-			"Email tidak boleh memiliki lebih dari satu '@'.";
+		errorText.textContent = "Email tidak boleh memiliki lebih dari satu '@'.";
 		return false;
 	}
 
@@ -140,9 +139,7 @@ function validateName() {
 
 function validateConfirmPassword() {
 	const passInput = document.querySelector('input[name="password"]');
-	const confirmInput = document.querySelector(
-		'input[name="password-confirm"]'
-	);
+	const confirmInput = document.querySelector('input[name="password-confirm"]');
 	const errorText = document.getElementById("error-password-confirm");
 
 	if (!confirmInput || !errorText) return true;
@@ -222,61 +219,69 @@ function validateLogo() {
 }
 
 function redirectLogin() {
-	document.getElementById('loginForm').addEventListener('submit', function (e) {
-	e.preventDefault();
+	document.getElementById("loginForm").addEventListener("submit", function (e) {
+		e.preventDefault();
 
-	const form = document.getElementById('loginForm');
-	const formData = new FormData(form);
+		const form = document.getElementById("loginForm");
+		const formData = new FormData(form);
 
-	const xhr = new XMLHttpRequest();
-	xhr.open('POST', '/api/auth/login', true);
+		const xhr = new XMLHttpRequest();
+		xhr.open("POST", "/api/auth/login", true);
 
-	xhr.onload = function () {
-		if (xhr.readyState === XMLHttpRequest.DONE) {
-		if (xhr.status === 202) {
-			const response = JSON.parse(xhr.responseText);
-			if (response.message === "berhasil masuk ke nimonspedia" && response.data === "SELLER") {
-				window.location.href = '/seller/dashboard';
-			} else {
-				window.location.href = '/';
+		xhr.onload = function () {
+			if (xhr.readyState === XMLHttpRequest.DONE) {
+				if (xhr.status === 202) {
+					const response = JSON.parse(xhr.responseText);
+					if (
+						response.message === "berhasil masuk ke nimonspedia" &&
+						response.data === "SELLER"
+					) {
+						window.location.href = "/seller/dashboard";
+					} else {
+						window.location.href = "/";
+					}
+				} else {
+					showToast("Login gagal! Periksa email atau password.", "error");
+				}
 			}
-		} else {
-			showToast('Login gagal! Periksa email atau password.', "error");
-		}
-		}
-	};
+		};
 
-	xhr.send(formData);
+		xhr.send(formData);
 	});
 }
 
 function redirectregister() {
-	document.getElementById('registerForm').addEventListener('submit', function (e) {
-	e.preventDefault();
+	document
+		.getElementById("registerForm")
+		.addEventListener("submit", function (e) {
+			e.preventDefault();
 
-	const form = document.getElementById('registerForm');
-	const formData = new FormData(form);
+			const form = document.getElementById("registerForm");
+			const formData = new FormData(form);
 
-	const xhr = new XMLHttpRequest();
-	xhr.open('POST', '/api/auth/register', true);
+			const xhr = new XMLHttpRequest();
+			xhr.open("POST", "/api/auth/register", true);
 
-	xhr.onload = function () {
-		if (xhr.readyState === XMLHttpRequest.DONE) {
-		if (xhr.status === 202) {
-			const response = JSON.parse(xhr.responseText);
-			if (response.message === "berhasil daftar ke nimonspedia" && response.data.role === 'SELLER') {
-				window.location.href = '/seller/dashboard';
-			} else {
-				window.location.href = '/';
-			}
-		} else {
-			showToast('Daftar gagal!', "error");
-		}
-		}
-	};
+			xhr.onload = function () {
+				if (xhr.readyState === XMLHttpRequest.DONE) {
+					if (xhr.status === 202) {
+						const response = JSON.parse(xhr.responseText);
+						if (
+							response.message === "berhasil daftar ke nimonspedia" &&
+							response.data.role === "SELLER"
+						) {
+							window.location.href = "/seller/dashboard";
+						} else {
+							window.location.href = "/";
+						}
+					} else {
+						showToast("Daftar gagal!", "error");
+					}
+				}
+			};
 
-	xhr.send(formData);
-	});
+			xhr.send(formData);
+		});
 }
 
 function loginValidation() {

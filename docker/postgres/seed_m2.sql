@@ -18,13 +18,13 @@ ON CONFLICT (email) DO NOTHING;
 INSERT INTO auctions (product_id, starting_price, current_price, min_increment, quantity, start_time, end_time, status, winner_id)
 VALUES
 -- Active
-(1, 500000, 750000, 50000, 1, NOW() - INTERVAL '2 hours', NULL, 'active', NULL),
-(3, 1000000, 1200000, 100000, 2, NOW() - INTERVAL '1 hour', NULL, 'active', NULL),
-(5, 300000, 300000, 25000, 1, NOW() - INTERVAL '30 minutes', NULL, 'active', NULL),
+(1, 500000, 750000, 50000, 1, NOW() - INTERVAL '2 hours', NOW() + INTERVAL '3 hours', 'active', NULL),
+(3, 1000000, 1200000, 100000, 2, NOW() - INTERVAL '1 hour', NOW() + INTERVAL '4 hours', 'active', NULL),
+(5, 300000, 300000, 25000, 1, NOW() - INTERVAL '30 minutes', NOW() + INTERVAL '2 hours', 'active', NULL),
 
 -- Scheduled
-(7, 800000, 800000, 75000, 1, NOW() + INTERVAL '2 hours', NULL, 'scheduled', NULL),
-(9, 1500000, 1500000, 150000, 3, NOW() + INTERVAL '1 day', NULL, 'scheduled', NULL),
+(7, 800000, 800000, 75000, 1, NOW() + INTERVAL '2 hours', NOW() + INTERVAL '5 hours', 'scheduled', NULL),
+(9, 1500000, 1500000, 150000, 3, NOW() + INTERVAL '1 day', NOW() + INTERVAL '1 day 3 hours', 'scheduled', NULL),
 
 -- Ended (winners = buyer_id 4 or 5)
 (2, 600000, 900000, 50000, 1, NOW() - INTERVAL '3 days', NOW() - INTERVAL '1 day', 'ended', 4),
@@ -135,3 +135,20 @@ SELECT user_id, TRUE, TRUE, TRUE
 FROM user_
 WHERE role IN ('BUYER', 'SELLER')
 ON CONFLICT (user_id) DO NOTHING;
+
+-- Initialize global feature flags (all enabled by default)
+INSERT INTO user_feature_access (user_id, feature_name, is_enabled, reason) VALUES
+(NULL, 'checkout_enabled', TRUE, 'System default'),
+(NULL, 'chat_enabled', TRUE, 'System default'),
+(NULL, 'auction_enabled', TRUE, 'System default')
+ON CONFLICT DO NOTHING;
+
+-- Initialize user feature flags for all existing users
+INSERT INTO user_feature_access (user_id, feature_name, is_enabled)
+SELECT u.user_id, f.feature_name, TRUE
+FROM user_ u
+CROSS JOIN (
+    VALUES ('checkout_enabled'), ('chat_enabled'), ('auction_enabled')
+) AS f(feature_name)
+WHERE u.role IN ('BUYER', 'SELLER')
+ON CONFLICT (user_id, feature_name) DO NOTHING;

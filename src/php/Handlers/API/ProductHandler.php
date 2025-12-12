@@ -7,7 +7,7 @@ use App\Core\HTTPStatusCode;
 use App\Handlers\AbstractAPIHandler;
 use App\Services\ProductService;
 
-use App\Core\Paginator;
+use App\Core\Pagination\Paginator;
 use App\Core\Validator;
 
 class ProductHandler extends AbstractAPIHandler
@@ -95,6 +95,10 @@ class ProductHandler extends AbstractAPIHandler
     public function handleGetProductsByStoreId(Request $request): void
     {
         try {
+            $page = $request->query("page", 1);
+            $limit = $request->query("limit", 4);
+            $search_raw = $request->query("search", '');
+            $category_raw = $request->query("category", '');
             $store_id = $request->params("id", null);
 
             if ($store_id === null) {
@@ -102,11 +106,14 @@ class ProductHandler extends AbstractAPIHandler
                 return;
             }
 
-            $products = $this->productService->getProductsByStore($store_id);
+            $search = $search_raw ? explode(' ', $search_raw) : [];
+            $category = $category_raw ? explode(' ', $category_raw) : [];
+
+            [$products, $pagination] = $this->productService->getAllProductsPaginated($page, $limit, $search, $category, null, null, $store_id);
 
             // response pakai json: status 200 (OK), message sukses, data array users
             if ($products) {
-                $this->json(HTTPStatusCode::from(200), "succesfully fetched all products", $products);
+                $this->json(HTTPStatusCode::from(200), "succesfully fetched all products", $products, $pagination);
             } else {
                 $this->json(HTTPStatusCode::from(404), "Invalid store ID");
             }

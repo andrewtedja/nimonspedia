@@ -1,12 +1,38 @@
-import express from 'express';
-import { checkHealth } from '../controllers/healthController.js';
-import { getAllUser } from '../controllers/userController.js';
+import express from "express";
+import { checkHealth } from "../controllers/healthController.js";
+import { getAllUser } from "../controllers/userController.js";
+import adminRoutes from "./admin.js";
+import featureRoutes from "./features.js";
+import { requirePhpSessionHTTP } from '../middlewares/sessionAuth.js';
+import * as pushController from '../controllers/pushController.js';
 
 const router = express.Router();
 
-// Health Check Route
-router.get('/health', checkHealth);
+// User routes
+router.get("/users", getAllUser);
 
-router.get('/users', getAllUser);
+// Admin routes - mounts all /admin/* routes
+router.use("/admin", adminRoutes);
+
+// Feature flags routes
+router.use("/features", featureRoutes);
+
+// Push notification routes
+router.get("/push/vapid", pushController.getVapidPublicKey);
+router.post("/push/subscribe", requirePhpSessionHTTP, pushController.subscribe);
+router.delete("/push/unsubscribe", requirePhpSessionHTTP, pushController.unsubscribe);
+
+// Health Check Route
+router.get("/health", checkHealth);
+
+router.get("/check-session", requirePhpSessionHTTP, (req, res) => {
+    res.json({
+        success: true,
+        message: 'Session Valid!',
+        data: {
+            user: req.user
+        }
+    });
+});
 
 export default router;

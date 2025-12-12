@@ -44,10 +44,12 @@ $router = new App\Core\Router($container);
 // API routes
 $router->addRoute(HTTPMethod::GET, '/api/health', [App\Handlers\API\HealthHandler::class, 'handleCheck']);
 $router->addRoute(HTTPMethod::GET, '/api/test', [App\Handlers\API\TestAPIHandler::class, 'handleTestAPI']);
+$router->addRoute(HTTPMethod::GET, '/api/features', [App\Handlers\API\FeatureFlagHandler::class, 'handleCheck']);
 $router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIHandler::class, 'handleTestFormAPI']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/logout', [App\Handlers\API\AuthHandler::class, 'logout']);
+$router->addRoute(HTTPMethod::GET, '/api/auth/self', [App\Handlers\API\AuthHandler::class, 'handleSelf']);
 $router->addRoute(HTTPMethod::GET, '/api/products', [App\Handlers\API\ProductHandler::class, 'handleGetAllProductsPaginated']);
 $router->addRoute(HTTPMethod::GET, '/api/products/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductById']);
 $router->addRoute(HTTPMethod::GET, '/api/store/(id)', [App\Handlers\API\ProductHandler::class, 'handleGetProductsByStoreId']);
@@ -69,6 +71,9 @@ $router->addRoute(HTTPMethod::DELETE, '/api/cart/(id)', [App\Handlers\API\BuyerT
 $router->addRoute(HTTPMethod::POST, '/api/checkout', [App\Handlers\API\BuyerTransactionHandler::class, 'handleCheckout'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET, '/api/orders', [App\Handlers\API\BuyerTransactionHandler::class, 'handleGetOrders'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST,'/api/orders/(id)/receive', [App\Handlers\API\BuyerTransactionHandler::class, 'handleReceiveOrder'], [App\Core\Middlewares\BuyerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET,'/api/auctions', [App\Handlers\API\AuctionHandler::class, 'handleGetAllAuctionsPaginated']);
+$router->addRoute(HTTPMethod::GET,'/api/auctions/(id)', [App\Handlers\API\AuctionHandler::class, 'handleGetAuctionById']);
+$router->addRoute(HTTPMethod::GET,'/api/auctions/(id)/bids', [App\Handlers\API\AuctionHandler::class, 'handleGetBidHistory']);
 
 // API seller routes
 $router->addRoute(HTTPMethod::GET,'/api/seller/dashboard', [App\Handlers\API\SellerDashboardHandler::class, 'handleDashboard'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
@@ -79,6 +84,11 @@ $router->addRoute(HTTPMethod::POST, '/api/seller/products/(id)/update', [App\Han
 $router->addRoute(HTTPMethod::POST, '/api/seller/store/update', [App\Handlers\API\SellerStoreHandler::class, 'handleUpdateStore'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET, '/api/seller/store/balance', [App\Handlers\API\SellerStoreHandler::class, 'handleGetStoreBalance'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 
+$router->addRoute(HTTPMethod::POST,'/api/seller/auctions', [App\Handlers\API\AuctionHandler::class, 'handleCreateAuction'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET,'/api/seller/auctions/(id)', [App\Handlers\API\AuctionHandler::class, 'handleGetAuctionById'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST,'/api/seller/auctions/(id)/cancel', [App\Handlers\API\AuctionHandler::class, 'handleCancelAuctionById'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET,'/api/seller/auctions-product/(id)', [App\Handlers\API\AuctionHandler::class, 'handleGetAuctionByProductId'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
+
 $router->addRoute(HTTPMethod::GET, '/api/seller/orders', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrders'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::GET, '/api/seller/orders/(order_id)', [App\Handlers\API\SellerOrderHandler::class, 'handleGetOrderDetail'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 $router->addRoute(HTTPMethod::POST, '/api/seller/orders/(order_id)/approve', [App\Handlers\API\SellerOrderHandler::class, 'handleApproveOrder'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
@@ -87,6 +97,12 @@ $router->addRoute(HTTPMethod::POST, '/api/seller/orders/(order_id)/delivery', [A
 $router->addRoute(HTTPMethod::GET, '/api/seller/export', [App\Handlers\API\SellerDashboardHandler::class, 'handleDataExport'], [App\Core\Middlewares\SellerAPIMiddleware::class]);
 
 
+// API Chat
+$router->addRoute(HTTPMethod::GET, '/api/chat/rooms', [App\Handlers\API\ChatHandler::class, 'handleGetRooms'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST, '/api/chat/rooms', [App\Handlers\API\ChatHandler::class, 'handleCreateRoom'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::GET, '/api/chat/(storeid)/(buyerid)/messages', [App\Handlers\API\ChatHandler::class, 'handleGetMessages'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST, '/api/chat/(ayam)/(bebek)/messages', [App\Handlers\API\ChatHandler::class, 'handlePostMessage'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
+$router->addRoute(HTTPMethod::POST, '/api/chat/(anjing)/(kucing)/read', [App\Handlers\API\ChatHandler::class, 'handleMarkRead'], [App\Core\Middlewares\AuthAPIMiddleware::class]);
 
 
 // non-API routes

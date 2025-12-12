@@ -1,7 +1,7 @@
-import app from './src/app.js';
+import httpServer from './src/app.js';
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, (error) => {
+httpServer.listen(PORT, (error) => {
   if (error) {
     console.error('Error occurred, server can\'t start', error);
   } else {
