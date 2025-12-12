@@ -12,8 +12,8 @@ export const useUpdateGlobalFlag = () => {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: ({ featureName, isEnabled }) =>
-			adminApi.updateGlobalFlag(featureName, isEnabled),
+		mutationFn: ({ featureName, isEnabled, reason }) =>
+			adminApi.updateGlobalFlag(featureName, isEnabled, reason),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ["global-flags"] });
 		},

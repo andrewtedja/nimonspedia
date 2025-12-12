@@ -21,9 +21,10 @@ export const adminApi = {
 		return res.data.data;
 	},
 
-	updateGlobalFlag: async (featureName, isEnabled) => {
+	updateGlobalFlag: async (featureName, isEnabled, reason) => {
 		const res = await axiosNode.patch(`/admin/global-flags/${featureName}`, {
 			is_enabled: isEnabled,
+			reason: reason,
 		});
 		return res.data.data;
 	},

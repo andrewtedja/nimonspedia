@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAdminAuth } from "@/contexts/AdminAuthContext";
 import { axiosNode } from "../../lib/axios";
+import { useAuthRedirect } from "../../hooks/useAuthRedirect";
 
 export default function AdminLoginPage() {
 	const [email, setEmail] = useState("");
@@ -9,7 +10,8 @@ export default function AdminLoginPage() {
 	const [error, setError] = useState("");
 	const [loading, setLoading] = useState(false);
 
-	const { login } = useAdminAuth();
+	const { login, isAuthenticated } = useAdminAuth();
+	useAuthRedirect(isAuthenticated, "/admin/dashboard");
 
 	const navigate = useNavigate();
 

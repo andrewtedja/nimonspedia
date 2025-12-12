@@ -153,13 +153,17 @@ export const getGlobalFeatureFlags = async () => {
 /**
  * Update global feature flag (user_id IS NULL only)
  */
-export const updateGlobalFeatureFlag = async (featureName, isEnabled) => {
+export const updateGlobalFeatureFlag = async (
+	featureName,
+	isEnabled,
+	reason
+) => {
 	try {
 		const result = await db.result(
 			`UPDATE user_feature_access
-			 SET is_enabled = $2, updated_at = NOW()
+			 SET is_enabled = $2, reason = $3, updated_at = NOW()
 			 WHERE user_id IS NULL AND feature_name = $1`,
-			[featureName, isEnabled]
+			[featureName, isEnabled, reason || "System default"]
 		);
 
 		if (result.rowCount === 0) {

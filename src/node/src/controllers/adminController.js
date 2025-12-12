@@ -153,7 +153,10 @@ export const updateUserFeatureFlags = async (req, res) => {
 			});
 		}
 
-		const updatedFlags = await adminService.updateUserFeatureFlags(userId, flags);
+		const updatedFlags = await adminService.updateUserFeatureFlags(
+			userId,
+			flags
+		);
 
 		return res.status(200).json({
 			success: true,
@@ -163,9 +166,11 @@ export const updateUserFeatureFlags = async (req, res) => {
 	} catch (error) {
 		console.error("Update user flags error:", error);
 
-		if (error.message.includes("Invalid feature name") ||
-		    error.message.includes("must be a boolean") ||
-		    error.message.includes("Reason must be")) {
+		if (
+			error.message.includes("Invalid feature name") ||
+			error.message.includes("must be a boolean") ||
+			error.message.includes("Reason must be")
+		) {
 			return res.status(400).json({
 				success: false,
 				message: error.message,
@@ -207,16 +212,28 @@ export const getGlobalFeatureFlags = async (req, res) => {
 export const updateGlobalFeatureFlag = async (req, res) => {
 	try {
 		const { featureName } = req.params;
-		const { is_enabled } = req.body;
+		const { is_enabled, reason } = req.body;
 
-		if (typeof is_enabled !== 'boolean') {
+		if (typeof is_enabled !== "boolean") {
 			return res.status(400).json({
 				success: false,
 				message: "is_enabled must be a boolean",
 			});
 		}
 
-		const updatedFlags = await adminService.updateGlobalFeatureFlag(featureName, is_enabled);
+		if (!is_enabled && (!reason || reason.trim().length < 20)) {
+			return res.status(400).json({
+				success: false,
+				message:
+					"Reason must be at least 20 characters when disabling a feature",
+			});
+		}
+
+		const updatedFlags = await adminService.updateGlobalFeatureFlag(
+			featureName,
+			is_enabled,
+			reason
+		);
 
 		return res.status(200).json({
 			success: true,
@@ -226,8 +243,11 @@ export const updateGlobalFeatureFlag = async (req, res) => {
 	} catch (error) {
 		console.error("Update global flag error:", error);
 
-		if (error.message.includes("Invalid feature name") ||
-		    error.message.includes("must be a boolean")) {
+		if (
+			error.message.includes("Invalid feature name") ||
+			error.message.includes("must be a boolean") ||
+			error.message.includes("Reason must be")
+		) {
 			return res.status(400).json({
 				success: false,
 				message: error.message,
