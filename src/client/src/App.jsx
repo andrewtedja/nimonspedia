@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 
 import TestPage from "@/pages/TestPage";
 import TestHealthPage from "@/pages/TestHealthPage";
+import ChatPage from "@/pages/ChatPage";
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
 import UserManagementPage from "./pages/admin/UserManagementPage";
 import GlobalSettingsPage from "./pages/admin/GlobalSettingsPage";
@@ -50,6 +51,7 @@ function App() {
 										<Routes>
 											<Route path="/test" element={<TestHealthPage />} />
 											<Route path="/test2" element={<TestPage />} />
+											<Route path="/chat" element={<ChatPage />} />
 											<Route path="/auction" element={<AuctionListPage />} />
 											<Route path="/auction/:id" element={<AuctionDetailPage />} />
 										</Routes>

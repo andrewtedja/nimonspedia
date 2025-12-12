@@ -27,6 +27,14 @@
                 </div>
             </div>
         </div>
+        <div class="store-actions">
+            <!-- <button class="btn btn-secondary" id="chat-store-btn" data-store-id="<?= $store_id ?>">
+                Chat dengan Penjual
+            </button> -->
+            <a href="/chat?store_id=<?= $store_id ?>" class="btn btn-secondary">
+    Chat dengan Penjual
+</a>
+        </div>
     </header>
 
     <div class="discovery-layout">
