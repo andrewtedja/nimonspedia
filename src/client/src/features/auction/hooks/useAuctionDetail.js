@@ -1,6 +1,6 @@
 import { useState, useEffect, useEffectEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { getAuctionDetail, stopAuction, cancelAuction } from '../api';
+import { getAuctionDetail, cancelAuction } from '../api';
 import { useSocketEvent, useSocket } from '@/hooks/useSocket';
 
 export const useAuctionDetail = (auctionId) => {
@@ -99,6 +99,31 @@ export const useAuctionDetail = (auctionId) => {
       }, 5000);
     });
   };
+const stopBid = (payload) => {
+    return new Promise((resolve, reject) => {
+      if (!isConnected) {
+        return reject(new Error("Koneksi terputus. Coba refresh halaman."));
+      }
+
+      alert("stopping")
+      // emit event dengan payload DAN callback (ack)
+      socket.emit('stop_auction', payload, (response) => {
+        // Handle response dari callback backend
+        alert(response.status);
+        if (response.status === 'success') {
+          resolve(response.data);
+        } else {
+          reject(new Error(response.message || "Gagal menyetop lelang"));
+        }
+      });
+
+      // timeout jika server tidak membalas dalam 5 detik
+      setTimeout(() => {
+          reject(new Error("Request timeout. Server tidak merespons."));
+      }, 5000);
+    });
+  };
+
   const bidMutation = useMutation({
     mutationFn: placeBidSocket,
     onSuccess: () => {
@@ -108,7 +133,7 @@ export const useAuctionDetail = (auctionId) => {
   });
 
   const stopMutation = useMutation({
-    mutationFn: stopAuction,
+    mutationFn: stopBid,
     onSuccess: () => queryClient.invalidateQueries(['auction', auctionId])
   });
 

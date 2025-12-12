@@ -17,6 +17,57 @@ export const registerAuctionHandlers = (io, socket) => {
         console.log(`[Socket] User ${socket.user.id} left room: ${roomName}`);
     });
 
+    socket.on('stop_auction', async (payload, callback) => {
+            const auctionId = payload.auctionId;
+            const roomName = `auction_${auctionId}`;
+            const userId = socket.user.id;
+
+                try {
+                    const lastBid = await db.one(`
+                        SELECT bidder_id, bid_amount
+                        FROM auction_bids
+                        WHERE auction_id = $1
+                        ORDER BY bid_time DESC LIMIT 1
+                    `, [auctionId]);
+
+                    const winnerId = lastBid.bidder_id;
+                    const finalPrice = lastBid.bid_amount;
+
+                    const { orderId } = await finalizeAuctionOrder(
+                        auctionId,
+                        winnerId,
+                        finalPrice
+                    );
+
+                    console.log(`Order ${orderId} created for Auction ${auctionId}`);
+
+                    // broadcast
+                    io.to(roomName).emit(`auction_${auctionId}_status`, {
+                        status: 'ended',
+                        winner_id: winnerId,
+                        order_id: orderId
+                    });
+
+                    if (callback) {
+                        callback({
+                            status: 'success',
+                            message: `User ${userId} melakukan bid sebesar ${payload.amount}, `,
+                        });
+                    }
+                } catch (error) {
+                    console.error(`FATAL ERROR creating order for Auction ${auctionId}:`, error);
+                    if (callback) {
+                        callback({
+                            status: 'error',
+                            message: error.message || 'Gagal melakukan bid'
+                        });
+                    }
+                } finally {
+                    delete auctionTimers[auctionId];
+                }
+
+    });
+
     socket.on('place_bid', async (payload, callback) => {
         try {
             // mugnkin panggil service untuk validasi dan simpan ke db
