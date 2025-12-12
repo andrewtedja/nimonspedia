@@ -38,10 +38,19 @@ export default function Message({ msg, currentUserId, onRead }) {
 
     return <p className="text-gray-900 whitespace-wrap wrap-break-word">{msg.content || msg.text || ""}</p>;
   };
+  const convertDate = (dateString) => {
+		if (!dateString) return null;
+		const dateStr =
+			typeof dateString === "string" ? dateString : dateString.date;
+		if (!dateStr) return null;
+
+		const iso = dateStr.includes("T") ? dateStr : dateStr.replace(" ", "T") + "Z";
+		return new Date(iso);
+	};
 
   const readCount = (msg.readBy && msg.readBy.length) || 0;
   const timestamp = msg.created_at
-    ? new Date(msg.created_at).toLocaleTimeString("id-ID", {
+    ? convertDate(msg.created_at).toLocaleTimeString("id-ID", {
         hour: "2-digit",
         minute: "2-digit",
       })

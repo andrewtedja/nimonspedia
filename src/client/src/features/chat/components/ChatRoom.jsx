@@ -16,6 +16,16 @@ export default function ChatRoom({ currentUser, contextProductId, contextStoreId
     createOrSelectRoom
   } = useChat(currentUser);
 
+  const convertDate = (dateString) => {
+		if (!dateString) return null;
+		const dateStr =
+			typeof dateString === "string" ? dateString : dateString.date;
+		if (!dateStr) return null;
+
+		const iso = dateStr.includes("T") ? dateStr : dateStr.replace(" ", "T") + "Z";
+		return new Date(iso);
+	};
+
   const [text, setText] = useState("");
   const messagesEndRef = useRef(null);
 
@@ -103,7 +113,7 @@ export default function ChatRoom({ currentUser, contextProductId, contextStoreId
                           </h4>
                           {room.updated_at && (
                               <span className="text-[10px] text-gray-400">
-                                  {new Date(room.updated_at).toLocaleDateString()}
+                                  {convertDate(room.updated_at).toLocaleDateString()}
                               </span>
                           )}
                       </div>
