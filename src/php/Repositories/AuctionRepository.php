@@ -40,6 +40,25 @@ class AuctionRepository
         return $data ? new Auction($data) : null;
     }
 
+    public function findActiveOrScheduledByStoreId(int $storeId): array
+    {
+        // Join with product table to check store_id
+        $sql = "SELECT a.* FROM {$this->tableName} a
+                JOIN product p ON a.product_id = p.product_id
+                WHERE p.store_id = :storeId
+                AND (a.status = 'scheduled' OR a.status = 'active')";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':storeId' => $storeId]);
+        $results = $stmt->fetchAll();
+
+        $auctions = [];
+        foreach($results as $row) {
+            $auctions[] = new Auction($row);
+        }
+        return $auctions;
+    }
+
     public function findAll(): array
     {
         $stmt = $this->db->query("SELECT * FROM {$this->tableName}");

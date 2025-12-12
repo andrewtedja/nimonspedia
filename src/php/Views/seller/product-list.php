@@ -173,24 +173,17 @@
 </div>
 
 
-        <!-- TOAST -->
-        <?php if (isset($_GET['success'])): ?>
-        <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            showToast("Produk berhasil ditambahkan!", "success");
-        });
-        </script>
-        <?php elseif (isset($_GET['error'])): ?>
-        <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            showToast("Gagal menambahkan produk.", "error");
-        });
-        </script>
-        <?php endif; ?>
-
     </main>
-
     <script src="/script/toast.js"></script>
     <script src="/script/product-management.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            <?php if (isset($_GET['success'])): ?>
+                showToast("Produk berhasil ditambahkan!", "success");
+            <?php elseif (isset($_GET['error'])): ?>
+                showToast("Gagal menambahkan produk.", "error");
+            <?php endif; ?>
+        });
+    </script>
 </body>
 </html>

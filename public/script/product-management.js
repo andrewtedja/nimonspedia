@@ -31,7 +31,12 @@ document.addEventListener("DOMContentLoaded", function () {
 						showToast("Produk berhasil dihapus!", "success");
 						setTimeout(() => window.location.reload(), 1000);
 					} else {
-						showToast("Gagal menghapus produk.", "error");
+                        try {
+                            const res = JSON.parse(xhr.responseText);
+						    showToast(res.data || res.message || "Gagal menghapus produk.", "error");
+                        } catch(e) {
+						    showToast("Gagal menghapus produk.", "error");
+                        }
 						btn.classList.remove("disabled");
 					}
 				};
@@ -139,7 +144,7 @@ document.addEventListener("DOMContentLoaded", function () {
 						resultBox.classList.add("hidden");
 					} else {
 						// show reason
-						const message = res.message || "Failed to save auction.";
+						const message = res.data || res.message || "Failed to save auction.";
 						showToast(message, "error");
 					}
 				} catch (err) {

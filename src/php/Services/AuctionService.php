@@ -37,6 +37,13 @@ class AuctionService
     {
         $auction = $this->auctionRepository->findById($auctionId);
         if ($auction == null) return null;
+
+        // Check if bids exist
+        $bidCount = $this->auctionBidsService->getAuctionBidsCountByAuctionId($auctionId);
+        if ($bidCount > 0) {
+            throw new \Exception("Cannot cancel auction with existing bids.");
+        }
+
         $auction->status = 'cancelled';
         return $this->auctionRepository->update($auction);
     }
@@ -66,6 +73,18 @@ class AuctionService
 
 
     public function createAuction($productId, $startingPrice, $minIncrement, $quantity, $startDateTime): int {
+
+        // Refactoring to check active auctions first.
+        $product = $this->productService->getProductByID($productId);
+        if (!$product) {
+            throw new \Exception("Product not found");
+        }
+
+        $activeAuctionsResponse = $this->auctionRepository->findActiveOrScheduledByStoreId($product->store_id);
+        if (count($activeAuctionsResponse) > 0) {
+             throw new \Exception("Limit 1 active/scheduled auction rule violation. You already have an auction.");
+        }
+
         $auction = new Auction();
         $auction->product_id = $productId;
         $auction->starting_price = $startingPrice;

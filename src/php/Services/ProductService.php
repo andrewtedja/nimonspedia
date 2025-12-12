@@ -9,13 +9,16 @@ use App\Repositories\ProductRepository;
 use App\Repositories\StoreRepository;
 use App\Repositories\CategoryRepository;
 use App\Repositories\OrderRepository;
+use App\Repositories\AuctionRepository;
+
 
 class ProductService
 {
     public function __construct(
         private ProductRepository $productRepository,
         private StoreRepository $storeRepository,
-        private OrderRepository $orderRepository
+        private OrderRepository $orderRepository,
+        private AuctionRepository $auctionRepository
     ) {}
 
     public function getAllProducts(): array
@@ -115,6 +118,12 @@ class ProductService
             throw new \Exception("Product not found");
         }
 
+        // Check if product is in an active/scheduled auction
+        $auction = $this->auctionRepository->findByProductId($productId);
+        if ($auction && ($auction->status === 'active' || $auction->status === 'scheduled')) {
+            throw new \Exception("Cannot delete product used in an active or scheduled auction.");
+        }
+
         $storeId = $this->getStoreIdBySeller($sellerId);
         if ($product->store_id !== $storeId) {
             throw new \Exception("Product does not belong to this seller");
@@ -189,6 +198,13 @@ class ProductService
 
         if (!isset($data['stock']) || $data['stock'] < 0) {
             throw new \Exception("Stock cannot be negative");
+        }
+
+        if (isset($data['product_id'])) {
+             $auction = $this->auctionRepository->findByProductId($data['product_id']);
+             if ($auction && ($auction->status === 'active' || $auction->status === 'scheduled')) {
+                 throw new \Exception("Cannot edit product used in an active or scheduled auction.");
+             }
         }
 
         $product = new Product($data);

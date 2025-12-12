@@ -47,7 +47,7 @@ const LiveTimer = ({startTime, endTime, status, lastBidTime, serverTimeOffset = 
         //1765385364000 1765385379000 1765435767309 -50388309
 
         if (diff <= 0) {
-          setDisplayTime("00:00:00");
+          setDisplayTime("Menunggu Hasil...");
         } else {
           const seconds = Math.floor(diff / 1000);
           const ms = Math.floor((diff % 1000) / 10);
