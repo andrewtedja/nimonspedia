@@ -18,6 +18,7 @@ export default function UserManagementPage() {
 
 	const { toast, showToast, hideToast } = useToast();
 
+	// debounce 300ms
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			setSearch(searchInput);
@@ -26,6 +27,7 @@ export default function UserManagementPage() {
 		return () => clearTimeout(timer);
 	}, [searchInput]);
 
+	// pagination, filter, dll
 	const { data, isLoading, error, refetch } = useUsers(
 		search,
 		roleFilter,
@@ -234,9 +236,9 @@ export default function UserManagementPage() {
 				onClose={() => setIsModalOpen(false)}
 				user={selectedUser}
 				onSuccess={() => {
-				showToast("Feature flags updated successfully", "success");
-				refetch();
-			}}
+					showToast("Feature flags updated successfully", "success");
+					refetch();
+				}}
 			/>
 			{toast && (
 				<Toast message={toast.message} type={toast.type} onClose={hideToast} />

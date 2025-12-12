@@ -33,6 +33,8 @@ export const login = async (email, password) => {
 		}
 	);
 
+	// console.log("token: ", token);
+
 	// return token and user info
 	return {
 		token,
