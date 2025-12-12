@@ -7,10 +7,14 @@ const isTokenExpired = (token) => {
 	try {
 		console.log("HAAAAAAAAAAAAAA");
 		const payload = JSON.parse(atob(token.split(".")[1]));
-		// console.log(payload);
+		console.log(payload);
+		console.log(
+			"Expires in minutes:",
+			(payload.exp * 1000 - Date.now()) / 60000
+		);
 		// convert ms
 		const expiration = payload.exp * 1000;
-		console.log(expiration);
+		console.log("expire: ", expiration);
 		return Date.now() >= expiration;
 	} catch (error) {
 		return true;

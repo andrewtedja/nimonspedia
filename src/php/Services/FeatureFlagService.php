@@ -50,11 +50,20 @@ class FeatureFlagService
         }
     }
 
-    /**
-     * Check if checkout is enabled for user
-     */
+    // Check if checkout is enabled for user
     public static function checkCheckout(int $userId): array
     {
         return self::checkFeature($userId, 'checkout_enabled');
+    }
+
+
+    public static function checkAuction(int $userId): array
+    {
+        return self::checkFeature($userId, 'auction_enabled');
+    }
+
+        public static function checkChat(int $userId): array
+    {
+        return self::checkFeature($userId, 'chat_enabled');
     }
 }

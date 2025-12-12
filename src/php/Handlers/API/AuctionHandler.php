@@ -7,7 +7,7 @@ use App\Core\HTTPStatusCode;
 use App\Handlers\AbstractAPIHandler;
 use App\Services\AuctionService;
 use App\Services\AuctionBidsService;
-
+use App\Services\FeatureFlagService;
 
 class AuctionHandler extends AbstractAPIHandler
 {
@@ -102,6 +102,27 @@ class AuctionHandler extends AbstractAPIHandler
             if($productId <= 0 || $startingPrice <= 0 || $minIncrement <= 0) {
             $this->json(HTTPStatusCode::BadRequest, 'Invalid input parameters');
             return;
+            }
+
+            // validate flags
+            $sellerId = $_SESSION['user_id'];
+            try {
+                $featureCheck = FeatureFlagService::checkAuction($sellerId);
+            } catch (\Throwable $e) {
+                $this->json(HTTPStatusCode::InternalServerError, 'Internal error: ' . $e->getMessage());
+                return;
+            }
+
+            if (!$featureCheck['is_enabled']) {
+                $message = 'Auction feature is currently disabled';
+
+                if ($featureCheck['reason']) {
+                    $blockedBy = $featureCheck['blocked_by'] === 'global' ? 'globally' : 'for your account';
+                    $message .= " {$blockedBy}. Reason: {$featureCheck['reason']}";
+                }
+
+                $this->json(HTTPStatusCode::Forbidden, $message);
+                return;
             }
 
             $startDateTime = new \DateTime($startTime);

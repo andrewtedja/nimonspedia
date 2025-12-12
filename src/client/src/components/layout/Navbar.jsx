@@ -28,9 +28,7 @@ function Navbar() {
 	const handleSearch = (e) => {
 		e.preventDefault();
 		if (searchQuery.trim()) {
-			window.location.href = `/?search=${encodeURIComponent(
-				searchQuery
-			)}`;
+			window.location.href = `/?search=${encodeURIComponent(searchQuery)}`;
 		}
 	};
 
@@ -103,42 +101,44 @@ function Navbar() {
 			<nav className="bg-white text-black shadow-md sticky top-0 z-50">
 				<div className="mx-auto px-4 max-w-6xl">
 					<div className="flex items-center justify-between h-16">
-						{/* Hamborger */}
-						<button
-							onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-							className="lg:hidden p-2 hover:bg-gray-100 rounded-lg"
-							aria-label="Toggle menu"
-						>
-							<svg
-								className="w-6 h-6"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
+						<div className="flex items-center justify-between w-full lg:hidden">
+							{/* Logo kiri */}
+							<a
+								href="/"
+								className="text-xl font-bold text-green-600 hover:text-green-700"
 							>
-								{mobileMenuOpen ? (
-									<path
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										strokeWidth={2}
-										d="M6 18L18 6M6 6l12 12"
-									/>
-								) : (
-									<path
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										strokeWidth={2}
-										d="M4 6h16M4 12h16M4 18h16"
-									/>
-								)}
-							</svg>
-						</button>
+								{user?.role === "SELLER" ? "Nimonspedia Seller" : "Nimonspedia"}
+							</a>
 
-						<a
-							href="/"
-							className="text-2xl font-bold text-green-600 hover:text-green-700"
-						>
-							Nimonspedia
-						</a>
+							{/* Hamburger kanan */}
+							<button
+								onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+								className="p-2 hover:bg-gray-100 rounded-lg"
+							>
+								<svg
+									className="w-6 h-6"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									{mobileMenuOpen ? (
+										<path
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											strokeWidth={2}
+											d="M6 18L18 6M6 6l12 12"
+										/>
+									) : (
+										<path
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											strokeWidth={2}
+											d="M4 6h16M4 12h16M4 18h16"
+										/>
+									)}
+								</svg>
+							</button>
+						</div>
 
 						<form
 							onSubmit={handleSearch}
@@ -272,6 +272,18 @@ function Navbar() {
 
 										{dropdownOpen && (
 											<div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1">
+												{user.role === "SELLER" && (
+													<>
+														<a
+															href="/seller/dashboard"
+															className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+														>
+															Seller Dashboard
+														</a>
+														<hr className="my-1" />
+													</>
+												)}
+
 												{user.role === "BUYER" && (
 													<>
 														<a
@@ -289,6 +301,7 @@ function Navbar() {
 														<hr className="my-1" />
 													</>
 												)}
+
 												<button
 													onClick={handleLogout}
 													className="w-full text-left block px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
@@ -316,23 +329,6 @@ function Navbar() {
 										Register
 									</a>
 								</>
-							)}
-						</div>
-
-						{/* Mobile */}
-						<div className="lg:hidden">
-							{isAuthenticated && user ? (
-								<div className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">
-									{user.name?.charAt(0).toUpperCase() || "U"}
-								</div>
-							) : (
-								<a
-									href="/login"
-									onClick={(e) => handleAdminAuthRoute(e, "/login")}
-									className="px-3 py-1.5 text-sm rounded-lg bg-green-600 text-white font-semibold"
-								>
-									Login
-								</a>
 							)}
 						</div>
 					</div>
@@ -382,6 +378,18 @@ function Navbar() {
 
 							{isAuthenticated && user ? (
 								<>
+									{user.role?.toLowerCase() === "seller" && (
+										<>
+											<a
+												href="/seller/dashboard"
+												className="block py-2 text-sm font-semibold hover:text-green-700"
+											>
+												Seller Dashboard
+											</a>
+											<hr className="my-1" />
+										</>
+									)}
+
 									{user.role === "BUYER" && (
 										<>
 											<a
