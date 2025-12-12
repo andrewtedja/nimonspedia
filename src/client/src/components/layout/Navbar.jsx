@@ -5,7 +5,7 @@ import { useToast } from "@/hooks/useToast";
 import Toast from "@/components/ui/Toast";
 
 import { axiosPhp } from "@/lib/axios";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQueryClient, useQuery } from "@tanstack/react-query";
 
 function Navbar() {
 	const { user, isAuthenticated, logout } = useAuth();
@@ -24,6 +24,16 @@ function Navbar() {
 	const queryClient = useQueryClient();
 
 	const { toast, showToast, hideToast } = useToast();
+
+    // Fetch feature flags
+    const { data: featureFlags } = useQuery({
+        queryKey: ["featureFlags"],
+        queryFn: async () => {
+             const res = await axiosPhp.get("/features");
+             return res.data?.data;
+        },
+        retry: 1,
+    });
 
 	const handleSearch = (e) => {
 		e.preventDefault();
@@ -175,16 +185,20 @@ function Navbar() {
 
 						{/* Desktop Menu */}
 						<div className="hidden lg:flex items-center gap-6">
-							<a
-								href="/auction"
-								className="text-sm font-semibold hover:text-green-700"
-							>
-								Lelang
-							</a>
+                            {featureFlags?.auction?.is_enabled !== false && (
+							    <a
+							    	href="/auction"
+							    	className="text-sm font-semibold hover:text-green-700"
+							    >
+							    	Lelang
+							    </a>
+                            )}
 
 							{isAuthenticated && user ? (
 								<>
-									{user.role === "BUYER" && (
+									{/* {featureFlags?.chat?.is_enabled !== false && <ChatLink />} */}
+
+									{user.role === "BUYER" && featureFlags?.checkout?.is_enabled !== false && (
 										<a href="/cart" className="hover:text-green-700">
 											<svg
 												className="w-5 h-5"
@@ -292,12 +306,14 @@ function Navbar() {
 														>
 															Profile
 														</a>
+                                                        {featureFlags?.checkout?.is_enabled !== false && (
 														<a
 															href="/orders"
 															className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
 														>
 															Pembelian
 														</a>
+                                                        )}
 														<hr className="my-1" />
 													</>
 												)}
@@ -369,12 +385,14 @@ function Navbar() {
 								</div>
 							</form>
 
-							<a
-								href="/auction"
-								className="block py-2 text-sm font-semibold hover:text-green-700"
-							>
-								Lelang
-							</a>
+                            {featureFlags?.auction?.is_enabled !== false && (
+							    <a
+							    	href="/auction"
+							    	className="block py-2 text-sm font-semibold hover:text-green-700"
+							    >
+							    	Lelang
+							    </a>
+                            )}
 
 							{isAuthenticated && user ? (
 								<>
@@ -392,6 +410,7 @@ function Navbar() {
 
 									{user.role === "BUYER" && (
 										<>
+                                            {featureFlags?.checkout?.is_enabled !== false && (
 											<a
 												href="/cart"
 												className="flex items-center gap-2 py-2 hover:text-green-700"
@@ -411,6 +430,7 @@ function Navbar() {
 												</svg>
 												<span className="text-sm font-semibold">Keranjang</span>
 											</a>
+                                            )}
 											<button
 												onClick={() => {
 													setTopupModalOpen(true);
@@ -444,12 +464,14 @@ function Navbar() {
 											>
 												Profile
 											</a>
+                                            {featureFlags?.checkout?.is_enabled !== false && (
 											<a
 												href="/orders"
 												className="block py-2 text-sm hover:text-green-700"
 											>
 												Pembelian
 											</a>
+                                            )}
 										</>
 									)}
 									<button

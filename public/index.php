@@ -44,6 +44,7 @@ $router = new App\Core\Router($container);
 // API routes
 $router->addRoute(HTTPMethod::GET, '/api/health', [App\Handlers\API\HealthHandler::class, 'handleCheck']);
 $router->addRoute(HTTPMethod::GET, '/api/test', [App\Handlers\API\TestAPIHandler::class, 'handleTestAPI']);
+$router->addRoute(HTTPMethod::GET, '/api/features', [App\Handlers\API\FeatureFlagHandler::class, 'handleCheck']);
 $router->addRoute(HTTPMethod::POST, '/api/test-form', [App\Handlers\API\TestAPIHandler::class, 'handleTestFormAPI']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/login', [App\Handlers\API\AuthHandler::class, 'handleLogin']);
 $router->addRoute(HTTPMethod::POST, '/api/auth/register', [App\Handlers\API\AuthHandler::class, 'handleRegister']);
