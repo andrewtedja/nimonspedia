@@ -121,6 +121,12 @@ export const updateUserFeatureFlags = async (userId, flags) => {
 		if (typeof flag.is_enabled !== "boolean") {
 			throw new Error(`is_enabled must be a boolean for ${flag.feature_name}`);
 		}
+
+		if (!flag.is_enabled && (!flag.reason || flag.reason.trim().length < 10)) {
+			throw new Error(
+				`Reason must be at least 10 characters when disabling ${flag.feature_name}`
+			);
+		}
 	}
 
 	await adminRepository.updateUserFeatureFlags(userId, flags);

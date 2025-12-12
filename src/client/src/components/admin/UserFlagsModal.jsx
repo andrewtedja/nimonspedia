@@ -48,9 +48,23 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 		}));
 	};
 
+	// ini langsung 3
 	const save = async (e) => {
 		e.preventDefault();
 		setError("");
+
+		for (const [name, data] of Object.entries(flags)) {
+			if (!data.enabled && (!data.reason || data.reason.trim().length < 10)) {
+				setError(
+					`Reason for ${name.replace(
+						"_enabled",
+						""
+					)} must be at least 10 characters`
+				);
+				return;
+			}
+		}
+
 		setLoading(true);
 
 		try {
@@ -70,6 +84,16 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 		} finally {
 			setLoading(false);
 		}
+	};
+
+	// Check if save button should be disabled
+	const canSave = () => {
+		for (const data of Object.values(flags)) {
+			if (!data.enabled && (!data.reason || data.reason.trim().length < 10)) {
+				return false;
+			}
+		}
+		return true;
 	};
 
 	if (!isOpen) return null;
@@ -104,7 +128,7 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 							<div
 								key={name}
 								className={`p-4 border rounded ${
-									!data.enabled ? "bg-black text-white" : ""
+									!data.enabled ? "bg-red-50 border-red-300" : ""
 								}`}
 							>
 								<div className="flex items-center justify-between mb-3">
@@ -125,15 +149,20 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 								</div>
 
 								{!data.enabled && (
-									<textarea
-										value={data.reason}
-										onChange={(e) => updateReason(name, e.target.value)}
-										placeholder="Reason for disabling (min 10 characters)..."
-										minLength={10}
-										rows={2}
-										required
-										className="w-full px-3 py-2 text-sm border rounded focus:outline-none "
-									/>
+									<div className="space-y-2">
+										<textarea
+											value={data.reason}
+											onChange={(e) => updateReason(name, e.target.value)}
+											placeholder="Reason for disabling (min 10 characters)..."
+											rows={2}
+											className="w-full px-3 py-2 text-sm border rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+										/>
+										{data.reason.length > 0 && data.reason.length < 10 && (
+											<p className="text-xs text-red-600">
+												{10 - data.reason.length} more characters required
+											</p>
+										)}
+									</div>
 								)}
 							</div>
 						))}
@@ -144,14 +173,14 @@ export function UserFlagsModal({ isOpen, onClose, user, onSuccess }) {
 							type="button"
 							onClick={onClose}
 							disabled={loading}
-							className="flex-1 px-4 py-2 border rounded hover:bg-slate-100"
+							className="flex-1 px-4 py-2 border rounded hover:bg-slate-100 disabled:opacity-50"
 						>
 							Cancel
 						</button>
 						<button
 							type="submit"
-							disabled={loading}
-							className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded"
+							disabled={loading || !canSave()}
+							className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded disabled:opacity-50 disabled:cursor-not-allowed"
 						>
 							{loading ? "Saving..." : "Save"}
 						</button>
